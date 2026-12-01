@@ -1,0 +1,3180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Mon Coup de Pouce 🚀 – CM1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF8EC; --ink:#2B2D42; --muted:#6B6F85;
+  --violet:#7B5CFF; --rose:#FF5C8A; --jaune:#FFC93C; --vert:#2EC4B6; --bleu:#3A86FF; --orange:#FF8A3D;
+  --ok:#22B573; --ko:#FF5C5C; --card:#fff; --r:22px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Baloo 2','Trebuchet MS',system-ui,sans-serif;font-size:20px;line-height:1.35}
+body{min-height:100vh;background-image:radial-gradient(circle at 10% 10%,#FFE7B8 0 60px,transparent 61px),radial-gradient(circle at 92% 18%,#E3DBFF 0 90px,transparent 91px),radial-gradient(circle at 85% 92%,#C9F2EE 0 110px,transparent 111px);background-attachment:fixed}
+button{font-family:inherit;font-size:inherit;cursor:pointer;border:none}
+.wrap{max-width:980px;margin:0 auto;padding:18px 18px 60px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.top h1{margin:0;font-size:1.6rem;line-height:1;flex:1}
+.top h1 small{display:block;font-size:.8rem;color:var(--muted);font-weight:500}
+.pill{background:#fff;border-radius:999px;padding:6px 14px;font-weight:700;box-shadow:0 3px 0 #0001;white-space:nowrap}
+.btn{border-radius:16px;padding:12px 20px;font-weight:700;color:#fff;background:var(--violet);box-shadow:0 5px 0 #0002;transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #0002}
+.btn.light{background:#fff;color:var(--ink)}
+.btn.vert{background:var(--vert)} .btn.rose{background:var(--rose)} .btn.jaune{background:var(--jaune);color:var(--ink)} .btn.bleu{background:var(--bleu)}
+.btn.small{padding:8px 14px;font-size:.85rem}
+.back{background:#fff;color:var(--ink);border-radius:50%;width:52px;height:52px;font-size:1.4rem;box-shadow:0 4px 0 #0001}
+.mascot{display:flex;gap:12px;align-items:flex-end;margin:6px 0 18px}
+.mascot .bot{font-size:3.2rem;animation:bob 2.4s ease-in-out infinite}
+.bubble{background:#fff;border-radius:20px 20px 20px 4px;padding:12px 18px;box-shadow:0 4px 0 #0001;font-weight:600;max-width:640px}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-4deg)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.tile{border-radius:var(--r);padding:18px;color:#fff;text-align:left;box-shadow:0 6px 0 #0002;position:relative;min-height:150px;display:flex;flex-direction:column;gap:4px}
+.tile .em{font-size:2.6rem;line-height:1}
+.tile .t{font-size:1.25rem;font-weight:800}
+.tile .s{font-size:.85rem;opacity:.92}
+.tile .stars{position:absolute;top:14px;right:16px;background:#fff3;border-radius:999px;padding:2px 10px;font-weight:700;font-size:.85rem}
+.tile .tag{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;opacity:.85}
+.rocketbar{background:#fff;border-radius:var(--r);padding:14px 18px;margin-bottom:18px;box-shadow:0 4px 0 #0001;display:flex;align-items:center;gap:14px}
+.track{flex:1;height:22px;background:#EEE8FF;border-radius:999px;position:relative;overflow:visible}
+.fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--jaune),var(--orange),var(--rose));transition:width .8s}
+.track .rk{position:absolute;top:50%;transform:translate(-50%,-55%) rotate(45deg);font-size:1.7rem;transition:left .8s}
+.panel{background:var(--card);border-radius:var(--r);padding:22px;box-shadow:0 6px 0 #0001}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:6px}
+.mode{border-radius:var(--r);padding:20px;font-weight:800;font-size:1.15rem;color:#fff;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 6px 0 #0002}
+.mode .em{font-size:2.6rem}
+.mode small{font-weight:500;font-size:.8rem;opacity:.9}
+/* capsule */
+.stage{background:linear-gradient(160deg,#2B2D42,#40446A);color:#fff;border-radius:var(--r);padding:24px;min-height:330px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;overflow:hidden}
+.stage .num{position:absolute;top:14px;left:18px;font-size:.85rem;opacity:.7}
+.stage h3{margin:0 0 12px;font-size:1.4rem;color:var(--jaune)}
+.stage .vis{font-size:1.3rem;animation:pop .5s ease}
+.stage p.say{font-size:1.05rem;max-width:700px;margin:16px 0 0;opacity:.95}
+@keyframes pop{from{opacity:0;transform:scale(.85) translateY(10px)}to{opacity:1;transform:none}}
+.ctrl{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:12px}
+.dots i{width:12px;height:12px;border-radius:50%;background:#ddd}
+.dots i.on{background:var(--violet)}
+.hl{background:var(--jaune);color:var(--ink);border-radius:8px;padding:0 6px}
+.hl2{background:var(--rose);color:#fff;border-radius:8px;padding:0 6px}
+.hl3{background:var(--vert);color:#fff;border-radius:8px;padding:0 6px}
+table.cls{border-collapse:separate;border-spacing:4px;margin:0 auto}
+table.cls td,table.cls th{padding:6px 10px;border-radius:8px;min-width:42px;text-align:center}
+table.cls th{font-size:.75rem}
+.cm{background:var(--rose)} .cu{background:var(--bleu)}
+.dg{font-size:1.6rem;font-weight:800;background:#fff2}
+table.mult{border-collapse:collapse;margin:0 auto;font-size:2rem;font-weight:800;font-variant-numeric:tabular-nums}
+table.mult td{width:44px;height:46px;text-align:center}
+table.mult tr.car td{font-size:1rem;color:var(--rose);height:22px}
+table.mult tr.line td{border-top:4px solid currentColor;height:6px}
+table.mult td.col{background:#FFC93C33;border-radius:6px}
+/* exercices */
+.qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:10px;flex-wrap:wrap}
+.lvl{font-weight:800;border-radius:999px;padding:4px 14px;color:#fff;font-size:.85rem}
+.prog{display:flex;gap:5px;flex-wrap:wrap}
+.prog i{width:16px;height:16px;border-radius:50%;background:#E8E4F5}
+.prog i.ok{background:var(--ok)} .prog i.mid{background:var(--jaune)} .prog i.ko{background:var(--ko)} .prog i.cur{outline:3px solid var(--violet)}
+.q{font-size:1.35rem;font-weight:700;margin:10px 0 16px;display:flex;gap:10px;align-items:flex-start}
+.spk{background:#EEE8FF;border-radius:50%;width:48px;height:48px;font-size:1.3rem;flex:none}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.ch{background:#F3F0FF;border-radius:16px;padding:16px;font-weight:700;font-size:1.25rem;color:var(--ink);box-shadow:0 4px 0 #0001;border:3px solid transparent}
+.ch.good{background:#D6F7E6;border-color:var(--ok)} .ch.bad{background:#FFE0E0;border-color:var(--ko);animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.tokens{display:flex;flex-wrap:wrap;gap:10px;font-size:1.45rem}
+.tok{background:#F3F0FF;border-radius:14px;padding:10px 16px;font-weight:700;color:var(--ink);border:3px solid transparent;box-shadow:0 4px 0 #0001}
+.tok.good{background:#D6F7E6;border-color:var(--ok)} .tok.bad{background:#FFE0E0;border-color:var(--ko);animation:shake .4s}
+.inrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.inrow input{font-family:inherit;font-size:1.5rem;font-weight:700;border:3px solid #DDD6FF;border-radius:16px;padding:10px 16px;width:260px;max-width:100%;outline:none}
+.inrow input:focus{border-color:var(--violet)}
+.inrow input.good{border-color:var(--ok);background:#D6F7E6} .inrow input.bad{border-color:var(--ko);background:#FFE0E0;animation:shake .4s}
+.fb{margin-top:16px;border-radius:16px;padding:14px 18px;font-weight:600;display:none;animation:pop .35s}
+.fb.ok{display:block;background:#D6F7E6} .fb.ko{display:block;background:#FFF1D6} .fb.sol{display:block;background:#FFE0E0}
+.hint{margin-top:14px;display:none;background:#EAF2FF;border-radius:16px;padding:12px 16px;font-weight:600}
+.hint.on{display:block;animation:pop .35s}
+.actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.extra{background:#F7F7FB;border-radius:16px;padding:12px;margin-bottom:12px;text-align:center}
+/* memo */
+.memo h3{margin:.2em 0;color:var(--violet)}
+.memo .box{background:#FFF8EC;border-left:8px solid var(--jaune);border-radius:12px;padding:12px 16px;margin:10px 0}
+/* fin */
+.big{font-size:4rem;text-align:center}
+.smileys{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.smileys button{background:#fff;border-radius:20px;padding:14px 18px;font-size:2.6rem;box-shadow:0 5px 0 #0001;border:3px solid transparent;display:flex;flex-direction:column;align-items:center}
+.smileys button small{font-size:.8rem;font-weight:700}
+.smileys button.sel{border-color:var(--violet)}
+/* tables */
+.tabchoice{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tabchoice button{font-size:1.6rem;font-weight:800;border-radius:16px;padding:14px;color:#fff;box-shadow:0 5px 0 #0002}
+.keypad{display:grid;grid-template-columns:repeat(3,80px);gap:10px;justify-content:center;margin-top:12px}
+.keypad button{height:64px;border-radius:16px;font-size:1.6rem;font-weight:800;background:#F3F0FF;color:var(--ink);box-shadow:0 4px 0 #0001}
+.screen{font-size:3rem;font-weight:800;text-align:center}
+/* fluence */
+.texte{font-size:1.4rem;line-height:1.7;background:#FFFDF6;border-radius:16px;padding:18px 22px;border:3px dashed #FFE1A6}
+.rec{width:90px;height:90px;border-radius:50%;background:var(--ko);color:#fff;font-size:2.4rem;box-shadow:0 6px 0 #0002}
+.rec.on{animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.08);box-shadow:0 0 0 14px #FF5C5C33}}
+.check{display:flex;gap:10px;align-items:center;background:#F7F7FB;border-radius:14px;padding:10px 14px;margin:8px 0;font-weight:600}
+.check input{width:28px;height:28px}
+/* prof */
+.qrgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:14px}
+.qrcard{border:4px solid;border-radius:20px;padding:12px;text-align:center;background:#fff;break-inside:avoid}
+.qrcard svg{width:100%;height:auto}
+.qrcard .t{font-weight:800;font-size:1.05rem}
+.qrcard .em{font-size:1.8rem}
+.field{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.field input{flex:1;min-width:240px;font-family:inherit;font-size:1rem;padding:10px 14px;border:3px solid #DDD6FF;border-radius:14px}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+.hidden{display:none!important}
+@media print{
+  body{background:#fff}
+  .noprint{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .panel{box-shadow:none;padding:0}
+  .qrgrid{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:600px){html,body{font-size:17px}.keypad{grid-template-columns:repeat(3,70px)}}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<div class="wrap" id="app"></div>
+
+<style>
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;font-weight:800;margin:0 .12em;font-size:.95em}
+.fr span:first-child{border-bottom:3px solid currentColor;padding:0 .2em .05em}
+.fr span:last-child{padding-top:.05em}
+.bar10{display:inline-flex;gap:3px;padding:4px;background:#5a3b1d;border-radius:8px}
+.bar10 i{width:34px;height:34px;border-radius:4px;background:#F5E6CF}
+.bar10 i.on{background:#8B5A2B;box-shadow:inset 0 0 0 3px #A9743F}
+.bar10.blue{background:#1d3b6e}.bar10.blue i{background:#E3EEFF}.bar10.blue i.on{background:var(--bleu);box-shadow:none}
+.g100{display:inline-grid;grid-template-columns:repeat(10,17px);gap:2px;padding:4px;background:#1d3b6e;border-radius:8px}
+.g100 i{width:17px;height:17px;background:#E3EEFF;border-radius:2px}
+.g100 i.on{background:var(--rose)}
+.cake{width:150px;height:150px;border-radius:50%;display:inline-block;position:relative;box-shadow:0 5px 0 #0002}
+.cake::after{content:'';position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(#fff 0 1.2deg,transparent 1.2deg 36deg)}
+.scene{display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap}
+.scene .lbl{font-size:.85rem;font-weight:700;color:var(--muted);text-align:center}
+.ruler{display:inline-flex;height:40px;border:3px solid #2B2D42;border-radius:6px;overflow:hidden;width:min(560px,90vw)}
+.ruler i{flex:1;border-right:1px solid #0002;background:#FFF4D6}
+.ruler i.on{background:var(--orange)}
+.ruler i:nth-child(10n){border-right:2px solid #2B2D42}
+.fracin{display:inline-flex;flex-direction:column;align-items:center;gap:6px}
+.fracin input{width:110px!important;text-align:center}
+.fracin hr{width:130px;border:none;border-top:5px solid var(--ink);margin:0}
+.tok.long{font-size:1.1rem;text-align:left}
+.subj{border-radius:28px;padding:26px;color:#fff;display:flex;align-items:center;gap:20px;text-align:left;box-shadow:0 8px 0 #0002;min-height:170px}
+.subj .em{font-size:4.2rem}
+.subj .t{font-size:2rem;font-weight:800;line-height:1}
+.subj .s{font-size:.95rem;opacity:.92}
+.sec{margin:22px 0 10px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-size:.85rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.dcard{border-radius:24px;padding:20px;color:#fff;box-shadow:0 7px 0 #0002;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;transform:rotate(-1.5deg);transition:transform .15s}
+.dcard:nth-child(even){transform:rotate(1.5deg)}
+.dcard:active{transform:scale(.97)}
+.dcard .em{font-size:3rem}.dcard .t{font-size:1.3rem;font-weight:800}.dcard small{opacity:.9}
+.dcard .lv{background:#fff3;border-radius:999px;padding:2px 12px;font-size:.8rem;font-weight:800}
+.accbar{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.accbar button{background:#EEE8FF;border-radius:10px;padding:6px 12px;font-weight:800;font-size:1.1rem;color:var(--ink)}
+textarea.dic{font-family:inherit;font-size:1.4rem;font-weight:600;border:3px solid #DDD6FF;border-radius:16px;padding:12px 16px;width:100%;min-height:96px;outline:none;resize:vertical}
+textarea.dic:focus{border-color:var(--violet)}
+.trou{font-family:inherit;font-size:1.3rem;font-weight:700;border:none;border-bottom:4px dashed var(--violet);background:#F3F0FF;border-radius:8px 8px 0 0;padding:2px 8px;text-align:center;outline:none;margin:0 4px}
+.trou.good{background:#D6F7E6;border-color:var(--ok)}.trou.bad{background:#FFE0E0;border-color:var(--ko)}
+.phr{font-size:1.4rem;line-height:2.3}
+.wok{color:var(--ok);font-weight:800}.wko{color:#fff;background:var(--ko);border-radius:6px;padding:0 5px;font-weight:800}
+.wx{text-decoration:line-through;color:var(--ko)}
+.pic{font-size:3.4rem;text-align:center}
+.mat{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;justify-content:center}
+.mu{display:inline-grid;grid-template-columns:repeat(10,9px);gap:1px;background:#C2410C;padding:1px;border-radius:2px}
+.mu i{width:9px;height:9px;background:#FB923C}
+.mdg{display:inline-flex;gap:4px;align-items:flex-end;flex-wrap:wrap;max-width:330px}
+.md{display:inline-grid;grid-template-rows:repeat(10,9px);gap:1px;background:#15803D;padding:1px}
+.md i{width:9px;height:9px;background:#4ADE80}
+.mc{display:inline-grid;grid-template-columns:repeat(5,11px);gap:3px;align-content:end}
+.mc i{width:11px;height:11px;background:#F472B6;outline:1px solid #BE185D}
+.mu.cd{column-gap:4px;row-gap:1px;background:transparent;padding:0}
+.mu.cd i{outline:1px solid #C2410C}
+.mu.cc{gap:3px;background:transparent;padding:0}
+.mu.cc i{width:8px;height:8px;outline:1px solid #C2410C}
+.md.cc{gap:3px;background:transparent;padding:0}
+.md.cc i{outline:1px solid #15803D}
+.etiq{display:inline-block;margin-top:10px;background:#E9F5A8;border:3px solid #B7CC3F;border-radius:14px;padding:10px 20px;font-size:1.5rem;font-weight:800;color:#2B2D42;box-shadow:0 4px 0 #0001}
+.etiq.sm{font-size:1.1rem;padding:6px 12px;margin:0}
+.carte{background:#fff;color:var(--ink);border:4px solid var(--rose);border-radius:16px;padding:10px 12px;min-width:140px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.carte .cimg{height:104px;display:flex;align-items:center}
+.carte .cval{font-size:1.4rem;font-weight:800;height:54px;display:flex;align-items:center}
+.carte .cnom{color:var(--rose);font-weight:800;font-size:.85rem}
+.cartes3{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.cstep{display:flex;flex-direction:column;align-items:center;gap:8px}
+.stp{display:flex;align-items:center;gap:12px}
+.stp button{width:52px;height:52px;border-radius:50%;font-size:1.8rem;font-weight:800;background:var(--violet);color:#fff;box-shadow:0 4px 0 #0002}
+.stp button[data-s="-1"]{background:#EEE8FF;color:var(--ink)}
+.stp b{font-size:1.8rem;min-width:36px;text-align:center}
+.live{margin-top:16px;background:#F7F7FB;border-radius:16px;padding:14px;text-align:center;font-size:1.3rem;font-weight:700}
+.dcrow{font-size:1.6rem;gap:12px}
+.dci{width:84px!important;text-align:center;font-family:inherit;font-size:1.5rem;font-weight:700;border:3px solid #DDD6FF;border-radius:14px;padding:8px}
+.dci.good{border-color:var(--ok);background:#D6F7E6}
+.dcrow .fracin hr{width:96px}
+
+</style>
+<script>
+//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+
+var qrcode = function() {
+
+  //---------------------------------------------------------------------
+  // qrcode
+  //---------------------------------------------------------------------
+
+  /**
+   * qrcode
+   * @param typeNumber 1 to 40
+   * @param errorCorrectionLevel 'L','M','Q','H'
+   */
+  var qrcode = function(typeNumber, errorCorrectionLevel) {
+
+    var PAD0 = 0xEC;
+    var PAD1 = 0x11;
+
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+
+    var _this = {};
+
+    var makeImpl = function(test, maskPattern) {
+
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+
+      mapData(_dataCache, maskPattern);
+    };
+
+    var setupPositionProbePattern = function(row, col) {
+
+      for (var r = -1; r <= 7; r += 1) {
+
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+
+        for (var c = -1; c <= 7; c += 1) {
+
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+
+          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
+              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+
+    var getBestMaskPattern = function() {
+
+      var minLostPoint = 0;
+      var pattern = 0;
+
+      for (var i = 0; i < 8; i += 1) {
+
+        makeImpl(true, i);
+
+        var lostPoint = QRUtil.getLostPoint(_this);
+
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+
+      return pattern;
+    };
+
+    var setupTimingPattern = function() {
+
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = (r % 2 == 0);
+      }
+
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = (c % 2 == 0);
+      }
+    };
+
+    var setupPositionAdjustPattern = function() {
+
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+
+      for (var i = 0; i < pos.length; i += 1) {
+
+        for (var j = 0; j < pos.length; j += 1) {
+
+          var row = pos[i];
+          var col = pos[j];
+
+          if (_modules[row][col] != null) {
+            continue;
+          }
+
+          for (var r = -2; r <= 2; r += 1) {
+
+            for (var c = -2; c <= 2; c += 1) {
+
+              if (r == -2 || r == 2 || c == -2 || c == 2
+                  || (r == 0 && c == 0) ) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+
+    var setupTypeNumber = function(test) {
+
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+
+    var setupTypeInfo = function(test, maskPattern) {
+
+      var data = (_errorCorrectionLevel << 3) | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+
+      // vertical
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+
+      // horizontal
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+
+      // fixed module
+      _modules[_moduleCount - 8][8] = (!test);
+    };
+
+    var mapData = function(data, maskPattern) {
+
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+
+        if (col == 6) col -= 1;
+
+        while (true) {
+
+          for (var c = 0; c < 2; c += 1) {
+
+            if (_modules[row][col - c] == null) {
+
+              var dark = false;
+
+              if (byteIndex < data.length) {
+                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+              }
+
+              var mask = maskFunc(row, col - c);
+
+              if (mask) {
+                dark = !dark;
+              }
+
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+
+          row += inc;
+
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+
+    var createBytes = function(buffer, rsBlocks) {
+
+      var offset = 0;
+
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+
+        dcdata[r] = new Array(dcCount);
+
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+        }
+      }
+
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+
+      var data = new Array(totalCodeCount);
+      var index = 0;
+
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      return data;
+    };
+
+    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+
+      var buffer = qrBitBuffer();
+
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        data.write(buffer);
+      }
+
+      // calc num max data.
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw 'code length overflow. ('
+          + buffer.getLengthInBits()
+          + '>'
+          + totalDataCount * 8
+          + ')';
+      }
+
+      // end code
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+
+      // padding
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+
+      // padding
+      while (true) {
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+
+      return createBytes(buffer, rsBlocks);
+    };
+
+    _this.addData = function(data, mode) {
+
+      mode = mode || 'Byte';
+
+      var newData = null;
+
+      switch(mode) {
+      case 'Numeric' :
+        newData = qrNumber(data);
+        break;
+      case 'Alphanumeric' :
+        newData = qrAlphaNum(data);
+        break;
+      case 'Byte' :
+        newData = qr8BitByte(data);
+        break;
+      case 'Kanji' :
+        newData = qrKanji(data);
+        break;
+      default :
+        throw 'mode:' + mode;
+      }
+
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + ',' + col;
+      }
+      return _modules[row][col];
+    };
+
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber = 1;
+
+        for (; typeNumber < 40; typeNumber++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            data.write(buffer);
+          }
+
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+
+        _typeNumber = typeNumber;
+      }
+
+      makeImpl(false, getBestMaskPattern() );
+    };
+
+    _this.createTableTag = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var qrHtml = '';
+
+      qrHtml += '<table style="';
+      qrHtml += ' border-width: 0px; border-style: none;';
+      qrHtml += ' border-collapse: collapse;';
+      qrHtml += ' padding: 0px; margin: ' + margin + 'px;';
+      qrHtml += '">';
+      qrHtml += '<tbody>';
+
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+
+        qrHtml += '<tr>';
+
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += ' border-width: 0px; border-style: none;';
+          qrHtml += ' border-collapse: collapse;';
+          qrHtml += ' padding: 0px; margin: 0px;';
+          qrHtml += ' width: ' + cellSize + 'px;';
+          qrHtml += ' height: ' + cellSize + 'px;';
+          qrHtml += ' background-color: ';
+          qrHtml += _this.isDark(r, c)? '#000000' : '#ffffff';
+          qrHtml += ';';
+          qrHtml += '"/>';
+        }
+
+        qrHtml += '</tr>';
+      }
+
+      qrHtml += '</tbody>';
+      qrHtml += '</table>';
+
+      return qrHtml;
+    };
+
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+
+      var opts = {};
+      if (typeof arguments[0] == 'object') {
+        // Called by options.
+        opts = arguments[0];
+        // overwrite cellSize and margin.
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      // Compose alt property surrogate
+      alt = (typeof alt === 'string') ? {text: alt} : alt || {};
+      alt.text = alt.text || null;
+      alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
+
+      // Compose title property surrogate
+      title = (typeof title === 'string') ? {text: title} : title || {};
+      title.text = title.text || null;
+      title.id = (title.text) ? title.id || 'qrcode-title' : null;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg='', rect;
+
+      rect = 'l' + cellSize + ',0 0,' + cellSize +
+        ' -' + cellSize + ',0 0,-' + cellSize + 'z ';
+
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : '';
+      qrSvg += ' viewBox="0 0 ' + size + ' ' + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += (title.text || alt.text) ? ' role="img" aria-labelledby="' +
+          escapeXml([title.id, alt.id].join(' ').trim() ) + '"' : '';
+      qrSvg += '>';
+      qrSvg += (title.text) ? '<title id="' + escapeXml(title.id) + '">' +
+          escapeXml(title.text) + '</title>' : '';
+      qrSvg += (alt.text) ? '<description id="' + escapeXml(alt.id) + '">' +
+          escapeXml(alt.text) + '</description>' : '';
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c) ) {
+            mc = c*cellSize+margin;
+            qrSvg += 'M' + mc + ',' + mr + rect;
+          }
+        }
+      }
+
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += '</svg>';
+
+      return qrSvg;
+    };
+
+    _this.createDataURL = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor( (x - min) / cellSize);
+          var r = Math.floor( (y - min) / cellSize);
+          return _this.isDark(r, c)? 0 : 1;
+        } else {
+          return 1;
+        }
+      } );
+    };
+
+    _this.createImgTag = function(cellSize, margin, alt) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+
+      var img = '';
+      img += '<img';
+      img += '\u0020src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += '\u0020width="';
+      img += size;
+      img += '"';
+      img += '\u0020height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += '\u0020alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += '/>';
+
+      return img;
+    };
+
+    var escapeXml = function(s) {
+      var escaped = '';
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch(c) {
+        case '<': escaped += '&lt;'; break;
+        case '>': escaped += '&gt;'; break;
+        case '&': escaped += '&amp;'; break;
+        case '"': escaped += '&quot;'; break;
+        default : escaped += c; break;
+        }
+      }
+      return escaped;
+    };
+
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r1, r2, p;
+
+      var blocks = {
+        '██': '█',
+        '█ ': '▀',
+        ' █': '▄',
+        '  ': ' '
+      };
+
+      var blocksLastLineNoMargin = {
+        '██': '▀',
+        '█ ': '▀',
+        ' █': ' ',
+        '  ': ' '
+      };
+
+      var ascii = '';
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = '█';
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = ' ';
+          }
+
+          if (min <= x && x < max && min <= y+1 && y+1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += ' ';
+          }
+          else {
+            p += '█';
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+
+        ascii += '\n';
+      }
+
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size+1).join('▀');
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+
+      cellSize -= 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r, p;
+
+      var white = Array(cellSize+1).join('██');
+      var black = Array(cellSize+1).join('  ');
+
+      var ascii = '';
+      var line = '';
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor( (y - min) / cellSize);
+        line = '';
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          line += p ? white : black;
+        }
+
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + '\n';
+        }
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? 'black' : 'white';
+          context.fillRect(row * cellSize, col * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytesFuncs = {
+    'default' : function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 0xff);
+      }
+      return bytes;
+    }
+  };
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+
+  //---------------------------------------------------------------------
+  // qrcode.createStringToBytes
+  //---------------------------------------------------------------------
+
+  /**
+   * @param unicodeData base64 string of byte array.
+   * [16bit Unicode],[16bit Bytes], ...
+   * @param numChars
+   */
+  qrcode.createStringToBytes = function(unicodeData, numChars) {
+
+    // create conversion map.
+
+    var unicodeMap = function() {
+
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw 'eof';
+        return b;
+      };
+
+      var count = 0;
+      var unicodeMap = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode( (b0 << 8) | b1);
+        var v = (b2 << 8) | b3;
+        unicodeMap[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + ' != ' + numChars;
+      }
+
+      return unicodeMap;
+    }();
+
+    var unknownChar = '?'.charCodeAt(0);
+
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == 'number') {
+            if ( (b & 0xff) == b) {
+              // 1byte
+              bytes.push(b);
+            } else {
+              // 2bytes
+              bytes.push(b >>> 8);
+              bytes.push(b & 0xff);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+
+  //---------------------------------------------------------------------
+  // QRMode
+  //---------------------------------------------------------------------
+
+  var QRMode = {
+    MODE_NUMBER :    1 << 0,
+    MODE_ALPHA_NUM : 1 << 1,
+    MODE_8BIT_BYTE : 1 << 2,
+    MODE_KANJI :     1 << 3
+  };
+
+  //---------------------------------------------------------------------
+  // QRErrorCorrectionLevel
+  //---------------------------------------------------------------------
+
+  var QRErrorCorrectionLevel = {
+    L : 1,
+    M : 0,
+    Q : 3,
+    H : 2
+  };
+
+  //---------------------------------------------------------------------
+  // QRMaskPattern
+  //---------------------------------------------------------------------
+
+  var QRMaskPattern = {
+    PATTERN000 : 0,
+    PATTERN001 : 1,
+    PATTERN010 : 2,
+    PATTERN011 : 3,
+    PATTERN100 : 4,
+    PATTERN101 : 5,
+    PATTERN110 : 6,
+    PATTERN111 : 7
+  };
+
+  //---------------------------------------------------------------------
+  // QRUtil
+  //---------------------------------------------------------------------
+
+  var QRUtil = function() {
+
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+
+    var _this = {};
+
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+      }
+      return ( (data << 10) | d) ^ G15_MASK;
+    };
+
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+      }
+      return (data << 12) | d;
+    };
+
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+
+    _this.getMaskFunction = function(maskPattern) {
+
+      switch (maskPattern) {
+
+      case QRMaskPattern.PATTERN000 :
+        return function(i, j) { return (i + j) % 2 == 0; };
+      case QRMaskPattern.PATTERN001 :
+        return function(i, j) { return i % 2 == 0; };
+      case QRMaskPattern.PATTERN010 :
+        return function(i, j) { return j % 3 == 0; };
+      case QRMaskPattern.PATTERN011 :
+        return function(i, j) { return (i + j) % 3 == 0; };
+      case QRMaskPattern.PATTERN100 :
+        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+      case QRMaskPattern.PATTERN101 :
+        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+      case QRMaskPattern.PATTERN110 :
+        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+      case QRMaskPattern.PATTERN111 :
+        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+
+      default :
+        throw 'bad maskPattern:' + maskPattern;
+      }
+    };
+
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+      }
+      return a;
+    };
+
+    _this.getLengthInBits = function(mode, type) {
+
+      if (1 <= type && type < 10) {
+
+        // 1 - 9
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 10;
+        case QRMode.MODE_ALPHA_NUM : return 9;
+        case QRMode.MODE_8BIT_BYTE : return 8;
+        case QRMode.MODE_KANJI     : return 8;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 27) {
+
+        // 10 - 26
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 12;
+        case QRMode.MODE_ALPHA_NUM : return 11;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 10;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 41) {
+
+        // 27 - 40
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 14;
+        case QRMode.MODE_ALPHA_NUM : return 13;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 12;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else {
+        throw 'type:' + type;
+      }
+    };
+
+    _this.getLostPoint = function(qrcode) {
+
+      var moduleCount = qrcode.getModuleCount();
+
+      var lostPoint = 0;
+
+      // LEVEL1
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+
+          var sameCount = 0;
+          var dark = qrcode.isDark(row, col);
+
+          for (var r = -1; r <= 1; r += 1) {
+
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+
+            for (var c = -1; c <= 1; c += 1) {
+
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+
+              if (r == 0 && c == 0) {
+                continue;
+              }
+
+              if (dark == qrcode.isDark(row + r, col + c) ) {
+                sameCount += 1;
+              }
+            }
+          }
+
+          if (sameCount > 5) {
+            lostPoint += (3 + sameCount - 5);
+          }
+        }
+      };
+
+      // LEVEL2
+
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode.isDark(row, col) ) count += 1;
+          if (qrcode.isDark(row + 1, col) ) count += 1;
+          if (qrcode.isDark(row, col + 1) ) count += 1;
+          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+
+      // LEVEL3
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row, col + 1)
+              &&  qrcode.isDark(row, col + 2)
+              &&  qrcode.isDark(row, col + 3)
+              &&  qrcode.isDark(row, col + 4)
+              && !qrcode.isDark(row, col + 5)
+              &&  qrcode.isDark(row, col + 6) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row + 1, col)
+              &&  qrcode.isDark(row + 2, col)
+              &&  qrcode.isDark(row + 3, col)
+              &&  qrcode.isDark(row + 4, col)
+              && !qrcode.isDark(row + 5, col)
+              &&  qrcode.isDark(row + 6, col) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      // LEVEL4
+
+      var darkCount = 0;
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode.isDark(row, col) ) {
+            darkCount += 1;
+          }
+        }
+      }
+
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+
+      return lostPoint;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // QRMath
+  //---------------------------------------------------------------------
+
+  var QRMath = function() {
+
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+
+    // initialize tables
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4]
+        ^ EXP_TABLE[i - 5]
+        ^ EXP_TABLE[i - 6]
+        ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i] ] = i;
+    }
+
+    var _this = {};
+
+    _this.glog = function(n) {
+
+      if (n < 1) {
+        throw 'glog(' + n + ')';
+      }
+
+      return LOG_TABLE[n];
+    };
+
+    _this.gexp = function(n) {
+
+      while (n < 0) {
+        n += 255;
+      }
+
+      while (n >= 256) {
+        n -= 255;
+      }
+
+      return EXP_TABLE[n];
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrPolynomial
+  //---------------------------------------------------------------------
+
+  function qrPolynomial(num, shift) {
+
+    if (typeof num.length == 'undefined') {
+      throw num.length + '/' + shift;
+    }
+
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num[i] = num[i + offset];
+      }
+      return _num;
+    }();
+
+    var _this = {};
+
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+
+    _this.getLength = function() {
+      return _num.length;
+    };
+
+    _this.multiply = function(e) {
+
+      var num = new Array(_this.getLength() + e.getLength() - 1);
+
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+        }
+      }
+
+      return qrPolynomial(num, 0);
+    };
+
+    _this.mod = function(e) {
+
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+
+      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+
+      var num = new Array(_this.getLength() );
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num[i] = _this.getAt(i);
+      }
+
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+      }
+
+      // recursive call
+      return qrPolynomial(num, 0).mod(e);
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // QRRSBlock
+  //---------------------------------------------------------------------
+
+  var QRRSBlock = function() {
+
+    var RS_BLOCK_TABLE = [
+
+      // L
+      // M
+      // Q
+      // H
+
+      // 1
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+
+      // 2
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+
+      // 3
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+
+      // 4
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+
+      // 5
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+
+      // 6
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+
+      // 7
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+
+      // 8
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+
+      // 9
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+
+      // 10
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+
+      // 11
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+
+      // 12
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+
+      // 13
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+
+      // 14
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+
+      // 15
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+
+      // 16
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+
+      // 17
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+
+      // 18
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+
+      // 19
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+
+      // 20
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+
+      // 21
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+
+      // 22
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+
+      // 23
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+
+      // 24
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+
+      // 25
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+
+      // 26
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+
+      // 27
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+
+      // 28
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+
+      // 29
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+
+      // 30
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+
+      // 31
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+
+      // 32
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+
+      // 33
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+
+      // 34
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+
+      // 35
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+
+      // 36
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+
+      // 37
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+
+      // 38
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+
+      // 39
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+
+      // 40
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this = {};
+      _this.totalCount = totalCount;
+      _this.dataCount = dataCount;
+      return _this;
+    };
+
+    var _this = {};
+
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+
+      switch(errorCorrectionLevel) {
+      case QRErrorCorrectionLevel.L :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+      case QRErrorCorrectionLevel.M :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+      case QRErrorCorrectionLevel.Q :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+      case QRErrorCorrectionLevel.H :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+      default :
+        return undefined;
+      }
+    };
+
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+
+      if (typeof rsBlock == 'undefined') {
+        throw 'bad rs block @ typeNumber:' + typeNumber +
+            '/errorCorrectionLevel:' + errorCorrectionLevel;
+      }
+
+      var length = rsBlock.length / 3;
+
+      var list = [];
+
+      for (var i = 0; i < length; i += 1) {
+
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount) );
+        }
+      }
+
+      return list;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrBitBuffer
+  //---------------------------------------------------------------------
+
+  var qrBitBuffer = function() {
+
+    var _buffer = [];
+    var _length = 0;
+
+    var _this = {};
+
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+    };
+
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+      }
+    };
+
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+
+    _this.putBit = function(bit) {
+
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+
+      if (bit) {
+        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+      }
+
+      _length += 1;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrNumber
+  //---------------------------------------------------------------------
+
+  var qrNumber = function(data) {
+
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _data;
+
+      var i = 0;
+
+      while (i + 2 < data.length) {
+        buffer.put(strToNum(data.substring(i, i + 3) ), 10);
+        i += 3;
+      }
+
+      if (i < data.length) {
+        if (data.length - i == 1) {
+          buffer.put(strToNum(data.substring(i, i + 1) ), 4);
+        } else if (data.length - i == 2) {
+          buffer.put(strToNum(data.substring(i, i + 2) ), 7);
+        }
+      }
+    };
+
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i) );
+      }
+      return num;
+    };
+
+    var chatToNum = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      }
+      throw 'illegal char :' + c;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrAlphaNum
+  //---------------------------------------------------------------------
+
+  var qrAlphaNum = function(data) {
+
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var s = _data;
+
+      var i = 0;
+
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i) ) * 45 +
+          getCode(s.charAt(i + 1) ), 11);
+        i += 2;
+      }
+
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i) ), 6);
+      }
+    };
+
+    var getCode = function(c) {
+
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      } else if ('A' <= c && c <= 'Z') {
+        return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+        case ' ' : return 36;
+        case '$' : return 37;
+        case '%' : return 38;
+        case '*' : return 39;
+        case '+' : return 40;
+        case '-' : return 41;
+        case '.' : return 42;
+        case '/' : return 43;
+        case ':' : return 44;
+        default :
+          throw 'illegal char :' + c;
+        }
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qr8BitByte
+  //---------------------------------------------------------------------
+
+  var qr8BitByte = function(data) {
+
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode.stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrKanji
+  //---------------------------------------------------------------------
+
+  var qrKanji = function(data) {
+
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+
+    var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
+    if (!stringToBytes) {
+      throw 'sjis not supported.';
+    }
+    !function(c, code) {
+      // self test for sjis support.
+      var test = stringToBytes(c);
+      if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
+        throw 'sjis not supported.';
+      }
+    }('\u53cb', 0x9746);
+
+    var _bytes = stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _bytes;
+
+      var i = 0;
+
+      while (i + 1 < data.length) {
+
+        var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
+
+        if (0x8140 <= c && c <= 0x9FFC) {
+          c -= 0x8140;
+        } else if (0xE040 <= c && c <= 0xEBBF) {
+          c -= 0xC140;
+        } else {
+          throw 'illegal char at ' + (i + 1) + '/' + c;
+        }
+
+        c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
+
+        buffer.put(c, 13);
+
+        i += 2;
+      }
+
+      if (i < data.length) {
+        throw 'illegal char at ' + (i + 1);
+      }
+    };
+
+    return _this;
+  };
+
+  //=====================================================================
+  // GIF Support etc.
+  //
+
+  //---------------------------------------------------------------------
+  // byteArrayOutputStream
+  //---------------------------------------------------------------------
+
+  var byteArrayOutputStream = function() {
+
+    var _bytes = [];
+
+    var _this = {};
+
+    _this.writeByte = function(b) {
+      _bytes.push(b & 0xff);
+    };
+
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i) );
+      }
+    };
+
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+
+    _this.toString = function() {
+      var s = '';
+      s += '[';
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ',';
+        }
+        s += _bytes[i];
+      }
+      s += ']';
+      return s;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64EncodeOutputStream
+  //---------------------------------------------------------------------
+
+  var base64EncodeOutputStream = function() {
+
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = '';
+
+    var _this = {};
+
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 0x3f) );
+    };
+
+    var encode = function(n) {
+      if (n < 0) {
+        // error.
+      } else if (n < 26) {
+        return 0x41 + n;
+      } else if (n < 52) {
+        return 0x61 + (n - 26);
+      } else if (n < 62) {
+        return 0x30 + (n - 52);
+      } else if (n == 62) {
+        return 0x2b;
+      } else if (n == 63) {
+        return 0x2f;
+      }
+      throw 'n:' + n;
+    };
+
+    _this.writeByte = function(n) {
+
+      _buffer = (_buffer << 8) | (n & 0xff);
+      _buflen += 8;
+      _length += 1;
+
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> (_buflen - 6) );
+        _buflen -= 6;
+      }
+    };
+
+    _this.flush = function() {
+
+      if (_buflen > 0) {
+        writeEncoded(_buffer << (6 - _buflen) );
+        _buffer = 0;
+        _buflen = 0;
+      }
+
+      if (_length % 3 != 0) {
+        // padding
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += '=';
+        }
+      }
+    };
+
+    _this.toString = function() {
+      return _base64;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64DecodeInputStream
+  //---------------------------------------------------------------------
+
+  var base64DecodeInputStream = function(str) {
+
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+
+    var _this = {};
+
+    _this.read = function() {
+
+      while (_buflen < 8) {
+
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw 'unexpected end of file./' + _buflen;
+        }
+
+        var c = _str.charAt(_pos);
+        _pos += 1;
+
+        if (c == '=') {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/) ) {
+          // ignore if whitespace.
+          continue;
+        }
+
+        _buffer = (_buffer << 6) | decode(c.charCodeAt(0) );
+        _buflen += 6;
+      }
+
+      var n = (_buffer >>> (_buflen - 8) ) & 0xff;
+      _buflen -= 8;
+      return n;
+    };
+
+    var decode = function(c) {
+      if (0x41 <= c && c <= 0x5a) {
+        return c - 0x41;
+      } else if (0x61 <= c && c <= 0x7a) {
+        return c - 0x61 + 26;
+      } else if (0x30 <= c && c <= 0x39) {
+        return c - 0x30 + 52;
+      } else if (c == 0x2b) {
+        return 62;
+      } else if (c == 0x2f) {
+        return 63;
+      } else {
+        throw 'c:' + c;
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // gifImage (B/W)
+  //---------------------------------------------------------------------
+
+  var gifImage = function(width, height) {
+
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+
+    var _this = {};
+
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+
+    _this.write = function(out) {
+
+      //---------------------------------
+      // GIF Signature
+
+      out.writeString('GIF87a');
+
+      //---------------------------------
+      // Screen Descriptor
+
+      out.writeShort(_width);
+      out.writeShort(_height);
+
+      out.writeByte(0x80); // 2bit
+      out.writeByte(0);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Global Color Map
+
+      // black
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+
+      // white
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+
+      //---------------------------------
+      // Image Descriptor
+
+      out.writeString(',');
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Local Color Map
+
+      //---------------------------------
+      // Raster Data
+
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+
+      out.writeByte(lzwMinCodeSize);
+
+      var offset = 0;
+
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0x00);
+
+      //---------------------------------
+      // GIF Terminator
+      out.writeString(';');
+    };
+
+    var bitOutputStream = function(out) {
+
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+
+      var _this = {};
+
+      _this.write = function(data, length) {
+
+        if ( (data >>> length) != 0) {
+          throw 'length over';
+        }
+
+        while (_bitLength + length >= 8) {
+          _out.writeByte(0xff & ( (data << _bitLength) | _bitBuffer) );
+          length -= (8 - _bitLength);
+          data >>>= (8 - _bitLength);
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+
+        _bitBuffer = (data << _bitLength) | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+
+      _this.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+
+      return _this;
+    };
+
+    var getLZWRaster = function(lzwMinCodeSize) {
+
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+
+      // Setup LZWTable
+      var table = lzwTable();
+
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i) );
+      }
+      table.add(String.fromCharCode(clearCode) );
+      table.add(String.fromCharCode(endCode) );
+
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+
+      // clear code
+      bitOut.write(clearCode, bitLength);
+
+      var dataIndex = 0;
+
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+
+      while (dataIndex < _data.length) {
+
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+
+        if (table.contains(s + c) ) {
+
+          s = s + c;
+
+        } else {
+
+          bitOut.write(table.indexOf(s), bitLength);
+
+          if (table.size() < 0xfff) {
+
+            if (table.size() == (1 << bitLength) ) {
+              bitLength += 1;
+            }
+
+            table.add(s + c);
+          }
+
+          s = c;
+        }
+      }
+
+      bitOut.write(table.indexOf(s), bitLength);
+
+      // end code
+      bitOut.write(endCode, bitLength);
+
+      bitOut.flush();
+
+      return byteOut.toByteArray();
+    };
+
+    var lzwTable = function() {
+
+      var _map = {};
+      var _size = 0;
+
+      var _this = {};
+
+      _this.add = function(key) {
+        if (_this.contains(key) ) {
+          throw 'dup key:' + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+
+      _this.size = function() {
+        return _size;
+      };
+
+      _this.indexOf = function(key) {
+        return _map[key];
+      };
+
+      _this.contains = function(key) {
+        return typeof _map[key] != 'undefined';
+      };
+
+      return _this;
+    };
+
+    return _this;
+  };
+
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y) );
+      }
+    }
+
+    var b = byteArrayOutputStream();
+    gif.write(b);
+
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+
+    return 'data:image/gif;base64,' + base64;
+  };
+
+  //---------------------------------------------------------------------
+  // returns qrcode function.
+
+  return qrcode;
+}();
+
+// multibyte support
+!function() {
+
+  qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
+    // http://stackoverflow.com/questions/18729405/how-to-convert-utf8-string-to-byte-array
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i=0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 0x80) utf8.push(charcode);
+        else if (charcode < 0x800) {
+          utf8.push(0xc0 | (charcode >> 6),
+              0x80 | (charcode & 0x3f));
+        }
+        else if (charcode < 0xd800 || charcode >= 0xe000) {
+          utf8.push(0xe0 | (charcode >> 12),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+        // surrogate pair
+        else {
+          i++;
+          // UTF-16 encodes 0x10000-0x10FFFF by
+          // subtracting 0x10000 and splitting the
+          // 20 bits of 0x0-0xFFFFF into two halves
+          charcode = 0x10000 + (((charcode & 0x3ff)<<10)
+            | (str.charCodeAt(i) & 0x3ff));
+          utf8.push(0xf0 | (charcode >>18),
+              0x80 | ((charcode>>12) & 0x3f),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+
+}();
+
+(function (factory) {
+  if (typeof define === 'function' && define.amd) {
+      define([], factory);
+  } else if (typeof exports === 'object') {
+      module.exports = factory();
+  }
+}(function () {
+    return qrcode;
+}));
+
+</script>
+<script>
+/* =========================================================
+   OUTILS VISUELS
+   ========================================================= */
+const F=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const bar10=(k,cls='')=>`<span class="bar10 ${cls}">${Array.from({length:10},(_,i)=>`<i class="${i<k?'on':''}"></i>`).join('')}</span>`;
+const g100=k=>`<span class="g100">${Array.from({length:100},(_,i)=>`<i class="${(i%10)*10+Math.floor(i/10)<k?'on':''}"></i>`).join('')}</span>`;
+const cake=(k,col='#FF5C8A')=>`<span class="cake" style="background:conic-gradient(${col} 0 ${k*36}deg,#FFE9C7 ${k*36}deg 360deg)"></span>`;
+const ruler=k=>`<span class="ruler">${Array.from({length:100},(_,i)=>`<i class="${i<k?'on':''}"></i>`).join('')}</span>`;
+function droite(k,label='?'){const W=520,x0=30,st=46;let t='';for(let i=0;i<=10;i++){const x=x0+i*st;t+=`<line x1="${x}" y1="${i%10?42:34}" x2="${x}" y2="${i%10?58:66}" stroke="currentColor" stroke-width="${i%10?2:4}"/>`}
+ const px=x0+k*st;return `<svg viewBox="0 0 ${W+20} 100" style="width:min(540px,90vw);color:inherit"><line x1="${x0}" y1="50" x2="${x0+10*st}" y2="50" stroke="currentColor" stroke-width="4"/>${t}<text x="${x0}" y="92" font-size="22" font-weight="800" text-anchor="middle" fill="currentColor">0</text><text x="${x0+10*st}" y="92" font-size="22" font-weight="800" text-anchor="middle" fill="currentColor">1</text><circle cx="${px}" cy="50" r="10" fill="#FF5C8A"/><text x="${px}" y="22" font-size="22" font-weight="800" text-anchor="middle" fill="#FF5C8A">${label}</text></svg>`}
+const mat=(u,d,c)=>{let h='';for(let i=0;i<u;i++)h+=`<span class="mu">${'<i></i>'.repeat(100)}</span>`;if(d)h+=`<span class="mdg">${`<span class="md">${'<i></i>'.repeat(10)}</span>`.repeat(d)}</span>`;if(c)h+=`<span class="mc">${'<i></i>'.repeat(c)}</span>`;return h?`<div class="mat">${h}</div>`:''};
+const U=(n,cls='')=>Array.from({length:n},()=>`<span class="mu ${cls}">${'<i></i>'.repeat(100)}</span>`).join('');
+const D=(n,cls='')=>`<span class="mdg">${`<span class="md ${cls}">${'<i></i>'.repeat(10)}</span>`.repeat(n)}</span>`;
+const carte=k=>{const D={u:[`<span class="mu">${'<i></i>'.repeat(100)}</span>`,'1','UNE UNITÉ'],d:[`<span class="md">${'<i></i>'.repeat(10)}</span>`,F(1,10),'UN DIXIÈME'],c:[`<span class="mc"><i></i></span>`,F(1,100),'UN CENTIÈME']}[k];return `<div class="carte"><div class="cimg">${D[0]}</div><div class="cval">${D[1]}</div><div class="cnom">${D[2]}</div></div>`};
+const DEN={10:['dixième','dixièmes'],100:['centième','centièmes'],1000:['millième','millièmes']};
+function txt(h){return String(h).replace(/<span class="fr"><span>(\d+)<\/span><span>(\d+)<\/span><\/span>/g,(m,n,d)=>DEN[d]?` ${n} ${+n>1?DEN[d][1]:DEN[d][0]} `:` ${n} sur ${d} `).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim()}
+
+/* =========================================================
+   CONTENU DE LA SEMAINE — à mettre à jour chaque semaine
+   ========================================================= */
+const SEMAINE='Semaine du 30 novembre';
+const SUBJECTS={
+  maths:{titre:'Maths',emoji:'🔢',couleur:'#3A86FF',sous:'Fractions décimales · Problèmes',mods:['fractions','ecritures','problemes'],bonus:['tables']},
+  francais:{titre:'Français',emoji:'📚',couleur:'#7B5CFF',sous:'Conjugaison · Grammaire · Orthographe · Vocabulaire · Dictée',mods:['present-2e-groupe','etre-avoir-aller','cod','eur-eure','suffixes','dictee'],bonus:['fluence']}
+};
+
+/* ---------- PROBLÈMES : fabrique les 6 étapes ---------- */
+function prob(P){const last=P.ph.length-1;return [
+ {type:'lire',et:'👀 1. Je lis',x:P.sc,q:P.ph.join(' ')},
+ {type:'clic',et:'❓ 2. Je repère la question',x:P.sc,q:'Touche la QUESTION du problème.',tk:P.ph,long:true,a:[last],h:'La question se termine par un point d\'interrogation « ? ».',e:'La question est : « '+P.ph[last]+' »'},
+ {type:'clic',multi:true,et:'🔢 3. Je trouve les données utiles',x:P.sc,q:'Touche les informations UTILES pour répondre. Attention, il y a un intrus !',tk:P.d,a:P.du,h:P.dh,e:P.de},
+ {type:'qcm',et:'🧠 4. Je choisis comment faire',x:P.sc,q:'Comment je fais ?',c:P.c,a:P.c[0],h:P.ch,e:P.ce},
+ {type:'frac',et:'✏️ 5. Je calcule',x:P.sc,q:P.kq,a:P.ka,h:P.kh,e:P.ke},
+ {type:'qcm',et:'📝 6. J\'écris ma phrase réponse',x:P.sc,q:'Quelle est la bonne phrase réponse ?',c:P.r,a:P.r[0],h:'Relis la question : la phrase réponse reprend ses mots et donne le bon résultat.',e:P.r[0]}
+]}
+const PROBLEMES=[
+ {t:'Le chocolat de Lina',niv:'⭐',sc:`<div class="scene"><div>${bar10(3)}<div class="lbl">🍫 la tablette de Lina</div></div></div>`,
+  ph:['Lina a une tablette de chocolat de 10 carreaux.','Elle a 9 ans.','Au goûter, elle mange 3 carreaux.','Quelle fraction de la tablette a-t-elle mangée ?'],
+  d:['10 carreaux','9 ans','3 carreaux'],du:[0,2],dh:'L\'âge de Lina sert-il pour savoir combien de chocolat elle a mangé ?',de:'Utiles : 10 carreaux (la tablette entière) et 3 carreaux (mangés). « 9 ans » est l\'intrus.',
+  c:['Je prends 3 carreaux sur 10 carreaux','J\'additionne 10 + 3','Je soustrais 10 − 3'],ch:'La tablette est partagée en 10 carreaux égaux : chaque carreau est un dixième.',ce:'3 carreaux sur 10 → 3 dixièmes.',
+  kq:'Écris la fraction mangée :',ka:[3,10],kh:'En haut : les carreaux mangés. En bas : le nombre de carreaux en tout.',ke:`Lina a mangé ${F(3,10)} (trois dixièmes).`,
+  r:[`Lina a mangé ${F(3,10)} de la tablette.`,`Lina a mangé ${F(10,3)} de la tablette.`,`Lina a 3 ans.`]},
+ {t:'Le gâteau de la fête',niv:'⭐⭐',sc:`<div class="scene"><div>${cake(5)}<div class="lbl">🎂 10 parts égales</div></div></div>`,
+  ph:['Pour la fête, la maîtresse coupe un gâteau en 10 parts égales.','Yanis mange 2 parts.','Sara mange 3 parts.','Il est 16 heures.','Quelle fraction du gâteau ont-ils mangée à eux deux ?'],
+  d:['10 parts','2 parts','3 parts','16 heures'],du:[0,1,2],dh:'L\'heure change-t-elle la quantité de gâteau mangée ?',de:'Utiles : 10 parts, 2 parts, 3 parts. « 16 heures » est l\'intrus.',
+  c:[`J'additionne ${F(2,10)} + ${F(3,10)}`,`Je soustrais ${F(3,10)} − ${F(2,10)}`,`Je prends ${F(2,10)} seulement`],ch:'« À eux deux » : on met ensemble les parts de Yanis et de Sara.',ce:`On additionne : ${F(2,10)} + ${F(3,10)}.`,
+  kq:`${F(2,10)} + ${F(3,10)} = ?`,ka:[5,10],kh:'On ajoute les parts : 2 + 3. Le gâteau a toujours 10 parts en tout.',ke:`${F(2,10)} + ${F(3,10)} = ${F(5,10)}`,
+  r:[`À eux deux, ils ont mangé ${F(5,10)} du gâteau.`,`À eux deux, ils ont mangé ${F(5,20)} du gâteau.`,`Ils ont mangé à 16 heures.`]},
+ {t:'Le ruban d\'Adam',niv:'⭐⭐',sc:`<div class="scene"><div>${ruler(45)}<div class="lbl">🎀 1 mètre = 100 centimètres</div></div></div>`,
+  ph:['Adam a un ruban de 1 mètre, c\'est-à-dire 100 centimètres.','Il a 3 paires de ciseaux.','Il coupe un morceau de 45 centimètres pour son bricolage.','Quelle fraction du mètre a-t-il coupée ?'],
+  d:['100 centimètres','3 paires de ciseaux','45 centimètres'],du:[0,2],dh:'Le nombre de ciseaux sert-il à mesurer le ruban ?',de:'Utiles : 100 cm (le mètre entier) et 45 cm. Les ciseaux sont l\'intrus.',
+  c:['Je prends 45 centimètres sur 100 centimètres','J\'additionne 100 + 45','Je prends 45 sur 10'],ch:'Le mètre est partagé en 100 centimètres : 1 cm est un centième de mètre.',ce:'45 cm sur 100 cm → 45 centièmes.',
+  kq:'Écris la fraction du mètre coupée :',ka:[45,100],kh:'En bas : 100, car le mètre a 100 centimètres.',ke:`Adam a coupé ${F(45,100)} du mètre.`,
+  r:[`Adam a coupé ${F(45,100)} de mètre.`,`Adam a coupé ${F(45,10)} de mètre.`,`Adam a coupé 3 ciseaux.`]},
+ {t:'Défi : les pizzas de la kermesse',niv:'⭐⭐⭐',sc:`<div class="scene"><div>${cake(10,'#FF8A3D')}<div class="lbl">🍕 pizza 1</div></div><div>${cake(10,'#FF8A3D')}<div class="lbl">🍕 pizza 2</div></div><div>${cake(7,'#FF8A3D')}<div class="lbl">🍕 pizza 3</div></div></div>`,
+  ph:['À la kermesse, chaque pizza est coupée en 10 parts égales.','25 élèves participent.','Ils mangent 2 pizzas entières et 7 parts d\'une troisième pizza.','Combien de dixièmes de pizza ont-ils mangés ?'],
+  d:['10 parts','25 élèves','2 pizzas entières','7 parts'],du:[0,2,3],dh:'Le nombre d\'élèves change-t-il le nombre de parts mangées ?',de:'Utiles : 10 parts, 2 pizzas entières, 7 parts. « 25 élèves » est l\'intrus.',
+  c:[`2 pizzas = ${F(20,10)}, puis j'ajoute ${F(7,10)}`,`J'additionne 2 + 7 = 9`,`Je prends ${F(7,10)} seulement`],ch:`Une pizza entière, c'est ${F(10,10)}. Deux pizzas entières, c'est combien de dixièmes ?`,ce:`2 pizzas = ${F(20,10)} et ${F(20,10)} + ${F(7,10)} = ?`,
+  kq:`${F(20,10)} + ${F(7,10)} = ?`,ka:[27,10],kh:'20 dixièmes + 7 dixièmes = … dixièmes.',ke:`${F(20,10)} + ${F(7,10)} = ${F(27,10)} = 2 + ${F(7,10)}`,
+  r:[`Ils ont mangé ${F(27,10)} de pizza (2 pizzas et ${F(7,10)}).`,`Ils ont mangé ${F(9,10)} de pizza.`,`25 élèves ont mangé de la pizza.`]}
+];
+
+const MODULES=[
+/* ================= MATHS ================= */
+{id:'fractions',sujet:'maths',emoji:'🟧',matiere:'Maths · Nombres',titre:'Les fractions décimales',couleur:'#3A86FF',sous:'Unités, dixièmes, centièmes : je décompose',
+ capsule:[
+  {t:'Mes 3 cartes',dire:"Voici trois cartes. Le grand carré, c'est une unité. Une colonne du grand carré, c'est un dixième. Un tout petit carré, c'est un centième.",v:`<div class="mat" style="gap:26px">${carte('u')}${carte('d')}${carte('c')}</div>`},
+  {t:'Les échanges',dire:"10 petits carrés font une colonne : 10 centièmes, c'est 1 dixième. Et 10 colonnes font le grand carré : 10 dixièmes, c'est 1 unité.",v:`<div style="font-size:1.4rem;line-height:2">10 × ${F(1,100)} = ${F(1,10)}<br>10 × ${F(1,10)} = <b class="hl">1 unité</b></div>`},
+  {t:'Le moins de cartes possible',dire:"Je veux représenter 243 centièmes. Avec le moins de cartes possible, je prends 2 unités, 4 dixièmes et 3 centièmes. 2 unités, c'est 200 centièmes. 4 dixièmes, c'est 40 centièmes. Plus 3 centièmes : en tout, 243 centièmes.",v:`<div style="font-size:1.6rem;margin-bottom:10px">${F(243,100)}</div>${mat(2,4,3)}`},
+  {t:'J\'écris la somme',dire:"Je peux donc écrire : 243 centièmes égale 2, plus 4 dixièmes, plus 3 centièmes. Astuce : regarde, on retrouve les chiffres 2, 4 et 3 dans l'ordre !",v:`<div style="font-size:1.7rem">${F(243,100)} = <span class="hl">2</span> + ${F('<span class="hl2">4</span>',10)} + ${F('<span class="hl3">3</span>',100)}</div><div style="margin-top:10px">unités · dixièmes · centièmes</div>`},
+  {t:'Avec des dixièmes',dire:"Ça marche aussi avec les dixièmes. 38 dixièmes, c'est 30 dixièmes, donc 3 unités, plus 8 dixièmes. 38 dixièmes égale 3 plus 8 dixièmes.",v:`${mat(3,8,0)}<div style="font-size:1.6rem;margin-top:10px">${F(38,10)} = 3 + ${F(8,10)}</div>`},
+  {t:'Attention au zéro',dire:"Attention au zéro ! 306 centièmes, c'est 3 unités, 0 dixième et 6 centièmes. On écrit 3, plus 6 centièmes. Il n'y a pas de carte dixième.",v:`${mat(3,0,6)}<div style="font-size:1.6rem;margin-top:10px">${F(306,100)} = 3 + ${F(6,100)}</div>`}
+ ],
+ memo:`<h3>Les fractions décimales</h3><div class="box">🟧 1 unité = ${F(10,10)} = ${F(100,100)}</div><div class="box">🔁 10 centièmes = 1 dixième · 10 dixièmes = 1 unité</div><div class="box">✏️ ${F(243,100)} = 2 + ${F(4,10)} + ${F(3,100)} <small>(unités + dixièmes + centièmes)</small></div><div class="box">🃏 Le moins de cartes possible : je fais tous les échanges.</div><div class="box">0️⃣ ${F(306,100)} = 3 + ${F(6,100)} (0 dixième)</div>`,
+ exos:[
+  {n:1,type:'qcm',q:'Combien de dixièmes faut-il pour faire 1 unité ?',c:['10','100','1','5'],a:'10',h:'Une colonne = 1 dixième. Combien de colonnes dans le grand carré ?',e:`10 dixièmes = 1 unité : ${F(10,10)} = 1`},
+  {n:1,type:'decompo',x:()=>mat(2,1,4),q:`Le grand carré est l'unité. Écris le nombre comme dans l'exemple : 1 + ${F(3,10)} + ${F(5,100)}`,a:[2,1,4],h:'Compte les grands carrés (unités), puis les colonnes (dixièmes), puis les petits carrés (centièmes).',e:`2 + ${F(1,10)} + ${F(4,100)}`},
+  {n:1,type:'decompo',x:()=>mat(1,5,7),q:'Écris le nombre représenté.',a:[1,5,7],h:'Grands carrés → unités. Colonnes → dixièmes. Petits carrés → centièmes.',e:`1 + ${F(5,10)} + ${F(7,100)}`},
+  {n:2,type:'cartes',cible:[2,4,3],den:100,q:`Représente ${F(243,100)} avec le MOINS de cartes possible.`,h:'200 centièmes = 2 unités. 40 centièmes = 4 dixièmes. Il reste 3 centièmes.',e:`${F(243,100)} = 2 + ${F(4,10)} + ${F(3,100)}`},
+  {n:2,type:'cartes',cible:[4,0,0],den:100,q:`Représente ${F(400,100)} avec le MOINS de cartes possible.`,h:'100 centièmes = 1 unité. Combien d\'unités dans 400 centièmes ?',e:`${F(400,100)} = 4 unités`},
+  {n:2,type:'cartes',cible:[3,8,0],den:10,q:`Représente ${F(38,10)} avec le MOINS de cartes possible.`,h:'Attention, ce sont des DIXIÈMES. 30 dixièmes = 3 unités.',e:`${F(38,10)} = 3 + ${F(8,10)}`},
+  {n:2,type:'decompo',x:()=>mat(0,6,8),q:'Écris le nombre représenté (il n\'y a pas d\'unité entière).',a:[0,6,8],h:'Pas de grand carré → 0 unité.',e:`0 + ${F(6,10)} + ${F(8,100)} = ${F(68,100)}`},
+  {n:3,type:'cartes',cible:[5,0,7],den:100,q:`Défi : représente ${F(507,100)} avec le MOINS de cartes possible.`,h:'500 centièmes = 5 unités. Combien de dixièmes reste-t-il ?',e:`${F(507,100)} = 5 + ${F(7,100)} (0 dixième)`},
+  {n:3,type:'decompo',x:()=>mat(1,12,5),q:'Défi : il y a plus de 10 colonnes ! Fais un échange, puis écris le nombre avec le moins de cartes.',a:[2,2,5],h:'10 colonnes = 1 unité. 12 colonnes = 1 unité + 2 colonnes.',e:`1 unité + 12 dixièmes + 5 centièmes = 2 + ${F(2,10)} + ${F(5,100)}`},
+  {n:3,type:'frac',q:`Défi : 3 + ${F(4,10)} + ${F(6,100)} = ?`,a:[346,100],exact:true,h:'Mets tout en centièmes : 3 unités = 300 centièmes, 4 dixièmes = 40 centièmes.',e:`300 + 40 + 6 = 346 → ${F(346,100)}`}
+ ]},
+{id:'ecritures',sujet:'maths',emoji:'🔄',matiere:'Maths · Nombres',titre:'La machine à échanger',couleur:'#22B573',sous:'Un nombre, plusieurs écritures (ex. 4, 5, 6)',
+ capsule:[
+  {t:'La machine à échanger',dire:"Voici la machine à échanger ! Elle découpe les carrés. Un grand carré, c'est une unité. Si je le découpe en colonnes, j'obtiens 10 colonnes : 10 dixièmes.",v:()=>`<div class="mat">${U(1)}<span style="font-size:2.2rem">✂️ ➜</span>${U(1,'cd')}</div><div style="font-size:1.5rem;margin-top:10px">1 = ${F(10,10)}</div>`},
+  {t:'Je découpe encore',dire:"Si je découpe le grand carré en tout petits carrés, j'obtiens 100 petits carrés : 100 centièmes. Donc 1 égale 100 centièmes.",v:()=>`<div class="mat">${U(1)}<span style="font-size:2.2rem">✂️ ➜</span>${U(1,'cc')}</div><div style="font-size:1.5rem;margin-top:10px">1 = ${F(100,100)}</div>`},
+  {t:'Une colonne',dire:"Et une colonne ? Je la découpe en petits carrés : il y en a 10. Un dixième égale 10 centièmes.",v:()=>`<div class="mat">${D(1)}<span style="font-size:2.2rem">✂️ ➜</span>${D(1,'cc')}</div><div style="font-size:1.5rem;margin-top:10px">${F(1,10)} = ${F(10,100)}</div>`},
+  {t:'L\'astuce du zéro',dire:"Astuce ! Quand je passe des unités aux dixièmes, ou des dixièmes aux centièmes, chaque morceau est coupé en 10. J'écris un zéro de plus. 4 unités égale 40 dixièmes. 3 dixièmes égale 30 centièmes.",v:()=>`<div style="font-size:1.5rem;line-height:2">4 = ${F('4<span class="hl">0</span>',10)}<br>${F(3,10)} = ${F('3<span class="hl">0</span>',100)}</div><div style="margin-top:6px">✂️ coupé en 10 → un zéro de plus</div>`},
+  {t:'Plusieurs écritures',dire:"Un même nombre peut s'écrire de plusieurs façons. Regarde : 2 grands carrés, 4 colonnes et 6 petits carrés. C'est 2 plus 4 dixièmes plus 6 centièmes. C'est aussi 246 centièmes. Ce sont des étiquettes différentes pour le même nombre !",v:()=>`${mat(2,4,6)}<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><span class="etiq sm">2 + ${F(4,10)} + ${F(6,100)}</span><span class="etiq sm">${F(246,100)}</span><span class="etiq sm">246 centièmes</span></div>`}
+ ],
+ memo:`<h3>La machine à échanger</h3><div class="box">✂️ 1 unité = ${F(10,10)} = ${F(100,100)}</div><div class="box">✂️ ${F(1,10)} = ${F(10,100)}</div><div class="box">0️⃣ Coupé en 10 → j'écris un zéro de plus : 4 = ${F(40,10)} · ${F(3,10)} = ${F(30,100)}</div><div class="box">🏷️ 2 + ${F(4,10)} + ${F(6,100)} = ${F(246,100)} = 246 centièmes</div>`,
+ exos:[
+  {n:1,type:'saisie',num:true,cut:{a:()=>U(1),b:()=>U(1,'cd'),t:'1 grand carré = 10 colonnes'},q:`Complète : 1 = ${F('?',10)}`,dire:'Complète : 1 égale combien de dixièmes ?',a:['10'],h:'Appuie sur ✂️ pour découper le grand carré en colonnes, puis compte les colonnes.',e:`1 = ${F(10,10)}`},
+  {n:1,type:'saisie',num:true,cut:{a:()=>U(1),b:()=>U(1,'cc'),t:'1 grand carré = 100 petits carrés'},q:`Complète : 1 = ${F('?',100)}`,dire:'Complète : 1 égale combien de centièmes ?',a:['100'],h:'Découpe en petits carrés : 10 lignes de 10.',e:`1 = ${F(100,100)}`},
+  {n:1,type:'saisie',num:true,cut:{a:()=>D(1),b:()=>D(1,'cc'),t:'1 colonne = 10 petits carrés'},q:`Complète : ${F(1,10)} = ${F('?',100)}`,dire:'Complète : 1 dixième égale combien de centièmes ?',a:['10'],h:'Découpe la colonne en petits carrés et compte-les.',e:`${F(1,10)} = ${F(10,100)}`},
+  {n:2,type:'saisie',num:true,cut:{a:()=>U(4),b:()=>U(4,'cd'),t:'4 grands carrés × 10 colonnes = 40 colonnes'},q:`Complète : 4 = ${F('?',10)}`,dire:'Complète : 4 égale combien de dixièmes ?',a:['40'],h:'Chaque grand carré donne 10 colonnes. Compte de 10 en 10 : 10, 20, 30…',e:`4 = ${F(40,10)} (un zéro de plus !)`},
+  {n:2,type:'saisie',num:true,cut:{a:()=>D(3),b:()=>D(3,'cc'),t:'3 colonnes × 10 petits carrés = 30'},q:`Complète : ${F(3,10)} = ${F('?',100)}`,dire:'Complète : 3 dixièmes égale combien de centièmes ?',a:['30'],h:'Chaque colonne donne 10 petits carrés : 10, 20, 30.',e:`${F(3,10)} = ${F(30,100)}`},
+  {n:3,type:'saisie',num:true,cut:{a:()=>U(4),b:()=>U(4,'cc'),t:'4 grands carrés × 100 petits carrés = 400'},q:`Défi : 4 = ${F('?',100)}`,dire:'Défi : 4 égale combien de centièmes ?',a:['400'],h:'1 grand carré = 100 petits carrés. Compte de 100 en 100.',e:`4 = ${F(400,100)}`},
+  {n:3,type:'saisie',num:true,cut:{a:()=>D(8,'cc'),b:()=>D(8),t:'80 petits carrés = 8 colonnes',lbl:'🧲 Je recolle'},q:`Défi : ${F(80,100)} = ${F('?',10)}`,dire:'Défi : 80 centièmes égale combien de dixièmes ?',a:['8'],h:'Cette fois, la machine RECOLLE : 10 petits carrés font 1 colonne.',e:`${F(80,100)} = ${F(8,10)} (un zéro de moins)`},
+  {n:1,type:'qcm',keep:true,x:()=>mat(2,4,6),q:`Cette étiquette va-t-elle avec le dessin ?<div class="etiq">2 unités + 4 dixièmes + 6 centièmes</div>`,dire:"Cette étiquette va-t-elle avec le dessin ? 2 unités, plus 4 dixièmes, plus 6 centièmes.",c:['✅ Oui','❌ Non'],a:'✅ Oui',h:'Compte : les grands carrés (unités), les colonnes (dixièmes), les petits carrés (centièmes).',e:'Oui : 2 grands carrés, 4 colonnes, 6 petits carrés.'},
+  {n:1,type:'qcm',keep:true,x:()=>mat(2,4,6),q:`Cette étiquette va-t-elle avec le dessin ?<div class="etiq">${F(246,100)}</div>`,dire:'Cette étiquette va-t-elle avec le dessin ? 246 centièmes.',c:['✅ Oui','❌ Non'],a:'✅ Oui',h:'Transforme tout en petits carrés : 2 grands carrés = 200, 4 colonnes = 40, plus 6.',e:`Oui : 200 + 40 + 6 = 246 centièmes = ${F(246,100)}`},
+  {n:2,type:'qcm',keep:true,x:()=>mat(2,4,6),q:`Cette étiquette va-t-elle avec le dessin ?<div class="etiq">${F(246,10)}</div>`,dire:'Cette étiquette va-t-elle avec le dessin ? 246 dixièmes.',c:['✅ Oui','❌ Non'],a:'❌ Non',h:'Regarde le nombre du bas : 10 ou 100 ? 246 colonnes, ce serait énorme !',e:`Non ! ${F(246,10)}, ce serait 246 colonnes, donc plus de 24 grands carrés. Il faut ${F(246,100)}.`},
+  {n:2,type:'qcm',keep:true,x:()=>mat(2,4,6),q:`Cette étiquette va-t-elle avec le dessin ?<div class="etiq">2 + ${F(4,10)} + ${F(6,100)}</div>`,dire:'Cette étiquette va-t-elle avec le dessin ? 2, plus 4 dixièmes, plus 6 centièmes.',c:['✅ Oui','❌ Non'],a:'✅ Oui',h:'2 grands carrés, 4 colonnes, 6 petits carrés…',e:'Oui ! C\'est l\'écriture « grands carrés + colonnes + petits carrés ».'},
+  {n:3,type:'qcm',keep:true,x:()=>mat(2,4,6),q:`Cette étiquette va-t-elle avec le dessin ?<div class="etiq">2 + ${F(46,10)}</div>`,dire:'Cette étiquette va-t-elle avec le dessin ? 2, plus 46 dixièmes.',c:['✅ Oui','❌ Non'],a:'❌ Non',h:'46 dixièmes = 46 colonnes. Y a-t-il 46 colonnes sur le dessin ?',e:`Non ! ${F(46,10)} = 46 colonnes, c'est beaucoup trop. Il faudrait 2 + ${F(46,100)}.`},
+  {n:3,type:'qcm',keep:true,x:()=>mat(2,4,6),q:`Défi : cette étiquette va-t-elle avec le dessin ?<div class="etiq">24 dixièmes + 6 centièmes</div>`,dire:'Défi : cette étiquette va-t-elle avec le dessin ? 24 dixièmes, plus 6 centièmes.',c:['✅ Oui','❌ Non'],a:'✅ Oui',h:'Découpe les 2 grands carrés en colonnes : 20 colonnes. Plus les 4 colonnes du dessin…',e:'Oui ! 2 grands carrés = 20 colonnes, + 4 colonnes = 24 dixièmes, + 6 centièmes.'}
+ ]},
+{id:'problemes',sujet:'maths',type:'probleme',emoji:'🧩',matiere:'Maths · Résolution de problèmes',titre:'Problèmes en images',couleur:'#FF8A3D',sous:'Je résous pas à pas, en 6 étapes',
+ capsule:[
+  {t:'1. Je lis 👀',dire:"Première étape : je lis le problème, ou je l'écoute avec le haut-parleur. Je peux le lire deux fois. Je regarde bien l'image.",v:'<div style="font-size:4rem">👀📖🎧</div>'},
+  {t:'2. Je repère la question ❓',dire:"Deuxième étape : je cherche la question. C'est la phrase qui se termine par un point d'interrogation. Elle me dit ce que je dois trouver.",v:'<div style="font-size:1.4rem">Lina mange 3 carreaux. <span class="hl">Quelle fraction a-t-elle mangée ?</span></div>'},
+  {t:'3. Je trouve les données utiles 🔢',dire:"Troisième étape : je cherche les informations utiles. Attention, il y a parfois un intrus : une information qui ne sert à rien pour répondre !",v:'<div style="font-size:1.4rem"><span class="hl3">10 carreaux</span> · <span class="hl3">3 carreaux</span> · <span class="wx">9 ans</span> 🚫</div>'},
+  {t:'4. Je choisis comment faire 🧠',dire:"Quatrième étape : je réfléchis. Est-ce que je dois prendre une partie ? Ajouter ? Enlever ? Je peux m'aider en dessinant.",v:'<div style="font-size:3rem">➕ ➖ ✏️ 🎨</div>'},
+  {t:'5. Je calcule ✏️',dire:"Cinquième étape : je fais le calcul ou j'écris la fraction.",v:`<div style="font-size:2rem">${F(3,10)}</div>`},
+  {t:'6. Je réponds par une phrase 📝',dire:"Dernière étape : j'écris une phrase réponse qui reprend les mots de la question. Lina a mangé 3 dixièmes de la tablette.",v:`<div style="font-size:1.4rem">📝 Lina a mangé ${F(3,10)} de la tablette.</div>`}
+ ],
+ memo:`<h3>Ma méthode pour les problèmes</h3><div class="box">👀 1. Je lis (2 fois) et je regarde l'image.</div><div class="box">❓ 2. Je repère la question (le « ? »).</div><div class="box">🔢 3. Je garde les données utiles, j'élimine l'intrus.</div><div class="box">🧠 4. Je choisis comment faire (je peux dessiner).</div><div class="box">✏️ 5. Je calcule.</div><div class="box">📝 6. Je réponds par une phrase.</div>`,
+ problemes:PROBLEMES},
+/* ================= FRANÇAIS ================= */
+{id:'present-2e-groupe',sujet:'francais',emoji:'🌱',matiere:'Conjugaison',titre:'Le présent du 2e groupe',couleur:'#2EC4B6',sous:'finir, choisir, grandir…',
+ capsule:[
+  {t:'Reconnaître le 2e groupe',dire:"Les verbes du deuxième groupe se terminent par i r à l'infinitif, et font i s s o n s avec nous. Finir : nous finissons. Choisir : nous choisissons.",v:`<div style="font-size:1.5rem;line-height:1.9">fin<span class="hl">ir</span> → nous fin<span class="hl2">issons</span> ✅<br>chois<span class="hl">ir</span> → nous chois<span class="hl2">issons</span> ✅</div>`},
+  {t:'Attention aux pièges !',dire:"Attention : tous les verbes en i r ne sont pas du deuxième groupe. Partir fait nous partons, pas nous partissons. Partir n'est donc pas du deuxième groupe.",v:`<div style="font-size:1.5rem">part<span class="hl">ir</span> → nous part<span class="hl">ons</span> ❌<br><small>pas de « -issons » → pas 2e groupe</small></div>`},
+  {t:'Les terminaisons',dire:"Au présent, les terminaisons sont : i s, i s, i t, i s s o n s, i s s e z, i s s e n t. Je finis, tu finis, il finit, nous finissons, vous finissez, ils finissent.",v:`<div style="font-size:1.35rem;line-height:1.8">je fin<b class="hl">is</b> · tu fin<b class="hl">is</b> · il fin<b class="hl">it</b><br>nous fin<b class="hl2">issons</b> · vous fin<b class="hl2">issez</b> · ils fin<b class="hl2">issent</b></div>`},
+  {t:'L\'astuce du « -iss- »',dire:"Astuce : au pluriel, on entend toujours i s s. Nous grandissons, vous grandissez, ils grandissent.",v:`<div style="font-size:1.4rem">nous grand<span class="hl2">iss</span>ons<br>vous grand<span class="hl2">iss</span>ez<br>ils grand<span class="hl2">iss</span>ent</div>`},
+  {t:'Je m\'entraîne à le dire',dire:"Choisir au présent : je choisis, tu choisis, il choisit, nous choisissons, vous choisissez, ils choisissent.",v:`<div style="font-size:1.3rem;line-height:1.8">je choisis · tu choisis · il choisit<br>nous choisissons · vous choisissez · ils choisissent</div>`}
+ ],
+ memo:`<h3>Le présent des verbes du 2e groupe</h3><div class="box">🌱 Infinitif en <b>-ir</b> et <b>nous …issons</b>.</div><div class="box">✏️ -is · -is · -it · -issons · -issez · -issent</div><div class="box">⚠️ partir, venir, courir… ne sont pas du 2e groupe.</div>`,
+ exos:[
+  {n:1,type:'qcm',q:'Quel verbe est du 2e groupe ?',c:['grandir','partir','chanter','courir'],a:'grandir',h:'Essaie avec « nous » : nous grandissons ? nous partissons ?',e:'nous grandissons → 2e groupe.'},
+  {n:1,type:'saisie',q:'Je (finir) mes devoirs. → je ______',a:['finis'],h:'Avec « je » : -is.',e:'je finis'},
+  {n:1,type:'saisie',q:'Il (choisir) un livre. → il ______',a:['choisit'],h:'Avec « il » : -it.',e:'il choisit'},
+  {n:2,type:'qcm',q:'Nous ______ (réussir) le défi.',c:['réussissons','réussons','réussisons'],a:'réussissons',h:'Avec « nous » : -issons, avec deux « s ».',e:'nous réussissons'},
+  {n:2,type:'saisie',q:'Vous (remplir) vos cahiers. → vous ______',a:['remplissez'],h:'Avec « vous » : -issez.',e:'vous remplissez'},
+  {n:2,type:'qcm',q:'Les arbres ______ (fleurir) au printemps.',c:['fleurissent','fleurisent','fleurit'],a:'fleurissent',h:'Les arbres = ils → -issent.',e:'ils fleurissent'},
+  {n:3,type:'qcm',q:'Tu ______ (obéir) à tes parents.',c:['obéis','obéit','obéissez'],a:'obéis',h:'Avec « tu » : -is (comme avec je).',e:'tu obéis'},
+  {n:3,type:'qcm',q:'Défi : quel verbe n\'est PAS du 2e groupe ?',c:['sortir','rougir','bâtir','salir'],a:'sortir',h:'Dis « nous … » avec chaque verbe.',e:'nous sortons (pas « sortissons ») → pas 2e groupe.'}
+ ]},
+{id:'etre-avoir-aller',sujet:'francais',emoji:'⭐',matiere:'Conjugaison',titre:'Être, avoir, aller au présent',couleur:'#FF5C8A',sous:'Les 3 verbes à connaître par cœur',
+ capsule:[
+  {t:'3 verbes stars',dire:"Être, avoir et aller sont trois verbes très utilisés. Ils sont irréguliers : il faut les apprendre par cœur.",v:'<div style="font-size:2rem">⭐ être · ⭐ avoir · ⭐ aller</div>'},
+  {t:'Être',dire:"Être au présent : je suis, tu es, il est, nous sommes, vous êtes, ils sont.",v:`<div style="font-size:1.35rem;line-height:1.8">je <b class="hl">suis</b> · tu <b class="hl">es</b> · il/elle <b class="hl">est</b><br>nous <b class="hl">sommes</b> · vous <b class="hl">êtes</b> · ils/elles <b class="hl">sont</b></div>`},
+  {t:'Avoir',dire:"Avoir au présent : j'ai, tu as, il a, nous avons, vous avez, ils ont.",v:`<div style="font-size:1.35rem;line-height:1.8">j'<b class="hl2">ai</b> · tu <b class="hl2">as</b> · il/elle <b class="hl2">a</b><br>nous <b class="hl2">avons</b> · vous <b class="hl2">avez</b> · ils/elles <b class="hl2">ont</b></div>`},
+  {t:'Aller',dire:"Aller au présent : je vais, tu vas, il va, nous allons, vous allez, ils vont. Attention, aller se termine par e r mais il est du troisième groupe !",v:`<div style="font-size:1.35rem;line-height:1.8">je <b class="hl3">vais</b> · tu <b class="hl3">vas</b> · il/elle <b class="hl3">va</b><br>nous <b class="hl3">allons</b> · vous <b class="hl3">allez</b> · ils/elles <b class="hl3">vont</b></div>`},
+  {t:'Ne pas confondre',dire:"Attention à ne pas confondre : ils sont, avec être, et ils ont, avec avoir. Ils sont contents. Ils ont un chat.",v:`<div style="font-size:1.4rem;line-height:1.9">Ils <b class="hl">sont</b> contents. <small>(être)</small><br>Ils <b class="hl2">ont</b> un chat. <small>(avoir)</small></div>`}
+ ],
+ memo:`<h3>Être, avoir, aller</h3><div class="box">⭐ <b>être</b> : suis, es, est, sommes, êtes, sont</div><div class="box">⭐ <b>avoir</b> : ai, as, a, avons, avez, ont</div><div class="box">⭐ <b>aller</b> : vais, vas, va, allons, allez, vont</div><div class="box">⚠️ ils <b>sont</b> (être) ≠ ils <b>ont</b> (avoir)</div>`,
+ exos:[
+  {n:1,type:'qcm',q:'Nous ______ en CM1.',c:['sommes','avons','sont','êtes'],a:'sommes',h:'Verbe être avec « nous ».',e:'nous sommes'},
+  {n:1,type:'qcm',q:'Vous ______ un chat ?',c:['avez','avons','êtes','ont'],a:'avez',h:'Verbe avoir avec « vous ».',e:'vous avez'},
+  {n:1,type:'saisie',q:'Je (aller) à l\'école. → je ______',a:['vais'],h:'Aller avec « je » : je v…',e:'je vais'},
+  {n:2,type:'qcm',q:'Tu ______ fatigué ce matin.',c:['es','est','et'],a:'es',h:'Verbe être avec « tu ».',e:'tu es'},
+  {n:2,type:'qcm',q:'Elles ______ contentes.',c:['sont','ont','vont'],a:'sont',h:'Contentes : on dit comment elles SONT (être).',e:'elles sont contentes'},
+  {n:2,type:'saisie',q:'Nous (aller) à Chellah. → nous ______',a:['allons'],h:'Aller avec « nous » : -ons.',e:'nous allons'},
+  {n:3,type:'qcm',q:'Les élèves ______ à la piscine.',c:['vont','allent','vons'],a:'vont',h:'Aller avec « ils ». C\'est irrégulier !',e:'ils vont'},
+  {n:3,type:'qcm',q:'Défi : quelle phrase est juste ?',c:['Ils ont faim et ils sont pressés.','Ils sont faim et ils ont pressés.','Ils ont faim et ils ont pressés.'],a:'Ils ont faim et ils sont pressés.',h:'On A faim (avoir). On EST pressé (être).',e:'avoir faim → ils ont ; être pressé → ils sont.'}
+ ]},
+{id:'cod',sujet:'francais',emoji:'🎯',matiere:'Grammaire',titre:'Le COD',couleur:'#7B5CFF',sous:'Le complément d\'objet direct',
+ capsule:[
+  {t:'Le COD complète le verbe',dire:"Le C O D, c'est le complément d'objet direct. Il complète le verbe. Il est souvent placé juste après le verbe. Lina mange une pomme.",v:`<div style="font-size:1.6rem">Lina <span class="hl">mange</span> <span class="hl2">une pomme</span>.</div><div style="margin-top:8px">verbe ➜ COD</div>`},
+  {t:'La question pour le trouver',dire:"Pour trouver le C O D, je pose la question : sujet, plus verbe, plus quoi, ou qui. Lina mange quoi ? Une pomme. Une pomme est le C O D.",v:`<div style="font-size:1.4rem">Lina mange <b class="hl3">quoi ?</b> → <span class="hl2">une pomme</span></div><div style="font-size:1.2rem;margin-top:8px">Sara appelle <b class="hl3">qui ?</b> → <span class="hl2">son frère</span></div>`},
+  {t:'Pourquoi « direct » ?',dire:"On dit direct, parce qu'il n'y a pas de petit mot comme à, ou de, entre le verbe et le complément. Le C O D est collé au verbe.",v:`<div style="font-size:1.4rem">Lina mange <span class="hl2">une pomme</span> ✅ <small>direct</small><br>Lina parle <u>à</u> son amie ❌ <small>pas un COD</small></div>`},
+  {t:'Il ne bouge pas',dire:"En général, on ne peut pas déplacer le C O D au début de la phrase. Une pomme Lina mange : ça ne veut rien dire !",v:`<div style="font-size:1.4rem">Lina mange une pomme. ✅<br><span class="wx">Une pomme Lina mange.</span> ❌</div>`},
+  {t:'Attention aux autres compléments',dire:"Attention : un complément qui dit où, quand ou comment n'est pas un C O D. Les élèves écrivent un article pour le journal. Un article est le C O D. Pour le journal n'est pas un C O D.",v:`<div style="font-size:1.25rem">Les élèves écrivent <span class="hl2">un article</span> <span style="opacity:.7">pour le journal</span>.<br><small>quoi ? → un article ✅</small></div>`}
+ ],
+ memo:`<h3>Le COD</h3><div class="box">🎯 Le COD <b>complète le verbe</b>, souvent placé juste après.</div><div class="box">❓ Sujet + verbe + <b>quoi ?</b> / <b>qui ?</b></div><div class="box">🔗 « Direct » : pas de petit mot (à, de) entre le verbe et le COD.</div><div class="box">🚫 On ne peut pas le déplacer.</div>`,
+ exos:[
+  {n:1,type:'clic',q:'Touche le COD.',tk:['Le chat','attrape','une souris.'],a:[2],h:'Le chat attrape quoi ?',e:'Le chat attrape quoi ? → une souris.'},
+  {n:1,type:'clic',q:'Touche le COD.',tk:['Maman','prépare','un délicieux couscous.'],a:[2],h:'Maman prépare quoi ?',e:'un délicieux couscous = COD'},
+  {n:1,type:'qcm',q:'Quelle question pose-t-on pour trouver le COD ?',c:['Sujet + verbe + quoi ? ou qui ?','Qui est-ce qui + verbe ?','Où ? Quand ?'],a:'Sujet + verbe + quoi ? ou qui ?',h:'« Qui est-ce qui ? » sert à trouver le sujet…',e:'Pour le COD : sujet + verbe + quoi / qui ?'},
+  {n:2,type:'clic',q:'Touche le COD.',tk:['Les élèves','écrivent','un article','pour le journal.'],a:[2],h:'Les élèves écrivent quoi ? « Pour le journal » répond à la question « pour quoi faire ? ».',e:'un article = COD ; « pour le journal » n\'est pas un COD.'},
+  {n:2,type:'clic',q:'Touche le COD.',tk:['Ce matin,','Sara','a rangé','ses crayons de couleur.'],a:[3],h:'Sara a rangé quoi ? « Ce matin » dit QUAND.',e:'ses crayons de couleur = COD'},
+  {n:2,type:'qcm',q:'Dans « Nous regardons les cigognes », le COD est :',c:['les cigognes','nous','regardons'],a:'les cigognes',h:'Nous regardons quoi ?',e:'les cigognes = COD'},
+  {n:3,type:'qcm',q:'Défi : dans « Yanis parle à son ami », y a-t-il un COD ?',c:['Non, à cause du petit mot « à »','Oui : son ami','Oui : Yanis'],a:'Non, à cause du petit mot « à »',h:'Le COD est DIRECT : rien entre le verbe et lui.',e:'« à son ami » n\'est pas direct → ce n\'est pas un COD.'},
+  {n:3,type:'clic',q:'Défi : touche le COD.',tk:['Dans la cour,','les enfants','observent','un petit oiseau','avec attention.'],a:[3],h:'Les enfants observent quoi ? Élimine où et comment.',e:'un petit oiseau = COD'}
+ ]},
+{id:'eur-eure',sujet:'francais',emoji:'🌸',matiere:'Orthographe',titre:'Les noms en -eur / -eure',couleur:'#E0A800',sous:'la fleur, l\'heure, le beurre…',
+ capsule:[
+  {t:'Presque toujours -eur',dire:"Les noms qui se terminent par le son eur s'écrivent presque toujours e u r. La fleur, la peur, le moteur, le chanteur.",v:`<div style="font-size:1.5rem;line-height:1.9">la fl<b class="hl">eur</b> 🌸 · la p<b class="hl">eur</b> 😱<br>le mot<b class="hl">eur</b> 🚗 · le chant<b class="hl">eur</b> 🎤</div>`},
+  {t:'Masculin ou féminin : pareil !',dire:"Que le nom soit masculin ou féminin, c'est pareil : il s'écrit e u r. Le bonheur, la couleur, la chaleur, le facteur.",v:`<div style="font-size:1.4rem;line-height:1.9">le bonh<b class="hl">eur</b> · le fact<b class="hl">eur</b><br>la coul<b class="hl">eur</b> · la chal<b class="hl">eur</b></div>`},
+  {t:'Les exceptions',dire:"Il y a quelques exceptions à apprendre par cœur. L'heure et la demeure s'écrivent e u r e. Le beurre s'écrit avec deux r et un e.",v:`<div style="font-size:1.5rem;line-height:1.9">l'h<b class="hl2">eure</b> ⏰ · la dem<b class="hl2">eure</b> 🏠<br>le b<b class="hl2">eurre</b> 🧈</div>`},
+  {t:'Ma phrase pour retenir',dire:"Pour retenir les exceptions, je répète cette phrase : à quelle heure mets-tu le beurre dans ta demeure ?",v:'<div style="font-size:1.4rem">🧠 À quelle <b class="hl2">heure</b> mets-tu le <b class="hl2">beurre</b> dans ta <b class="hl2">demeure</b> ?</div>'},
+  {t:'Attention aux adjectifs',dire:"Attention : certains adjectifs au féminin prennent un e. Meilleur devient meilleure. Une meilleure idée. Mais ce sont des adjectifs, pas des noms !",v:'<div style="font-size:1.4rem">un meill<b class="hl">eur</b> ami → une meill<b class="hl2">eure</b> amie</div>'}
+ ],
+ memo:`<h3>Les noms en -eur</h3><div class="box">🌸 Noms en [eur] → <b>-eur</b> (masculins et féminins) : la fleur, le moteur.</div><div class="box">⚠️ Exceptions : l'<b>heure</b>, la <b>demeure</b>, le <b>beurre</b>.</div><div class="box">🧠 À quelle heure mets-tu le beurre dans ta demeure ?</div>`,
+ exos:[
+  {n:1,type:'qcm',q:'la coul___',c:['eur','eure','eurre'],a:'eur',h:'Est-ce une exception (heure, demeure, beurre) ?',e:'la couleur'},
+  {n:1,type:'qcm',q:'l\'h___ ⏰',c:['eure','eur','eurre'],a:'eure',h:'C\'est une des exceptions de la phrase magique !',e:'l\'heure'},
+  {n:1,type:'qcm',q:'le b___ 🧈',c:['eurre','eur','eure'],a:'eurre',h:'Il a deux « r » !',e:'le beurre'},
+  {n:2,type:'saisie',q:'😱 Écris le mot complet : la p…',a:['peur','lapeur'],h:'Ce n\'est pas une exception.',e:'la peur'},
+  {n:2,type:'saisie',q:'🎤 Écris le mot complet : le chant…',a:['chanteur','lechanteur'],h:'chanter → celui qui chante.',e:'le chanteur'},
+  {n:2,type:'clic',q:'Touche le mot MAL écrit.',tk:['la fleur','le moteure','la chaleur'],a:[1],h:'Seuls heure et demeure finissent par -eure.',e:'On écrit « le moteur ».'},
+  {n:3,type:'qcm',q:'Quel mot est bien écrit ?',c:['l\'odeur','l\'odeure','l\'odeurre'],a:'l\'odeur',h:'« odeur » n\'est pas dans la phrase des exceptions.',e:'l\'odeur'},
+  {n:3,type:'qcm',q:'Défi : C\'est ma ______ amie.',c:['meilleure','meilleur','meilleurre'],a:'meilleure',h:'Ici, c\'est un adjectif au féminin (amie).',e:'ma meilleure amie (adjectif féminin → -eure)'}
+ ]},
+{id:'suffixes',sujet:'francais',emoji:'🧱',matiere:'Vocabulaire',titre:'Les suffixes',couleur:'#22B573',sous:'jardin → jardinier',
+ capsule:[
+  {t:'C\'est quoi, un suffixe ?',dire:"Un suffixe est un petit morceau qu'on ajoute à la fin d'un mot pour former un nouveau mot. Jardin, plus i e r, donne jardinier.",v:`<div style="font-size:1.7rem">jardin + <span class="hl">ier</span> = jardin<span class="hl">ier</span> 👨‍🌾</div>`},
+  {t:'Radical + suffixe',dire:"Le mot de départ s'appelle le radical. Le suffixe se colle derrière. Chanter : le radical est chant. Chant, plus eur, donne chanteur.",v:`<div style="font-size:1.6rem"><span class="hl3">chant</span> + <span class="hl">eur</span> = chanteur 🎤</div><div>radical + suffixe</div>`},
+  {t:'Un suffixe a un sens',dire:"Les suffixes donnent un sens. E T T E veut dire petit : une fillette est une petite fille. I E R peut désigner un métier ou un arbre : un pommier. A B L E veut dire qu'on peut : lavable, qu'on peut laver.",v:`<div style="font-size:1.25rem;line-height:1.9">fill<b class="hl">ette</b> = petite fille<br>pomm<b class="hl">ier</b> = arbre à pommes · boulang<b class="hl">er</b> = métier<br>lav<b class="hl">able</b> = qu'on peut laver</div>`},
+  {t:'Il peut changer la nature',dire:"Un suffixe peut changer la nature du mot. Laver est un verbe. Lavage est un nom. Doux est un adjectif. Doucement est un adverbe.",v:`<div style="font-size:1.35rem;line-height:1.9">laver <small>(verbe)</small> → lav<b class="hl">age</b> <small>(nom)</small><br>doux <small>(adjectif)</small> → douce<b class="hl">ment</b> <small>(adverbe)</small></div>`},
+  {t:'Préfixe ou suffixe ?',dire:"Ne confonds pas ! Le préfixe se place au début du mot : refaire. Le suffixe se place à la fin : faiseur. Suffixe, à la fin.",v:`<div style="font-size:1.4rem"><b class="hl2">re</b>faire ⬅️ préfixe (début)<br>jardin<b class="hl">ier</b> ➡️ suffixe (fin)</div>`}
+ ],
+ memo:`<h3>Les suffixes</h3><div class="box">🧱 Le suffixe s'ajoute à la <b>fin</b> du radical : jardin + <b>ier</b>.</div><div class="box">💡 -ette = petit · -ier = arbre ou métier · -eur = celui qui fait · -able = qu'on peut</div><div class="box">🔄 Il peut changer la nature : laver → lavage.</div>`,
+ exos:[
+  {n:1,type:'clic',q:'Touche le SUFFIXE.',tk:['jardin','ier'],a:[1],h:'Le suffixe est à la FIN du mot.',e:'jardin + ier'},
+  {n:1,type:'clic',q:'Touche le SUFFIXE.',tk:['chant','eur'],a:[1],h:'Le suffixe est à la FIN du mot.',e:'chant + eur'},
+  {n:1,type:'saisie',q:'pomme + ier = ?',a:['pommier'],h:'On enlève le « e » de pomme et on ajoute « ier ».',e:'pommier 🌳'},
+  {n:2,type:'qcm',q:'Que veut dire le suffixe « -ette » dans « maisonnette » ?',c:['petite','grande','qui fait','qu\'on peut'],a:'petite',h:'Pense à « fillette ».',e:'une maisonnette = une petite maison'},
+  {n:2,type:'qcm',q:'Quel mot est formé avec un SUFFIXE ?',c:['lavable','relaver','laver'],a:'lavable',h:'Cherche un morceau ajouté à la FIN.',e:'lav + able → suffixe. (re- est un préfixe.)'},
+  {n:2,type:'saisie',q:'nager + eur = ? (celui qui nage)',a:['nageur','unnageur','lenageur'],h:'Radical « nag » + « eur ».',e:'un nageur 🏊'},
+  {n:3,type:'qcm',q:'Défi : « lent » + « ment » donne un…',c:['adverbe : lentement','nom : un lentement','verbe : lentementer'],a:'adverbe : lentement',h:'-ment transforme souvent un adjectif en adverbe.',e:'lentement est un adverbe.'},
+  {n:3,type:'qcm',q:'Défi : quel mot n\'a PAS de suffixe ?',c:['table','fillette','chanteur','lavage'],a:'table',h:'Peux-tu enlever un morceau à la fin et retrouver un autre mot ?',e:'« table » n\'est pas formé avec un suffixe.'}
+ ]},
+{id:'dictee',sujet:'francais',type:'dictee',emoji:'✍️',matiere:'Orthographe · Dictée',titre:'Ma dictée',couleur:'#3A86FF',sous:'Je choisis ma carte',
+ cartes:[
+  {id:'trous',em:'🟢',titre:'Dictée à trous',lv:'Niveau 1',couleur:'#22B573',sous:'J\'écoute et je complète les mots',type:'trous',items:[
+    {p:'La fleur a une jolie couleur.',t:['fleur','couleur']},
+    {p:'Nous finissons nos devoirs avant l\'heure du goûter.',t:['finissons','heure']},
+    {p:'Le chanteur choisit une chanson.',t:['chanteur','choisit']},
+    {p:'Ils vont au marché et ils ont du beurre.',t:['vont','ont','beurre']}]},
+  {id:'mots',em:'🔵',titre:'Dictée de mots',lv:'Niveau 2',couleur:'#3A86FF',sous:'J\'écoute et j\'écris chaque mot',type:'mots',items:[
+    {p:'la peur',pic:'😱'},{p:'le moteur',pic:'🚗'},{p:'l\'heure',pic:'⏰'},{p:'le beurre',pic:'🧈'},{p:'nous grandissons',pic:'🌱'},{p:'vous êtes',pic:'👥'},{p:'une fillette',pic:'👧'},{p:'le jardinier',pic:'👨‍🌾'}]},
+  {id:'phrases',em:'🟣',titre:'Dictée de phrases',lv:'Niveau 3',couleur:'#7B5CFF',sous:'J\'écoute et j\'écris la phrase',type:'phrases',items:[
+    {p:'Le facteur a peur du chien.'},{p:'Tu choisis une fleur rouge.'},{p:'Nous sommes à l\'heure.'},{p:'Les élèves remplissent leur cahier.'}]},
+  {id:'defi',em:'🔴',titre:'Dictée défi',lv:'Défi',couleur:'#FF5C8A',sous:'Un petit texte en 3 phrases',type:'phrases',items:[
+    {p:'Ce matin, nous allons au marché avec le directeur.'},{p:'Le vendeur choisit une jolie fleur pour ma sœur.'},{p:'Nous rougissons de bonheur !'}]}
+ ]}
+];
+
+/* ========================================================= */
+const $ = s=>document.querySelector(s);
+const app = $('#app');
+const LS='coupdepouce_v2';
+let S = load();
+function load(){try{return JSON.parse(localStorage.getItem(LS))||{nom:'',res:{},tables:{},flu:[]}}catch(e){return {nom:'',res:{},tables:{},flu:[]}}}
+function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+const MOD=id=>MODULES.find(x=>x.id===id);
+
+/* --- voix (réglable par tablette dans l'Espace enseignant) --- */
+const LSV='cdp_voix';
+let VZ=(()=>{try{return JSON.parse(localStorage.getItem(LSV))||{}}catch(e){return {}}})();
+if(!VZ.rate)VZ.rate=.75;
+let voix=null;
+function voixFr(){try{return speechSynthesis.getVoices().filter(x=>/^fr/i.test(x.lang))}catch(e){return []}}
+function scoreVoix(v){let s=0;const n=v.name;if(/fr[-_]FR/i.test(v.lang))s+=5;if(/natural|neural|online|premium|enhanced|améliorée|amélioré|siri/i.test(n))s+=10;if(/google/i.test(n))s+=6;if(/amélie|audrey|denise|vivienne|eloise|hortense|julie|thomas|henri|marie|aurélie/i.test(n))s+=3;if(/compact|eSpeak/i.test(n))s-=8;return s}
+function pickVoice(){const v=voixFr();voix=(VZ.name&&v.find(x=>x.name===VZ.name))||v.sort((a,b)=>scoreVoix(b)-scoreVoix(a))[0]||null}
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+function parle(t,onend,mult=1){try{speechSynthesis.cancel();
+  const clean=txt(t).replace(/_{2,}/g,' blanc ').replace(/…/g,' ').replace(/×/g,' fois ').replace(/−/g,' moins ');
+  const parts=clean.match(/[^.!?;:]+[.!?;:»]*/g)||[clean];
+  parts.forEach((p,k)=>{const u=new SpeechSynthesisUtterance(p.trim());u.lang='fr-FR';u.rate=Math.max(.4,VZ.rate*mult);u.pitch=1;if(voix)u.voice=voix;if(k===parts.length-1&&onend)u.onend=onend;speechSynthesis.speak(u)});
+ }catch(e){if(onend)onend()}}
+function tais(){try{speechSynthesis.cancel()}catch(e){}}
+function reglagesVoix(){
+  const v=voixFr().sort((a,b)=>scoreVoix(b)-scoreVoix(a));
+  return `<div class="panel noprint" style="margin-bottom:16px;background:#F7F7FB;box-shadow:none"><h3 style="margin-top:0">🔊 Voix de Pilou (sur cette tablette)</h3>
+  ${v.length?`<div class="field"><select id="vsel" style="flex:1;min-width:240px;font-family:inherit;font-size:1rem;padding:10px;border:3px solid #DDD6FF;border-radius:14px">${v.map(x=>`<option ${voix&&x.name===voix.name?'selected':''}>${x.name}</option>`).join('')}</select></div>`:'<p>⚠️ Aucune voix française trouvée sur cette tablette.</p>'}
+  <div class="field" style="align-items:center"><span>🐢</span><input type="range" id="vrate" min="0.5" max="1.1" step="0.05" value="${VZ.rate}" style="flex:1"><span>🐇</span><b id="vrv">${Math.round(VZ.rate*100)} %</b></div>
+  <div class="actions" style="margin-top:4px"><button class="btn rose small" id="vtest">▶ Essayer</button><button class="btn vert small" id="vsave">💾 Enregistrer</button></div>
+  <p style="font-size:.8rem;color:var(--muted)">Astuce : les voix « améliorées », « Premium » ou « Natural » sont les plus naturelles. On peut les télécharger dans les réglages de la tablette.</p></div>`;
+}
+function brancheVoix(){
+  const sel=$('#vsel'),r=$('#vrate');if(!r)return;
+  const apply=()=>{VZ.rate=+r.value;if(sel){VZ.name=sel.value;pickVoice()}$('#vrv').textContent=Math.round(VZ.rate*100)+' %'};
+  r.oninput=apply;if(sel)sel.onchange=()=>{apply();parle('Bonjour, je suis Pilou.')};
+  $('#vtest').onclick=()=>{apply();parle("Bonjour ! Je suis Pilou, ton robot coup de pouce. 243 centièmes égale 2, plus 4 dixièmes, plus 3 centièmes.")};
+  $('#vsave').onclick=()=>{apply();try{localStorage.setItem(LSV,JSON.stringify(VZ))}catch(e){}$('#vsave').textContent='✅ Enregistré'};
+}
+
+/* --- sons --- */
+let actx=null;
+function bip(ok){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const notes=ok?[523,659,784]:[300,220];notes.forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.18,actx.currentTime+i*.11);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+i*.11+.25);o.connect(g).connect(actx.destination);o.start(actx.currentTime+i*.11);o.stop(actx.currentTime+i*.11+.3)})}catch(e){}}
+
+/* --- confettis --- */
+function confetti(){const c=$('#confetti'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const cols=['#7B5CFF','#FF5C8A','#FFC93C','#2EC4B6','#3A86FF','#FF8A3D'];const P=Array.from({length:140},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,vx:(Math.random()-.5)*4,vy:2+Math.random()*4,r:Math.random()*6,s:5+Math.random()*7,c:cols[Math.random()*6|0]}));let t=0;(function f(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.r+=.1;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);x.restore()});if(++t<200)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height)})()}
+
+const BRAVO=['Bravo !','Super !','Génial !','Excellent !','Tu as trouvé !','Champion !','Trop fort !'];
+const ENCORE=['Presque ! Lis le coup de pouce et réessaie.','Pas grave, on apprend en se trompant ! Réessaie.','Courage, regarde l\'indice !'];
+const rnd=a=>a[Math.random()*a.length|0];
+const norm=s=>String(s).toLowerCase().replace(/[\s\u00a0\u202f.,!?;:«»"]/g,'').replace(/[’]/g,"'");
+const sansAcc=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+
+/* --- étoiles --- */
+function exoMax(list){return list.filter(x=>x.type!=='lire').length*2}
+function keysOf(m){if(m.type==='probleme')return m.problemes.map((_,k)=>m.id+'#'+k);if(m.type==='dictee')return m.cartes.map(c=>m.id+'#'+c.id);return [m.id]}
+function starsOf(m){return keysOf(m).reduce((a,k)=>a+(S.res[k]?S.res[k].stars:0),0)}
+function maxOf(m){if(m.type==='probleme')return m.problemes.reduce((a,p)=>a+exoMax(prob(p)),0);if(m.type==='dictee')return m.cartes.reduce((a,c)=>a+c.items.length*2,0);return exoMax(m.exos)}
+function totalStars(){let t=0;MODULES.forEach(m=>t+=starsOf(m));Object.values(S.tables).forEach(v=>t+=v);t+=Math.min(S.flu.length,3)*4;return t}
+const TOTAL_MAX=()=>MODULES.reduce((a,m)=>a+maxOf(m),0)+8*10+12;
+const NIVEAUX=['🌍 Décollage','☁️ Dans les nuages','🌙 Vers la Lune','🪐 Planète Saturne','⭐ Explorateur des étoiles'];
+
+/* ========== NAVIGATION ========== */
+function header(titre,sous,back){
+  return `<div class="top">${back!==undefined?`<button class="back noprint" onclick="go('${back}')" aria-label="Retour">⬅</button>`:''}<h1>${titre}<small>${sous||''}</small></h1><span class="pill">⭐ ${totalStars()}</span></div>`;
+}
+function go(h){tais();if(decodeURIComponent(location.hash.slice(1))===h)route();else location.hash=h}
+window.addEventListener('hashchange',route);
+function route(){
+  tais();window.scrollTo(0,0);
+  const h=decodeURIComponent(location.hash.slice(1));
+  if(h==='prof')return prof();
+  const show=()=>{
+    if(SUBJECTS[h])return subject(h);
+    if(h==='tables')return tablesHome();
+    if(h==='fluence')return fluence();
+    const m=MOD(h);if(m)return moduleHome(m);
+    home();
+  };
+  S.nom?show():askName(show);
+}
+
+function askName(next){
+  app.innerHTML=`<div style="text-align:center;padding-top:40px"><div class="big">🤖</div><h1>Salut ! Je suis Pilou, ton robot coup de pouce.</h1><p style="font-size:1.2rem">Comment tu t'appelles ?</p><div class="inrow" style="justify-content:center"><input id="nm" placeholder="Ton prénom" autocomplete="off"><button class="btn vert" id="okn">C'est parti 🚀</button></div></div>`;
+  const f=()=>{const v=$('#nm').value.trim();if(!v)return;S.nom=v.charAt(0).toUpperCase()+v.slice(1);save();next()};
+  $('#okn').onclick=f;$('#nm').onkeydown=e=>{if(e.key==='Enter')f()};
+  setTimeout(()=>parle("Salut ! Je suis Pilou, ton robot coup de pouce. Comment tu t'appelles ?"),400);
+}
+function rocket(){const tot=totalStars(),pc=Math.min(100,Math.round(tot/TOTAL_MAX()*100));return `<div class="rocketbar"><b>${NIVEAUX[Math.min(4,Math.floor(pc/20))]}</b><div class="track"><div class="fill" style="width:${pc}%"></div><span class="rk" style="left:${Math.max(3,pc)}%">🚀</span></div><b>${pc}%</b></div>`}
+const footer=()=>`<div style="text-align:center;margin-top:26px" class="noprint"><button class="btn light small" onclick="bilan()">📋 Mon bilan</button> <button class="btn light small" onclick="if(confirm('Changer de prénom ?')){S={nom:'',res:{},tables:{},flu:[]};save();route()}">👤 Ce n'est pas moi</button> <button class="btn light small" onclick="go('prof')">🔐 Espace enseignant</button></div>`;
+
+function home(){
+  app.innerHTML=header('Mon Coup de Pouce 🚀',SEMAINE)+`
+  <div class="mascot"><div class="bot">🤖</div><div class="bubble">Bonjour <b>${S.nom}</b> ! Mets ton casque 🎧 et choisis ta matière.</div></div>
+  ${rocket()}
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">${Object.entries(SUBJECTS).map(([k,s])=>`<button class="subj" style="background:${s.couleur}" onclick="go('${k}')"><span class="em">${s.emoji}</span><span><span class="t">${s.titre}</span><br><span class="s">${s.sous}</span></span></button>`).join('')}</div>${footer()}`;
+}
+function tileOf(m,back){return `<button class="tile" style="background:${m.couleur}" onclick="go('${m.id}')"><span class="stars">⭐ ${starsOf(m)}/${maxOf(m)}</span><span class="em">${m.emoji}</span><span class="tag">${m.matiere}</span><span class="t">${m.titre}</span><span class="s">${m.sous}</span></button>`}
+const BONUS={tables:`<button class="tile" style="background:#2EC4B6" onclick="go('tables')"><span class="em">🎯</span><span class="tag">Calcul mental</span><span class="t">La fusée des tables</span><span class="s">Entraîne-toi sur une table</span></button>`,
+ fluence:`<button class="tile" style="background:#FFC93C;color:#2B2D42" onclick="go('fluence')"><span class="em">🎙️</span><span class="tag">Fluence</span><span class="t">Je lis à voix haute</span><span class="s">J'écoute, je m'enregistre</span></button>`};
+function subject(k){
+  const s=SUBJECTS[k];
+  app.innerHTML=header(`${s.emoji} ${s.titre}`,SEMAINE,'')+`
+  <div class="mascot"><div class="bot">🤖</div><div class="bubble">Choisis la même activité que la classe. Pendant que tes camarades travaillent sur leur cahier, je t'aide pas à pas ! 💪</div></div>
+  <div class="sec">📅 Cette semaine en classe</div><div class="grid">${s.mods.map(id=>tileOf(MOD(id))).join('')}</div>
+  <div class="sec">🎁 Bonus</div><div class="grid">${s.bonus.map(b=>BONUS[b]).join('')}</div>${footer()}`;
+  parle(`${s.titre}. Choisis la même activité que la classe.`);
+}
+
+function moduleHome(m){
+  if(m.type==='dictee')return dicteeHome(m);
+  const extra=m.type==='probleme'?`<div class="sec">🧩 Choisis ton problème</div><div class="cards">${m.problemes.map((p,k)=>{const r=S.res[m.id+'#'+k];return `<button class="dcard" style="background:${['#22B573','#3A86FF','#7B5CFF','#FF5C8A'][k%4]}" onclick="runProb(${k})"><span class="lv">${p.niv}</span><span class="em">${['🍫','🎂','🎀','🍕'][k]||'🧩'}</span><span class="t">${p.t}</span><small>${r?'⭐ '+r.stars+'/'+exoMax(prob(p)):'Problème '+(k+1)}</small></button>`}).join('')}</div>`:'';
+  app.innerHTML=header(`${m.emoji} ${m.titre}`,m.matiere,m.sujet)+`
+  <div class="mascot"><div class="bot">🤖</div><div class="bubble">${m.type==='probleme'?'Regarde d\'abord la méthode en 6 étapes 🎬, puis choisis un problème.':'Commence par la petite vidéo 🎬, puis entraîne-toi. Si tu bloques, appuie sur 💡 !'}</div></div>
+  <div class="modes">
+    <button class="mode" style="background:${m.couleur}" onclick="capsule('${m.id}',0)"><span class="em">🎬</span>Je regarde<small>${m.type==='probleme'?'la méthode':'la vidéo explicative'}</small></button>
+    ${m.type==='probleme'?'':`<button class="mode" style="background:var(--vert)" onclick="exos('${m.id}')"><span class="em">🧩</span>Je m'entraîne<small>${m.exos.length} défis en 3 niveaux</small></button>`}
+    <button class="mode" style="background:var(--jaune);color:var(--ink)" onclick="memo('${m.id}')"><span class="em">📌</span>Mon mémo<small>${m.type==='probleme'?'les 6 étapes':'la leçon en bref'}</small></button>
+  </div>${extra}`;
+}
+function memo(id){
+  const m=MOD(id);
+  app.innerHTML=header('📌 Mon mémo',m.titre,m.id)+`<div class="panel memo">${m.memo}<div class="actions"><button class="btn" onclick="parle(document.querySelector('.memo').innerHTML)">🔊 Écouter le mémo</button>${m.exos?`<button class="btn vert" onclick="exos('${id}')">🧩 Je m'entraîne</button>`:''}</div></div>`;
+}
+
+/* --- capsule vidéo animée --- */
+let autoPlay=true;
+function capsule(id,i){
+  const m=MOD(id),st=m.capsule[i],n=m.capsule.length;
+  app.innerHTML=header('🎬 '+m.titre,m.type==='probleme'?'La méthode':'Vidéo explicative',m.id)+`
+  <div class="stage"><span class="num">Étape ${i+1} / ${n}</span><h3>${st.t}</h3><div class="vis">${typeof st.v==='function'?st.v():st.v}</div><p class="say">${st.dire}</p></div>
+  <div class="dots">${m.capsule.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div>
+  <div class="ctrl">
+    <button class="btn light" ${i===0?'disabled style="opacity:.4"':''} onclick="capsule('${id}',${i-1})">⏮ Avant</button>
+    <button class="btn rose" onclick="lireEtape()">🔊 Réécouter</button>
+    ${i<n-1?`<button class="btn" onclick="capsule('${id}',${i+1})">Suivant ⏭</button>`:(m.exos?`<button class="btn vert" onclick="exos('${id}')">🧩 Je m'entraîne !</button>`:`<button class="btn vert" onclick="go('${id}')">🧩 Je choisis un problème !</button>`)}
+  </div>
+  <div class="ctrl"><label class="pill" style="font-size:.8rem"><input type="checkbox" ${autoPlay?'checked':''} onchange="autoPlay=this.checked"> enchaîner automatiquement</label></div>`;
+  const tag='Étape '+(i+1)+' /';
+  window.lireEtape=()=>parle(st.dire,()=>{if(autoPlay&&i<n-1)setTimeout(()=>{const e=$('.stage .num');if(e&&e.textContent.startsWith(tag)&&e.textContent.includes(n)&&$('.stage h3').textContent===st.t)capsule(id,i+1)},900)});
+  setTimeout(lireEtape,350);
+}
+
+/* --- exercices (leçons + problèmes) --- */
+let E=null;
+function exos(id){const m=MOD(id);E={m,list:m.exos,key:m.id,i:0,st:m.exos.map(()=>null),stars:0,titre:m.titre,retry:`exos('${id}')`};question()}
+function runProb(k){const m=MOD('problemes'),p=m.problemes[k],list=prob(p);E={m,list,key:m.id+'#'+k,i:0,st:list.map(()=>null),stars:0,titre:p.t,retry:`runProb(${k})`};question()}
+const LVL={1:['Niveau 1 · Je découvre','#2EC4B6'],2:['Niveau 2 · Je m\'entraîne','#3A86FF'],3:['Niveau 3 · Défi','#FF5C8A']};
+function question(){
+  const {m,i,list}=E,x=list[i];let tries=0,done=false;
+  const extra=x.x?`<div class="extra">${typeof x.x==='function'?x.x():x.x}</div>`:'';
+  const cutHtml=x.cut?`<div class="extra"><div id="cutv"><div class="mat">${x.cut.a()}</div></div><div class="actions" style="justify-content:center;margin-top:10px"><button class="btn rose" id="cutb">${x.cut.lbl||'✂️ Je découpe'}</button></div><div id="cutt" style="font-weight:800;font-size:1.25rem;margin-top:8px;display:none"></div></div>`:'';
+  let body='';
+  if(x.type==='qcm'){const c=x.keep?[...x.c]:[...x.c].sort(()=>Math.random()-.5);body=`<div class="choices">${c.map(o=>`<button class="ch" data-v="${o.replace(/"/g,'&quot;')}">${o}</button>`).join('')}</div>`}
+  if(x.type==='saisie')body=`<div class="inrow"><input id="rep" autocomplete="off" autocapitalize="off" spellcheck="false" ${x.num?'inputmode="numeric"':''} placeholder="Ta réponse"><button class="btn vert" id="val">Valider ✔</button></div>${x.num?'':accBar()}`;
+  if(x.type==='frac')body=`<div class="inrow"><div class="fracin"><input id="fn" inputmode="numeric" autocomplete="off" placeholder="?"><hr><input id="fd" inputmode="numeric" autocomplete="off" placeholder="?"></div><button class="btn vert" id="val">Valider ✔</button></div>`;
+  if(x.type==='clic')body=`<div class="tokens">${x.tk.map((t,k)=>`<button class="tok ${x.long?'long':''}" data-k="${k}">${t}</button>`).join('')}</div>${x.multi?'<div class="actions"><button class="btn vert" id="val">Valider ✔</button></div>':''}`;
+  if(x.type==='cartes'){
+    body=`<div class="cartes3">${['u','d','c'].map(k=>`<div class="cstep">${carte(k)}<div class="stp"><button data-k="${k}" data-s="-1">−</button><b id="n_${k}">0</b><button data-k="${k}" data-s="1">+</button></div></div>`).join('')}</div>
+    <div class="live" id="live"></div><div class="actions"><button class="btn vert" id="val">Valider ✔</button></div>`;
+  }
+  if(x.type==='decompo'){
+    const sm=(id)=>`<input id="${id}" class="dci" inputmode="numeric" autocomplete="off" placeholder="?">`;
+    body=`<div class="inrow dcrow">${sm('du')}<b>+</b><span class="fracin">${sm('dd')}<hr><b>10</b></span><b>+</b><span class="fracin">${sm('dc')}<hr><b>100</b></span><button class="btn vert" id="val">Valider ✔</button></div>`;
+  }
+  if(x.type==='lire')body=`<div class="texte">${x.q}</div>`;
+  const badge=x.et?[x.et,m.couleur]:LVL[x.n];
+  app.innerHTML=header('🧩 '+E.titre,m.type==='probleme'?'Problème en images':'Je m\'entraîne',m.id)+`
+  <div class="panel">
+    <div class="qhead"><span class="lvl" style="background:${badge[1]}">${badge[0]}</span><div class="prog">${list.map((_,k)=>`<i class="${E.st[k]||''} ${k===i?'cur':''}"></i>`).join('')}</div></div>
+    ${extra}${cutHtml}
+    ${x.type==='lire'?`<div class="q"><button class="spk" id="spk" aria-label="Écouter">🔊</button><span>Je lis le problème (je peux l'écouter 2 fois).</span></div>`:`<div class="q"><button class="spk" id="spk" aria-label="Écouter">🔊</button><span>${x.q}</span></div>`}
+    ${body}
+    <div class="hint" id="hint">💡 ${x.h||''}</div>
+    <div class="fb" id="fb"></div>
+    <div class="actions">${x.type==='lire'?'<button class="btn vert" id="lu">J\'ai lu ✔</button>':'<button class="btn jaune" id="hb">💡 Coup de pouce</button>'}<button class="btn hidden" id="nx">Continuer ➡</button></div>
+  </div>`;
+  const dire=x.dire?x.dire:x.type==='lire'?x.q:x.q+(x.type==='qcm'?'. '+x.c.join(' ; '):'')+(x.type==='clic'&&!x.long?'. '+x.tk.join(' ; '):'');
+  $('#spk').onclick=()=>parle(dire);
+  if(x.cut){let cut=false;$('#cutb').onclick=()=>{cut=!cut;$('#cutv').innerHTML=`<div class="mat">${cut?x.cut.b():x.cut.a()}</div>`;$('#cutt').style.display=cut?'block':'none';$('#cutt').textContent='👉 '+x.cut.t;$('#cutb').textContent=cut?'↩️ Revenir':(x.cut.lbl||'✂️ Je découpe');if(cut){bip(true);parle(x.cut.t)}}}
+  const next=()=>{E.i++;E.i<list.length?question():fin()};
+  $('#nx').onclick=next;
+  if(x.type==='lire'){$('#lu').onclick=next;setTimeout(()=>parle(x.q),300);return}
+  $('#hb').onclick=()=>{$('#hint').classList.add('on');parle(x.h)};
+  const fb=$('#fb');
+  function verdict(ok,el,note){
+    if(done)return;
+    if(ok){done=true;bip(true);const s=tries===0?2:1;E.stars+=s;E.st[i]=tries===0?'ok':'mid';fb.className='fb ok';fb.innerHTML=`🎉 <b>${rnd(BRAVO)}</b> ${s===2?'⭐⭐':'⭐'}<br>${note||''}${x.e}`;parle(rnd(BRAVO));end();if(el)el.classList.add('good');}
+    else{tries++;bip(false);if(el){el.classList.add('bad');setTimeout(()=>el.classList.remove('bad'),600)}
+      if(tries<2){fb.className='fb ko';fb.innerHTML='🤔 '+rnd(ENCORE);$('#hint').classList.add('on');parle(rnd(ENCORE)+' '+x.h)}
+      else{done=true;E.st[i]='ko';fb.className='fb sol';fb.innerHTML=`📖 <b>La bonne réponse :</b> ${x.e}<br><small>Lis-la bien, tu la retrouveras plus tard !</small>`;parle('Regarde la bonne réponse. '+x.e);showGood();end()}}
+  }
+  function end(){$('#nx').classList.remove('hidden');$('#hb').classList.add('hidden')}
+  function showGood(){
+    if(x.type==='qcm')document.querySelectorAll('.ch').forEach(b=>{if(b.dataset.v===x.a)b.classList.add('good')});
+    if(x.type==='clic')document.querySelectorAll('.tok').forEach(b=>{if(x.a.includes(+b.dataset.k))b.classList.add('good')});
+    if(x.type==='saisie'){$('#rep').value=x.a[0];$('#rep').classList.add('good')}
+    if(x.type==='decompo'){$('#du').value=x.a[0];$('#dd').value=x.a[1];$('#dc').value=x.a[2];['#du','#dd','#dc'].forEach(id=>$(id).classList.add('good'))}
+    if(x.type==='frac'){$('#fn').value=x.a[0];$('#fd').value=x.a[1];$('#fn').classList.add('good');$('#fd').classList.add('good')}
+  }
+  if(x.type==='qcm')document.querySelectorAll('.ch').forEach(b=>b.onclick=()=>{if(!done)verdict(b.dataset.v===x.a,b)});
+  if(x.type==='saisie'){
+    const inp=$('#rep');window._inp=inp;
+    const v=()=>{if(done||!inp.value.trim())return;const ok=x.a.some(a=>norm(a)===norm(inp.value));if(!ok&&x.a.some(a=>sansAcc(norm(a))===sansAcc(norm(inp.value)))){fb.className='fb ko';fb.innerHTML='✏️ Presque ! Vérifie les <b>accents</b> (é, è, â…).';parle("Presque ! Vérifie les accents.");return}verdict(ok,inp)};
+    $('#val').onclick=v;inp.onkeydown=e=>{if(e.key==='Enter')v()};
+  }
+  if(x.type==='frac'){
+    const a=$('#fn'),b=$('#fd');
+    const v=()=>{if(done||!a.value||!b.value)return;const n=+a.value,d=+b.value;
+      if(n===x.a[0]&&d===x.a[1])return verdict(true,null);
+      if(!x.exact&&d&&n*x.a[1]===d*x.a[0])return verdict(true,null,`Ta fraction ${F(n,d)} est égale à la réponse attendue ! `);
+      if(n===x.a[1]&&d===x.a[0]){tries++;bip(false);fb.className='fb ko';fb.innerHTML='🔄 Tu as inversé ! En <b>haut</b> : les parts prises. En <b>bas</b> : les parts en tout.';parle("Tu as inversé ! En haut, les parts prises. En bas, les parts en tout.");if(tries>=2){tries=1}return}
+      verdict(false,null)};
+    $('#val').onclick=v;b.onkeydown=e=>{if(e.key==='Enter')v()};
+  }
+  if(x.type==='cartes'){
+    const N={u:0,d:0,c:0};const tv=x.cible[0]*100+x.cible[1]*10+x.cible[2];
+    const draw=()=>{['u','d','c'].forEach(k=>$('#n_'+k).textContent=N[k]);$('#live').innerHTML=`<div>Tu as : <b>${N.u}</b> + ${F(N.d,10)} + ${F(N.c,100)}</div><div style="margin-top:8px">${mat(N.u,N.d,N.c)||'<span style="color:var(--muted)">Ajoute des cartes avec les boutons +</span>'}</div>`};
+    document.querySelectorAll('.stp button').forEach(b=>b.onclick=()=>{if(done)return;const k=b.dataset.k;N[k]=Math.max(0,Math.min(19,N[k]+ +b.dataset.s));draw()});
+    draw();
+    $('#val').onclick=()=>{if(done)return;const v=N.u*100+N.d*10+N.c;
+      if(N.u===x.cible[0]&&N.d===x.cible[1]&&N.c===x.cible[2])return verdict(true,null);
+      if(v===tv){bip(false);fb.className='fb ko';fb.innerHTML=`👍 Ton nombre est juste ! Mais tu peux utiliser <b>moins de cartes</b> : ${N.c>=10?'échange 10 centièmes contre 1 dixième':''}${N.c>=10&&N.d>=10?', et ':''}${N.d>=10?'échange 10 dixièmes contre 1 unité':''}.`;parle(fb.innerText);return}
+      const msg=v<tv?'Il manque des cartes.':'Il y a trop de cartes.';
+      verdict(false,null);if(!done){fb.innerHTML='🤔 '+msg+' '+fb.innerHTML.replace('🤔 ','')}};
+  }
+  if(x.type==='decompo'){
+    const g=id=>+($(id).value||0),tv=x.a[0]*100+x.a[1]*10+x.a[2];
+    const v=()=>{if(done)return;if(!['#du','#dd','#dc'].some(id=>$(id).value!==''))return;const u=g('#du'),d=g('#dd'),c=g('#dc');
+      if(u===x.a[0]&&d===x.a[1]&&c===x.a[2]){['#du','#dd','#dc'].forEach(id=>$(id).classList.add('good'));return verdict(true,null)}
+      if(u*100+d*10+c===tv){bip(false);fb.className='fb ko';fb.innerHTML='👍 C\'est la bonne quantité, mais fais les <b>échanges</b> : 10 dixièmes = 1 unité, 10 centièmes = 1 dixième.';parle(fb.innerText);return}
+      verdict(false,null)};
+    $('#val').onclick=v;$('#dc').onkeydown=e=>{if(e.key==='Enter')v()};
+  }
+  if(x.type==='clic'){
+    const sel=new Set();
+    document.querySelectorAll('.tok').forEach(b=>b.onclick=()=>{if(done)return;const k=+b.dataset.k;
+      if(!x.multi){verdict(x.a.length===1&&x.a[0]===k,b)}
+      else{sel.has(k)?sel.delete(k):sel.add(k);b.style.background=sel.has(k)?'#FFE9A8':''}});
+    if(x.multi)$('#val').onclick=()=>{if(!sel.size)return;const ok=sel.size===x.a.length&&x.a.every(k=>sel.has(k));if(!ok){sel.clear();document.querySelectorAll('.tok').forEach(b=>b.style.background='')}verdict(ok,null)};
+  }
+  setTimeout(()=>parle(dire),300);
+}
+function accBar(){return `<div class="accbar">${['é','è','ê','à','â','ç','î','ô','ù','œ','\''].map(c=>`<button onmousedown="event.preventDefault()" onclick="ajoute('${c==='\''?"\\'":c}')">${c}</button>`).join('')}</div>`}
+function ajoute(c){const el=window._inp||document.activeElement;if(!el)return;const s=el.selectionStart??el.value.length;el.value=el.value.slice(0,s)+c+el.value.slice(el.selectionEnd??s);el.focus();el.selectionStart=el.selectionEnd=s+c.length}
+
+function fin(){
+  const {m,stars,key}=E,max=exoMax(E.list),prev=S.res[key];
+  finScreen(m,key,stars,max,E.titre,E.retry,prev);
+}
+function finScreen(m,key,stars,max,titre,retry,prev){
+  if(!prev||stars>=prev.stars)S.res[key]={stars,date:new Date().toLocaleDateString('fr-FR'),auto:prev?prev.auto:null};
+  S.res[key].essais=(prev&&prev.essais||0)+1;save();
+  const pc=stars/max;
+  const msg=pc>=.8?'Mission réussie ! Tu maîtrises très bien.':pc>=.5?'Beau travail ! Encore un petit entraînement et ce sera parfait.':'Tu as osé essayer, c\'est ça le plus important ! Revois la vidéo puis recommence.';
+  if(pc>=.5)confetti();
+  app.innerHTML=header('🏁 Bravo d\'avoir terminé !',titre,m.id)+`
+  <div class="panel" style="text-align:center"><div class="big">${pc>=.8?'🏆':pc>=.5?'🌟':'💪'}</div>
+  <h2 style="margin:.2em 0">${stars} étoiles sur ${max}</h2><p style="font-size:1.15rem">${msg}</p>
+  <h3>Et toi, comment tu te sens ?</h3>
+  <div class="smileys">${[['😀','J\'ai compris'],['🙂','Ça va, presque'],['😕','J\'ai besoin d\'aide']].map(([e,l],k)=>`<button data-k="${k}"><span>${e}</span><small>${l}</small></button>`).join('')}</div>
+  <div class="actions" style="justify-content:center">${m.capsule?`<button class="btn rose" onclick="capsule('${m.id}',0)">🎬 Revoir la vidéo</button>`:''}<button class="btn vert" onclick="${retry}">🔁 Recommencer</button><button class="btn light" onclick="go('${m.id}')">➡ Autre activité</button></div></div>`;
+  document.querySelectorAll('.smileys button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.smileys button').forEach(z=>z.classList.remove('sel'));b.classList.add('sel');S.res[key].auto=+b.dataset.k;save();parle(+b.dataset.k===2?"D'accord. Lève la main ou montre ton bilan à ta maîtresse, elle va t'aider.":"Merci ! Bravo pour ton travail.")});
+  parle(`${stars} étoiles. ${msg} Et toi, comment tu te sens ?`);
+}
+
+/* --- DICTÉE --- */
+function dicteeHome(m){
+  app.innerHTML=header(`${m.emoji} ${m.titre}`,m.matiere,m.sujet)+`
+  <div class="mascot"><div class="bot">🤖</div><div class="bubble">Choisis ta carte de dictée ! Tu peux écouter chaque phrase autant de fois que tu veux, et en version 🐢 lente.</div></div>
+  <div class="cards">${m.cartes.map(c=>{const r=S.res[m.id+'#'+c.id];return `<button class="dcard" style="background:${c.couleur}" onclick="dictee('${c.id}')"><span class="lv">${c.lv}</span><span class="em">${c.em}</span><span class="t">${c.titre}</span><small>${c.sous}</small><small><b>${r?'⭐ '+r.stars+'/'+c.items.length*2:c.items.length+' '+(c.type==='mots'?'mots':'phrases')}</b></small></button>`}).join('')}</div>`;
+  parle('Choisis ta carte de dictée.');
+}
+const toks=s=>s.replace(/[’]/g,"'").split(/\s+/).filter(Boolean);
+const clean=w=>w.toLowerCase().replace(/^[«"(]+|[.,!?;:»")]+$/g,'');
+function diff(att,sai){
+  const A=toks(att),B=toks(sai),a=A.map(clean),b=B.map(clean),n=a.length,m=b.length;
+  const L=Array.from({length:n+1},()=>Array(m+1).fill(0));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=a[i]===b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  const okA=new Set(),okB=new Set();let i=0,j=0;
+  while(i<n&&j<m){if(a[i]===b[j]){okA.add(i);okB.add(j);i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}
+  return {err:n-okA.size,att:A.map((w,k)=>`<span class="${okA.has(k)?'wok':'wko'}">${w}</span>`).join(' '),sai:B.map((w,k)=>okB.has(k)?w:`<span class="wx">${w}</span>`).join(' ')};
+}
+function dictee(cid){
+  const m=MOD('dictee'),c=m.cartes.find(x=>x.id===cid);let i=0,stars=0;const st=c.items.map(()=>null);
+  function draw(){
+    const it=c.items[i];let done=false;
+    let zone='';
+    if(c.type==='trous'){let h='',from=0,p=it.p;const parts=[];it.t.forEach(t=>{let k=from;while(true){k=p.indexOf(t,k);if(k<0)break;const bef=p[k-1],aft=p[k+t.length];if((!bef||!/[a-zà-ÿ]/i.test(bef))&&(!aft||!/[a-zà-ÿ]/i.test(aft)))break;k++}if(k<0)return;parts.push(p.slice(from,k));parts.push({t});from=k+t.length});parts.push(p.slice(from));
+      let n=0;zone=`<div class="phr">${parts.map(x=>typeof x==='string'?x:`<input class="trou" data-t="${x.t}" style="width:${Math.max(4,x.t.length+1.5)}ch" autocomplete="off" autocapitalize="off" spellcheck="false" onfocus="window._inp=this">`).join('')}</div>${accBar()}`}
+    else if(c.type==='mots')zone=`<div class="pic">${it.pic||''}</div><div class="inrow" style="justify-content:center"><input id="dic" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="J'écris le mot" onfocus="window._inp=this"></div>${accBar()}`;
+    else zone=`<textarea class="dic" id="dic" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="J'écris la phrase…" onfocus="window._inp=this"></textarea>${accBar()}`;
+    app.innerHTML=header(`✍️ ${c.titre}`,`${c.type==='mots'?'Mot':'Phrase'} ${i+1} / ${c.items.length}`,'dictee')+`
+    <div class="panel">
+      <div class="qhead"><span class="lvl" style="background:${c.couleur}">${c.em} ${c.lv}</span><div class="prog">${c.items.map((_,k)=>`<i class="${st[k]||''} ${k===i?'cur':''}"></i>`).join('')}</div></div>
+      <div class="actions" style="margin:4px 0 16px"><button class="btn rose" id="ec">🔊 Écouter</button><button class="btn light" id="lent">🐢 Lentement</button></div>
+      ${zone}
+      <div class="fb" id="fb"></div>
+      <div class="actions"><button class="btn vert" id="val">Valider ✔</button><button class="btn hidden" id="nx">Continuer ➡</button></div>
+    </div>`;
+    const say=()=>parle(it.p),slow=()=>parle(it.p.replace(/\s+/g,' , '),null,.7);
+    $('#ec').onclick=say;$('#lent').onclick=slow;
+    const first=document.querySelector('#dic,.trou');if(first){window._inp=first}
+    setTimeout(say,350);
+    $('#val').onclick=()=>{
+      if(done)return;const fb=$('#fb');let err=0,html='';
+      if(c.type==='trous'){const ins=[...document.querySelectorAll('.trou')];if(ins.some(x=>!x.value.trim()))return;
+        ins.forEach(x=>{const ok=x.value.trim().toLowerCase().replace(/[’]/g,"'")===x.dataset.t.toLowerCase();x.classList.add(ok?'good':'bad');if(!ok){err++;x.title=x.dataset.t}});
+        html=`<b>Correction :</b> ${it.p.replace(new RegExp('('+it.t.map(t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','g'),w=>`<span class="${ins.find(x=>x.dataset.t===w&&x.classList.contains('good'))?'wok':'wko'}">${w}</span>`)}`;}
+      else{const v=$('#dic').value.trim();if(!v)return;const d=diff(it.p,v);err=d.err;html=`<b>Correction :</b><br><span style="font-size:1.3rem">${d.att}</span>${err?`<br><small>Ce que tu as écrit : ${d.sai}</small>`:''}`}
+      done=true;const s=err===0?2:err<=2?1:0;stars+=s;st[i]=s===2?'ok':s?'mid':'ko';bip(err===0);
+      fb.className='fb '+(err===0?'ok':'ko');
+      fb.innerHTML=(err===0?`🎉 <b>${rnd(BRAVO)}</b> Zéro faute ! ⭐⭐`:`✏️ <b>${err} mot${err>1?'s':''} à corriger</b> ${s?'⭐':''} — regarde bien les mots en rouge et recopie-les dans ta tête.`)+'<br>'+html;
+      parle(err===0?rnd(BRAVO)+' Zéro faute !':'Regarde bien les mots en rouge.');
+      $('#val').classList.add('hidden');$('#nx').classList.remove('hidden');
+    };
+    $('#nx').onclick=()=>{i++;i<c.items.length?draw():finScreen(m,m.id+'#'+c.id,stars,c.items.length*2,c.titre,`dictee('${cid}')`,S.res[m.id+'#'+c.id])};
+  }
+  draw();
+}
+
+/* --- bilan élève --- */
+function bilan(){
+  const auto=['😀 compris','🙂 presque','😕 besoin d\'aide'];
+  const rows=MODULES.map(m=>{const st=starsOf(m);const ks=keysOf(m).filter(k=>S.res[k]);const au=ks.map(k=>S.res[k].auto).filter(v=>v!=null);const ess=ks.reduce((a,k)=>a+(S.res[k].essais||1),0);
+    return `<tr><td>${m.emoji} ${m.titre}</td><td>${ks.length?`⭐ ${st}/${maxOf(m)}`:'—'}</td><td>${au.length?auto[Math.max(...au)]:'—'}</td><td>${ess}</td></tr>`}).join('');
+  const tb=Object.entries(S.tables).map(([t,v])=>`table de ${t} : ${v}/10`).join(' · ')||'—';
+  app.innerHTML=header('📋 Mon bilan',S.nom,'')+`<div class="panel"><table style="width:100%;border-collapse:collapse;font-size:1rem"><tr style="text-align:left;color:var(--muted)"><th>Notion</th><th>Étoiles</th><th>Je me sens</th><th>Essais</th></tr>${rows}</table><p><b>🎯 Tables :</b> ${tb}</p><p><b>🎙️ Lectures enregistrées :</b> ${S.flu.length} ${S.flu.length?`(dernier temps : ${S.flu[S.flu.length-1].t} s)`:''}</p><p style="color:var(--muted)">Montre cet écran à ta maîtresse 👩‍🏫</p></div>`;
+}
+
+/* --- tables --- */
+function tablesHome(){
+  const cols=['#3A86FF','#7B5CFF','#FF5C8A','#FF8A3D','#2EC4B6','#22B573','#E0A800','#6B6F85'];
+  app.innerHTML=header('🎯 La fusée des tables','Choisis ta table','maths')+`<div class="mascot"><div class="bot">🤖</div><div class="bubble">Choisis la table que tu dois apprendre. 10 calculs : vise 10 sur 10 pour faire décoller la fusée !</div></div>
+  <div class="tabchoice">${[2,3,4,5,6,7,8,9].map((t,k)=>`<button style="background:${cols[k]}" onclick="tablesJeu(${t})">× ${t}<br><small style="font-size:.8rem">${S.tables[t]!=null?'⭐ '+S.tables[t]+'/10':'nouveau'}</small></button>`).join('')}</div>
+  <div class="actions" style="justify-content:center"><button class="btn" onclick="tablesJeu(0)">🔀 Tables mélangées</button></div>`;
+  parle('Choisis la table que tu veux entraîner.');
+}
+function tablesJeu(t){
+  const qs=Array.from({length:10},(_,k)=>{const a=t||2+(Math.random()*8|0);let b=k<8?[2,3,4,5,6,7,8,9][k]:2+(Math.random()*8|0);return [a,b]}).sort(()=>Math.random()-.5);
+  let i=0,score=0,cur='',lock=false;
+  function draw(){
+    const [a,b]=qs[i];
+    app.innerHTML=header('🎯 Table '+(t?'de '+t:'mélangée'),`Calcul ${i+1} / 10`,'tables')+`<div class="panel" style="text-align:center">
+    <div class="rocketbar" style="box-shadow:none;background:#F7F7FB"><div class="track"><div class="fill" style="width:${score*10}%"></div><span class="rk" style="left:${Math.max(3,score*10)}%">🚀</span></div><b>${score}/10</b></div>
+    <div class="screen">${a} × ${b} = <span id="cur" style="color:var(--violet)">${cur||'?'}</span></div>
+    <div class="fb" id="fb"></div>
+    <div class="keypad">${[1,2,3,4,5,6,7,8,9,'⌫',0,'✔'].map(k=>`<button data-k="${k}" style="${k==='✔'?'background:var(--vert);color:#fff':''}">${k}</button>`).join('')}</div></div>`;
+    parle(`${a} fois ${b}`);
+    document.querySelectorAll('.keypad button').forEach(btn=>btn.onclick=()=>{if(lock)return;const k=btn.dataset.k;
+      if(k==='⌫')cur=cur.slice(0,-1);else if(k==='✔'){if(!cur)return;check()}else if(cur.length<3)cur+=k;$('#cur').textContent=cur||'?'});
+    function check(){lock=true;const ok=+cur===a*b,fb=$('#fb');
+      if(ok){score++;bip(true);fb.className='fb ok';fb.innerHTML='🎉 '+rnd(BRAVO)}
+      else{bip(false);fb.className='fb sol';fb.innerHTML=`${a} × ${b} = <b>${a*b}</b> — redis-le dans ta tête !`;parle(`${a} fois ${b} égale ${a*b}`)}
+      setTimeout(()=>{lock=false;cur='';i++;i<10?draw():finT()},ok?900:2600)}
+  }
+  function finT(){
+    const key=t||'mix';if(S.tables[key]==null||score>S.tables[key])S.tables[key]=score;save();
+    if(score>=8)confetti();
+    app.innerHTML=header('🎯 Résultat','Table '+(t||'mélangée'),'tables')+`<div class="panel" style="text-align:center"><div class="big">${score>=8?'🚀':'💪'}</div><h2>${score} / 10</h2><p>${score===10?'Parfait ! Ta fusée est en orbite !':score>=8?'Très bien ! Encore un essai pour le 10/10 ?':'Récite ta table à voix basse, puis recommence.'}</p><div class="actions" style="justify-content:center"><button class="btn vert" onclick="tablesJeu(${t})">🔁 Rejouer</button><button class="btn light" onclick="tablesHome()">Autre table</button></div></div>`;
+    parle(`${score} sur 10 !`);
+  }
+  draw();
+}
+
+/* --- fluence --- */
+const TEXTE_FLUENCE={titre:'La sortie à Chellah',texte:`Ce matin, la classe de CM1 part en sortie. Le car s'arrête devant de grandes murailles orange. « Nous sommes à Chellah ! » dit la maîtresse. Les élèves entrent dans le jardin. Des chats dorment au soleil et des cigognes claquent du bec en haut des vieilles tours. Yanis lève la tête : « Elles ont construit leurs nids sur les ruines ! » Lina prend des notes pour le journal de la classe. Avant de repartir, tout le monde s'assoit près de la source pour pique-niquer.`};
+let rec=null,chunks=[],t0=0,timer=null;
+function fluence(){
+  const nbMots=TEXTE_FLUENCE.texte.split(/\s+/).filter(w=>/[\wÀ-ÿ]/.test(w)).length;
+  app.innerHTML=header('🎙️ Je lis à voix haute',TEXTE_FLUENCE.titre,'francais')+`
+  <div class="panel">
+    <p><b>1.</b> J'écoute le texte &nbsp; <b>2.</b> Je m'entraîne tout bas &nbsp; <b>3.</b> Je m'enregistre &nbsp; <b>4.</b> Je me réécoute</p>
+    <div class="texte">${TEXTE_FLUENCE.texte}</div>
+    <div class="actions"><button class="btn rose" onclick="parle(TEXTE_FLUENCE.texte)">🔊 1. Écouter le modèle</button><button class="btn light" onclick="tais()">⏹ Stop</button></div>
+    <div style="display:flex;align-items:center;gap:18px;margin-top:20px;flex-wrap:wrap">
+      <button class="rec" id="rec">🎙️</button><div><div style="font-size:2rem;font-weight:800" id="chrono">0 s</div><div id="recst" style="color:var(--muted)">Appuie sur le micro pour t'enregistrer</div></div>
+    </div>
+    <audio id="aud" controls class="hidden" style="width:100%;margin-top:14px"></audio>
+    <div id="auto" class="hidden"><h3>Je m'écoute et je coche :</h3>
+      ${['J\'ai lu sans buter sur les mots','J\'ai respecté les points et les virgules','J\'ai mis le ton (dialogues, exclamations)','J\'ai lu assez fort et clairement'].map(l=>`<label class="check"><input type="checkbox"> ${l}</label>`).join('')}
+      <div class="fb ok" id="mpm"></div>
+    </div>
+  </div>`;
+  const btn=$('#rec');
+  btn.onclick=async()=>{
+    if(rec&&rec.state==='recording'){rec.stop();return}
+    try{tais();const stream=await navigator.mediaDevices.getUserMedia({audio:true});rec=new MediaRecorder(stream);chunks=[];
+      rec.ondataavailable=e=>chunks.push(e.data);
+      rec.onstop=()=>{clearInterval(timer);stream.getTracks().forEach(t=>t.stop());btn.classList.remove('on');btn.textContent='🎙️';
+        const sec=Math.max(1,Math.round((Date.now()-t0)/1000));const a=$('#aud');a.src=URL.createObjectURL(new Blob(chunks,{type:rec.mimeType||'audio/webm'}));a.classList.remove('hidden');
+        $('#recst').textContent='4. Réécoute-toi ! Tu peux recommencer autant de fois que tu veux.';$('#auto').classList.remove('hidden');
+        const mpm=Math.round(nbMots/sec*60);$('#mpm').innerHTML=`⏱️ Tu as lu ${nbMots} mots en ${sec} secondes → environ <b>${mpm} mots par minute</b>.`;
+        S.flu.push({d:new Date().toLocaleDateString('fr-FR'),t:sec,mpm});save();parle('Bravo ! Maintenant, réécoute-toi.')};
+      rec.start();t0=Date.now();btn.classList.add('on');btn.textContent='⏹';$('#recst').textContent='3. Je lis… appuie sur ⏹ à la fin';
+      timer=setInterval(()=>$('#chrono').textContent=Math.round((Date.now()-t0)/1000)+' s',250);
+    }catch(e){$('#recst').textContent='⚠️ Le micro n\'est pas autorisé sur cette tablette. Demande à ta maîtresse.'}
+  };
+}
+
+/* --- espace enseignant --- */
+function qrSvg(link){try{const q=qrcode(0,'M');q.addData(link);q.make();return q.createSvgTag({cellSize:6,margin:2,scalable:true})}catch(e){return 'QR impossible'}}
+function prof(){
+  const base=(location.origin==='null'||location.protocol==='file:')?'':location.href.split('#')[0];
+  const main=Object.entries(SUBJECTS).map(([k,s])=>({id:k,em:s.emoji,t:s.titre,s:SEMAINE,c:s.couleur}));
+  const fines=[...MODULES.map(m=>({id:m.id,em:m.emoji,t:m.titre,s:m.matiere,c:m.couleur})),{id:'tables',em:'🎯',t:'La fusée des tables',s:'Calcul mental',c:'#2EC4B6'},{id:'fluence',em:'🎙️',t:'Je lis à voix haute',s:'Fluence',c:'#E0A800'}];
+  app.innerHTML=`<div class="noprint">${header('🔐 Espace enseignant','QR codes à imprimer','')}</div>
+  <div class="panel">
+    <div class="noprint"><p>Collez l'adresse publique de cette page (lien Netlify), puis imprimez. Les <b>2 grands QR</b> (Maths, Français) restent valables toute l'année : chaque semaine, seul le contenu change.</p>
+    <div class="field"><input id="url" value="${base}" placeholder="https://mon-site.netlify.app/"><button class="btn" id="gen">Générer les QR</button><button class="btn vert" onclick="print()">🖨️ Imprimer</button></div>
+    <label class="pill" style="font-size:.85rem"><input type="checkbox" id="fin"> Ajouter aussi un QR par notion</label></div>
+    ${reglagesVoix()}
+    <div id="qr"></div>
+    <div class="noprint" style="margin-top:20px"><button class="btn light small" onclick="if(confirm('Effacer la progression enregistrée sur CETTE tablette ?')){localStorage.removeItem(LS);S=load();go('')}">🗑️ Réinitialiser cette tablette</button></div>
+  </div>`;
+  const card=(it,u,big)=>`<div class="qrcard" style="border-color:${it.c};${big?'border-width:8px;padding:20px':''}"><div class="em" style="${big?'font-size:3rem':''}">${it.em}</div><div class="t" style="${big?'font-size:1.8rem':''}">${it.t}</div><div style="font-size:.8rem;color:#666">${big?'Coup de pouce':it.s}</div>${qrSvg(u+(it.id?'#'+it.id:''))}<div style="font-size:${big?'1rem':'.75rem'};font-weight:700">🎧 Mets ton casque et scanne-moi !</div></div>`;
+  const gen=()=>{const u=$('#url').value.trim().split('#')[0];if(!u){$('#qr').innerHTML='<p>⚠️ Indiquez d\'abord l\'adresse en ligne de la page.</p>';return}
+    $('#qr').innerHTML=`<div class="qrgrid" style="grid-template-columns:repeat(2,1fr)">${main.map(it=>card(it,u,true)).join('')}</div>`+($('#fin').checked?`<div class="qrgrid">${fines.map(it=>card(it,u)).join('')}</div>`:'')};
+  $('#gen').onclick=gen;$('#fin').onchange=gen;if(base)gen();brancheVoix();
+}
+
+route();
+</script>
+</body>
+</html>
