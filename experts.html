@@ -2519,6 +2519,7 @@ const sansAcc=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'');
 const BRAVO=['Bravo, Expert !','Excellent !','Mission réussie !','Brillant !','Impressionnant !'];
 
 /* ============ CONTENU (à mettre à jour chaque semaine) ============ */
+const MAJ='jeudi 3 décembre 2026 à 11 h 37';
 const SEMAINE='Semaine du 30 novembre';
 const SUBJECTS={
   maths:{titre:'Maths',emoji:'🧮',couleur:'#3A86FF',sous:'Fractions décimales · Problèmes',acts:['escape','souk','invente']},
@@ -2635,7 +2636,7 @@ function askName(next){
   const f=()=>{const v=$('#nm').value.trim();if(!v)return;S.nom=v.charAt(0).toUpperCase()+v.slice(1);save();next()};$('#okn').onclick=f;$('#nm').onkeydown=e=>{if(e.key==='Enter')f()};
   setTimeout(()=>parle('Bienvenue, futur expert ! Je suis Hulotte, la chouette des missions. Quel est ton prénom ?'),400)}
 function beltBar(){const B=belt();return `<div class="belt"><span class="bt">${B.b[1]}</span><div><b>${B.b[2]}</b><div style="font-size:.8rem;opacity:.8">${B.nx?`Encore ${B.nx[0]-B.t} ⭐ pour la ${B.nx[2].toLowerCase()} ${B.nx[1]}`:'Tu as atteint le niveau maximum !'}</div></div><div class="bar"><i style="width:${B.pc}%"></i></div></div>`}
-const foot=()=>`<div style="text-align:center;margin-top:26px" class="noprint"><button class="btn light small" onclick="go('carnet')">📒 Mon carnet de mission</button> <button class="btn light small" onclick="if(confirm('Changer de prénom ?')){S={nom:'',res:{},carnet:[]};save();route()}">👤 Ce n'est pas moi</button> <button class="btn light small" onclick="go('prof')">🔐 Espace enseignant</button></div>`;
+const foot=()=>`<div style="text-align:center;margin-top:26px" class="noprint"><button class="btn light small" onclick="go('carnet')">📒 Mon carnet de mission</button> <button class="btn light small" onclick="if(confirm('Changer de prénom ?')){S={nom:'',res:{},carnet:[]};save();route()}">👤 Ce n'est pas moi</button> <button class="btn light small" onclick="go('prof')">🔐 Espace enseignant</button><div style="margin-top:12px;font-size:.8rem;color:#B9B6F2">🔄 Mise à jour : ${MAJ}</div></div>`;
 function home(){
   app.innerHTML=header('Mission Experts 🦉',SEMAINE)+`<div class="mascot"><div class="bot">🦉</div><div class="bubble">Bravo <b>${S.nom}</b>, tu as fini ton travail ! Choisis ta matière : des missions plus difficiles t'attendent.</div></div>${beltBar()}
   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">${Object.entries(SUBJECTS).map(([k,s])=>`<button class="subj" style="background:${s.couleur}" onclick="go('${k}')"><span class="em">${s.emoji}</span><span><span class="t">${s.titre}</span><br><span class="s">${s.sous}</span></span></button>`).join('')}</div>${foot()}`}

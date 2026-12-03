@@ -2564,6 +2564,7 @@ function txt(h){return String(h).replace(/<span class="fr"><span>(\d+)<\/span><s
 /* =========================================================
    CONTENU DE LA SEMAINE — à mettre à jour chaque semaine
    ========================================================= */
+const MAJ='jeudi 3 décembre 2026 à 11 h 37';
 const SEMAINE='Semaine du 30 novembre';
 const SUBJECTS={
   maths:{titre:'Maths',emoji:'🔢',couleur:'#3A86FF',sous:'Fractions décimales · Problèmes',mods:['fractions','ecritures','comparer','ranger','problemes'],bonus:['tables']},
@@ -2901,7 +2902,7 @@ function askName(next){
   setTimeout(()=>parle("Salut ! Je suis Pilou, ton robot coup de pouce. Comment tu t'appelles ?"),400);
 }
 function rocket(){const tot=totalStars(),pc=Math.min(100,Math.round(tot/TOTAL_MAX()*100));return `<div class="rocketbar"><b>${NIVEAUX[Math.min(4,Math.floor(pc/20))]}</b><div class="track"><div class="fill" style="width:${pc}%"></div><span class="rk" style="left:${Math.max(3,pc)}%">🚀</span></div><b>${pc}%</b></div>`}
-const footer=()=>`<div style="text-align:center;margin-top:26px" class="noprint"><button class="btn light small" onclick="bilan()">📋 Mon bilan</button> <button class="btn light small" onclick="if(confirm('Changer de prénom ?')){S={nom:'',res:{},tables:{},flu:[]};save();route()}">👤 Ce n'est pas moi</button> <button class="btn light small" onclick="go('prof')">🔐 Espace enseignant</button></div>`;
+const footer=()=>`<div style="text-align:center;margin-top:26px" class="noprint"><button class="btn light small" onclick="bilan()">📋 Mon bilan</button> <button class="btn light small" onclick="if(confirm('Changer de prénom ?')){S={nom:'',res:{},tables:{},flu:[]};save();route()}">👤 Ce n'est pas moi</button> <button class="btn light small" onclick="go('prof')">🔐 Espace enseignant</button><div style="margin-top:12px;font-size:.8rem;color:var(--muted)">🔄 Mise à jour : ${MAJ}</div></div>`;
 
 function home(){
   app.innerHTML=header('Mon Coup de Pouce 🚀',SEMAINE)+`
