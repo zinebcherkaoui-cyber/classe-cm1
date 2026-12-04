@@ -2564,11 +2564,11 @@ function txt(h){return String(h).replace(/<span class="fr"><span>(\d+)<\/span><s
 /* =========================================================
    CONTENU DE LA SEMAINE — à mettre à jour chaque semaine
    ========================================================= */
-const MAJ='jeudi 3 décembre 2026 à 11 h 37';
-const SEMAINE='Semaine du 30 novembre';
+const MAJ='vendredi 4 décembre 2026 à 10 h 05';
+const SEMAINE='Début décembre';
 const SUBJECTS={
-  maths:{titre:'Maths',emoji:'🔢',couleur:'#3A86FF',sous:'Fractions décimales · Problèmes',mods:['fractions','ecritures','comparer','ranger','problemes'],bonus:['tables']},
-  francais:{titre:'Français',emoji:'📚',couleur:'#7B5CFF',sous:'Conjugaison · Grammaire · Orthographe · Vocabulaire · Dictée',mods:['present-2e-groupe','etre-avoir-aller','cod','eur-eure','suffixes','dictee'],bonus:['fluence']}
+  maths:{titre:'Maths',emoji:'🔢',couleur:'#3A86FF',sous:'Fractions décimales : je fais le point',mods:['page56','comparer','ranger','problemes'],rev:['fractions','ecritures'],bonus:['tables']},
+  francais:{titre:'Français',emoji:'📚',couleur:'#7B5CFF',sous:'COD · Être, avoir, aller · Préfixes · Dictée',mods:['cod','etre-avoir-aller','prefixes','dictee'],rev:['present-2e-groupe','eur-eure','suffixes'],bonus:['fluence']}
 };
 
 /* ---------- PROBLÈMES : fabrique les 6 étapes ---------- */
@@ -2690,6 +2690,47 @@ const MODULES=[
   {n:3,type:'tri',ordre:'asc',items:[{h:'3',c:300},{h:F(250,100),c:250},{h:F(28,10),c:280},{h:F(9,10),c:90}],q:'Range du plus PETIT au plus GRAND ↗️ : touche les étiquettes dans l\'ordre.',dire:'Range du plus petit au plus grand. Touche les étiquettes dans l\'ordre.',h:'Appuie sur 🔧 pour voir chaque nombre en centièmes. Commence par le plus petit numérateur.',e:`${F(9,10)} &lt; ${F(250,100)} &lt; ${F(28,10)} &lt; 3`},
   {n:3,type:'tri',ordre:'desc',items:[{h:'2',c:200},{h:F(185,100),c:185},{h:F(21,10),c:210},{h:`1 + ${F(19,10)}`,c:290}],q:'Défi : range du plus GRAND au plus PETIT ↘️.',dire:'Défi : range du plus grand au plus petit.',h:'1 + 19 dixièmes = 100 + 190 = 290 centièmes. Commence par le plus grand.',e:`1 + ${F(19,10)} &gt; ${F(21,10)} &gt; 2 &gt; ${F(185,100)}`}
  ]},
+{id:'page56',sujet:'maths',emoji:'📝',matiere:'Maths · Je fais le point',titre:'Je fais le point (p. 56)',couleur:'#FF5C8A',sous:'Je m\'évalue et je consolide, en douceur',
+ capsule:[
+  {t:'Ce que je sais déjà',dire:"On fait le point sur les fractions décimales ! Une unité, c'est 10 dixièmes, et c'est aussi 100 centièmes. Un dixième, c'est 10 centièmes.",v:()=>`<div class="mat">${U(1)}${D(1)}<span class="mc"><i></i></span></div><div style="font-size:1.4rem;margin-top:10px">1 = ${F(10,10)} = ${F(100,100)} · ${F(1,10)} = ${F(10,100)}</div>`},
+  {t:'Je décompose',dire:"347 centièmes, c'est 3 unités et 47 centièmes. On écrit : 3 plus 47 centièmes. Les centaines du numérateur, ce sont les unités !",v:()=>`${mat(3,4,7)}<div style="font-size:1.6rem;margin-top:10px">${F('<span class="hl">3</span>47',100)} = <span class="hl">3</span> + ${F(47,100)}</div>`},
+  {t:'Je mets tout en centièmes',dire:"5 plus 3 dixièmes : 5 unités, c'est 500 centièmes. 3 dixièmes, c'est 30 centièmes. En tout : 530 centièmes.",v:`<div style="font-size:1.6rem">5 + ${F(3,10)} = ${F(500,100)} + ${F(30,100)} = ${F(530,100)}</div>`},
+  {t:'Entre deux nombres entiers',dire:"37 dixièmes est entre 3 et 4. Pourquoi ? Parce que 3, c'est 30 dixièmes, et 4, c'est 40 dixièmes. 37 est entre 30 et 40.",v:`<div style="font-size:1.5rem;line-height:2">3 = ${F(30,10)} · 4 = ${F(40,10)}<br>${F(30,10)} &lt; ${F(37,10)} &lt; ${F(40,10)} ✅</div>`}
+ ],
+ memo:`<h3>Je fais le point</h3><div class="box">1 = ${F(10,10)} = ${F(100,100)} · ${F(1,10)} = ${F(10,100)}</div><div class="box">✂️ ${F(347,100)} = 3 + ${F(47,100)}</div><div class="box">🔧 5 + ${F(3,10)} = ${F(530,100)}</div><div class="box">📦 ${F(37,10)} est entre 3 (${F(30,10)}) et 4 (${F(40,10)})</div>`,
+ exos:[
+  {n:1,type:'qcm',cut:{a:()=>U(1),b:()=>U(1,'cd'),t:'1 grand carré = 10 colonnes = 10 dixièmes'},q:'1 est égal à…',c:[F(10,10),F(1,10),F(1,100)],a:F(10,10),h:'Découpe le grand carré en colonnes ✂️ et compte-les.',e:`1 = ${F(10,10)}`},
+  {n:1,type:'qcm',cut:{a:()=>D(1),b:()=>D(1,'cc'),t:'1 colonne = 10 petits carrés = 10 centièmes'},q:`${F(1,10)} est égal à…`,c:[F(10,100),F(1,100),F(100,10)],a:F(10,100),h:'Découpe la colonne en petits carrés ✂️.',e:`${F(1,10)} = ${F(10,100)}`},
+  {n:1,type:'qcm',q:'« 7 dixièmes » s\'écrit…',c:[F(7,10),F(7,100),F(10,7)],a:F(7,10),h:'Dixièmes → 10 en bas.',e:`7 dixièmes = ${F(7,10)}`},
+  {n:1,type:'qcm',x:()=>mat(5,3,0),q:`5 + ${F(3,10)} est égal à…`,c:[F(530,100),F(53,100),F(8,10)],a:F(530,100),h:'5 unités = 500 centièmes, 3 dixièmes = 30 centièmes.',e:`500 + 30 = 530 → ${F(530,100)}`},
+  {n:2,type:'qcm',x:()=>mat(2,1,4),q:`${F(214,100)} est égal à…`,c:[`2 + ${F(1,10)} + ${F(4,100)}`,`2 + ${F(14,10)}`,`21 + ${F(4,100)}`],a:`2 + ${F(1,10)} + ${F(4,100)}`,h:'Regarde le dessin : 2 grands carrés, 1 colonne, 4 petits carrés.',e:`${F(214,100)} = 2 + ${F(1,10)} + ${F(4,100)}`},
+  {n:2,type:'qcm',x:()=>mat(1,6,2),q:`1 + ${F(6,10)} + ${F(2,100)} est égal à…`,c:[F(162,100),F(162,10),`1 + ${F(62,10)}`],a:F(162,100),h:'Tout en centièmes : 100 + 60 + 2.',e:`100 + 60 + 2 = 162 → ${F(162,100)}`},
+  {n:2,type:'saisie',num:true,x:()=>mat(3,4,7),q:`Complète : ${F(347,100)} = 3 + ${F('?',100)}`,dire:'Complète : 347 centièmes égale 3, plus combien de centièmes ?',a:['47'],h:'Les 3 grands carrés font 300. Il reste 347 − 300 = ?',e:`${F(347,100)} = 3 + ${F(47,100)}`},
+  {n:2,type:'qcm',keep:true,cut:{a:()=>`<div style="display:flex;gap:30px;align-items:flex-end">${D(1)}<span class="mc"><i></i></span></div>`,b:()=>`<div style="display:flex;gap:30px;align-items:flex-end">${D(1)}<span class="mc"><i></i></span></div>`,t:'Une colonne (1/10) est bien plus grande qu\'un petit carré (1/100) !',lbl:'👀 Je compare'},q:'Quelle phrase est juste ?',c:[`${F(1,10)} &gt; ${F(1,100)}`,`${F(1,100)} &gt; ${F(1,10)}`],a:`${F(1,10)} &gt; ${F(1,100)}`,h:'Un dixième = une colonne. Un centième = un petit carré.',e:`${F(1,10)} = ${F(10,100)}, c'est plus grand que ${F(1,100)}.`},
+  {n:3,type:'qcm',keep:true,q:`Est-ce que 4 + ${F(5,10)} est égal à ${F(405,100)} ?`,dire:'Est-ce que 4, plus 5 dixièmes, est égal à 405 centièmes ?',c:['✅ Oui','❌ Non'],a:'❌ Non',h:'5 dixièmes = 50 centièmes. Alors 4 + 5/10 = 450 centièmes.',e:`4 + ${F(5,10)} = ${F(450,100)}, pas ${F(405,100)}. Attention aux dixièmes !`},
+  {n:3,type:'saisie',num:true,q:`Complète : 6 + ${F(2,10)} + ${F(5,100)} = ${F('?',100)}`,dire:'Complète : 6, plus 2 dixièmes, plus 5 centièmes, égale combien de centièmes ?',a:['625'],h:'600 + 20 + 5 = ?',e:`6 + ${F(2,10)} + ${F(5,100)} = ${F(625,100)}`},
+  {n:3,type:'qcm',keep:true,q:`Vrai ou faux ? ${F(37,10)} est entre 3 et 4.`,dire:'Vrai ou faux ? 37 dixièmes est entre 3 et 4.',c:['✅ Vrai','❌ Faux'],a:'✅ Vrai',h:`3 = ${F(30,10)} et 4 = ${F(40,10)}.`,e:`${F(30,10)} &lt; ${F(37,10)} &lt; ${F(40,10)} : vrai !`},
+  {n:3,type:'qcm',keep:true,q:`Vrai ou faux ? ${F(205,100)} est entre 3 et 4.`,dire:'Vrai ou faux ? 205 centièmes est entre 3 et 4.',c:['✅ Vrai','❌ Faux'],a:'❌ Faux',h:`3 = ${F(300,100)} et 4 = ${F(400,100)}.`,e:`${F(205,100)} = 2 + ${F(5,100)} : il est entre 2 et 3, donc faux !`}
+ ]},
+{id:'prefixes',sujet:'francais',emoji:'🧩',matiere:'Vocabulaire',titre:'Les préfixes',couleur:'#22B573',sous:'faire → refaire, défaire',
+ capsule:[
+  {t:'C\'est quoi, un préfixe ?',dire:"Un préfixe est un petit morceau qu'on ajoute au DÉBUT d'un mot pour en fabriquer un nouveau. Re, plus faire, donne refaire.",v:`<div style="font-size:1.8rem"><span class="hl">re</span> + faire = <span class="hl">re</span>faire 🔁</div>`},
+  {t:'re- : encore une fois',dire:"Le préfixe r e veut souvent dire : encore une fois. Relire, c'est lire encore une fois. Redire, c'est dire encore.",v:`<div style="font-size:1.5rem;line-height:2"><b class="hl">re</b>lire = lire encore<br><b class="hl">re</b>dire = dire encore</div>`},
+  {t:'Le contraire',dire:"Certains préfixes donnent le contraire. D é : défaire est le contraire de faire. I N ou I M : impossible est le contraire de possible, inconnu le contraire de connu.",v:`<div style="font-size:1.4rem;line-height:2"><b class="hl2">dé</b>faire ≠ faire<br><b class="hl2">im</b>possible ≠ possible · <b class="hl2">in</b>connu ≠ connu</div>`},
+  {t:'im- devant m, b, p',dire:"Astuce : devant m, b ou p, on écrit i m, pas i n. Impossible, imbuvable, immobile.",v:`<div style="font-size:1.4rem;line-height:2"><b class="hl2">im</b>possible · <b class="hl2">im</b>buvable · <b class="hl2">im</b>mobile<br><small>devant m · b · p</small></div>`},
+  {t:'Préfixe ou suffixe ?',dire:"Ne confonds pas : le préfixe est au début du mot, le suffixe est à la fin. Préfixe : relire. Suffixe : jardinier.",v:`<div style="font-size:1.4rem;line-height:2"><b class="hl">re</b>lire ⬅️ préfixe (début)<br>jardin<b class="hl3">ier</b> ➡️ suffixe (fin)</div>`}
+ ],
+ memo:`<h3>Les préfixes</h3><div class="box">🧩 Le préfixe se place au <b>début</b> du mot : <b>re</b>faire.</div><div class="box">🔁 re- = encore · ↩️ dé-, in-, im- = le contraire</div><div class="box">⚠️ im- devant m, b, p : impossible</div>`,
+ exos:[
+  {n:1,type:'clic',q:'Touche le PRÉFIXE.',tk:['re','lire'],a:[0],h:'Le préfixe est au DÉBUT du mot.',e:'re + lire'},
+  {n:1,type:'clic',q:'Touche le PRÉFIXE.',tk:['dé','faire'],a:[0],h:'Le préfixe est au DÉBUT du mot.',e:'dé + faire'},
+  {n:1,type:'qcm',q:'Dans « refaire », le préfixe re- veut dire…',c:['encore une fois','le contraire','petit'],a:'encore une fois',h:'Refaire = faire …',e:'refaire = faire encore une fois'},
+  {n:2,type:'saisie',q:'Le contraire de « possible » : …',a:['impossible'],h:'Ajoute un préfixe qui veut dire « le contraire ». Attention : devant p, on écrit im.',e:'impossible'},
+  {n:2,type:'saisie',q:'Le contraire de « coller » : dé…',a:['décoller'],h:'dé + coller',e:'décoller'},
+  {n:2,type:'qcm',q:'Quel mot a un préfixe ?',c:['défaire','fermer','table'],a:'défaire',h:'Cherche un petit morceau au début qu\'on peut enlever.',e:'dé + faire'},
+  {n:3,type:'qcm',q:'___patient (le contraire de patient)',c:['im','in','re'],a:'im',h:'Devant p, on écrit im.',e:'impatient'},
+  {n:3,type:'qcm',q:'Défi : quel mot n\'a PAS de préfixe ?',c:['renard','relire','refaire'],a:'renard',h:'Enlève « re » : « nard », ça existe ?',e:'« renard » n\'est pas formé avec re- !'}
+ ]},
 {id:'problemes',sujet:'maths',type:'probleme',emoji:'🧩',matiere:'Maths · Résolution de problèmes',titre:'Problèmes en images',couleur:'#FF8A3D',sous:'Je résous pas à pas, en 6 étapes',
  capsule:[
   {t:'1. Je lis 👀',dire:"Première étape : je lis le problème, ou je l'écoute avec le haut-parleur. Je peux le lire deux fois. Je regarde bien l'image.",v:'<div style="font-size:4rem">👀📖🎧</div>'},
@@ -2800,16 +2841,16 @@ const MODULES=[
 {id:'dictee',sujet:'francais',type:'dictee',emoji:'✍️',matiere:'Orthographe · Dictée',titre:'Ma dictée',couleur:'#3A86FF',sous:'Je choisis ma carte',
  cartes:[
   {id:'trous',em:'🟢',titre:'Dictée à trous',lv:'Niveau 1',couleur:'#22B573',sous:'J\'écoute et je complète les mots',type:'trous',items:[
-    {p:'La fleur a une jolie couleur.',t:['fleur','couleur']},
-    {p:'Nous finissons nos devoirs avant l\'heure du goûter.',t:['finissons','heure']},
-    {p:'Le chanteur choisit une chanson.',t:['chanteur','choisit']},
-    {p:'Ils vont au marché et ils ont du beurre.',t:['vont','ont','beurre']}]},
+    {p:'Nous allons à la piscine et nous avons froid.',t:['allons','avons']},
+    {p:'Tu es content : tu as fini ton dessin.',t:['es','as']},
+    {p:'Ils sont partis mais ils vont revenir.',t:['sont','vont']},
+    {p:'Je relis ma leçon et je défais mon sac.',t:['relis','défais']}]},
   {id:'mots',em:'🔵',titre:'Dictée de mots',lv:'Niveau 2',couleur:'#3A86FF',sous:'J\'écoute et j\'écris chaque mot',type:'mots',items:[
-    {p:'la peur',pic:'😱'},{p:'le moteur',pic:'🚗'},{p:'l\'heure',pic:'⏰'},{p:'le beurre',pic:'🧈'},{p:'nous grandissons',pic:'🌱'},{p:'vous êtes',pic:'👥'},{p:'une fillette',pic:'👧'},{p:'le jardinier',pic:'👨‍🌾'}]},
+    {p:'je vais',pic:'🚶'},{p:'tu as',pic:'🎒'},{p:'ils sont',pic:'👫'},{p:'nous allons',pic:'🚌'},{p:'vous êtes',pic:'👥'},{p:'refaire',pic:'🔁'},{p:'impossible',pic:'🚫'},{p:'défaire',pic:'🎀'}]},
   {id:'phrases',em:'🟣',titre:'Dictée de phrases',lv:'Niveau 3',couleur:'#7B5CFF',sous:'J\'écoute et j\'écris la phrase',type:'phrases',items:[
-    {p:'Le facteur a peur du chien.'},{p:'Tu choisis une fleur rouge.'},{p:'Nous sommes à l\'heure.'},{p:'Les élèves remplissent leur cahier.'}]},
+    {p:'Nous allons au marché.'},{p:'Ils ont un chat noir.'},{p:'Tu es en retard.'},{p:'Je relis ma leçon.'}]},
   {id:'defi',em:'🔴',titre:'Dictée défi',lv:'Défi',couleur:'#FF5C8A',sous:'Un petit texte en 3 phrases',type:'phrases',items:[
-    {p:'Ce matin, nous allons au marché avec le directeur.'},{p:'Le vendeur choisit une jolie fleur pour ma sœur.'},{p:'Nous rougissons de bonheur !'}]}
+    {p:'Ce matin, vous allez à l\'école.'},{p:'Les enfants ont un cadeau.'},{p:'Ils défont le paquet : c\'est impossible d\'attendre !'}]}
  ]}
 ];
 
@@ -2918,6 +2959,7 @@ function subject(k){
   app.innerHTML=header(`${s.emoji} ${s.titre}`,SEMAINE,'')+`
   <div class="mascot"><div class="bot">🤖</div><div class="bubble">Choisis la même activité que la classe. Pendant que tes camarades travaillent sur leur cahier, je t'aide pas à pas ! 💪</div></div>
   <div class="sec">📅 Cette semaine en classe</div><div class="grid">${s.mods.map(id=>tileOf(MOD(id))).join('')}</div>
+  ${s.rev&&s.rev.length?`<div class="sec">🔁 Je révise</div><div class="grid">${s.rev.map(id=>tileOf(MOD(id))).join('')}</div>`:''}
   <div class="sec">🎁 Bonus</div><div class="grid">${s.bonus.map(b=>BONUS[b]).join('')}</div>${footer()}`;
   parle(`${s.titre}. Choisis la même activité que la classe.`);
 }

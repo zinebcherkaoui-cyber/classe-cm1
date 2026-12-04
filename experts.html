@@ -2519,11 +2519,11 @@ const sansAcc=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'');
 const BRAVO=['Bravo, Expert !','Excellent !','Mission réussie !','Brillant !','Impressionnant !'];
 
 /* ============ CONTENU (à mettre à jour chaque semaine) ============ */
-const MAJ='jeudi 3 décembre 2026 à 11 h 37';
-const SEMAINE='Semaine du 30 novembre';
+const MAJ='vendredi 4 décembre 2026 à 10 h 05';
+const SEMAINE='Début décembre';
 const SUBJECTS={
   maths:{titre:'Maths',emoji:'🧮',couleur:'#3A86FF',sous:'Fractions décimales · Problèmes',acts:['escape','souk','invente']},
-  francais:{titre:'Français',emoji:'🖋️',couleur:'#7B5CFF',sous:'Orthographe · Conjugaison · Grammaire · Vocabulaire · Écriture',acts:['correcteur','fabrique','detective','atelier']}
+  francais:{titre:'Français',emoji:'🖋️',couleur:'#7B5CFF',sous:'Homophones · Accords · Être, avoir, aller · COD · Préfixes · Écriture',acts:['correcteur2','homophones','accords','chrono','detective','fabpref','atelier']}
 };
 const ACTS=[
 /* ---------- MATHS ---------- */
@@ -2552,43 +2552,77 @@ const ACTS=[
   {type:'ecrit',x:`<div class="scene">${cake(10)}${cake(4)}<div style="font-size:3rem">👧👦</div></div>`,q:'Écris un problème qui correspond à l\'image (2 gâteaux coupés en 10 parts).',checks:[{t:'J\'ai écrit au moins 3 phrases',f:s=>(s.match(/[.!?]/g)||[]).length>=3},{t:'Il y a une question (?)',f:s=>/\?/.test(s)},{t:'J\'utilise des nombres',f:s=>/\d|dix|deux|trois|quatre|cinq|six|sept|huit|neuf/i.test(s)},{t:'J\'ai ajouté une donnée INTRUSE',m:true},{t:'J\'ai écrit la solution sur mon cahier de brouillon',m:true}]}
  ]},
 /* ---------- FRANÇAIS ---------- */
-{id:'correcteur',sujet:'francais',emoji:'🔍',titre:'Le correcteur du Petit Reporter',couleur:'#E0A800',sous:'8 erreurs cachées dans l\'article',
- intro:'Tu es le correcteur du journal ! Cet article contient 8 erreurs (-eur/-eure, présent, être/avoir/aller). Touche un mot faux, puis corrige-le.',
- steps:[{type:'correcteur',titre:'Une matinée au souk',
-  texte:'Ce matin, nous [allont|allons|aller : nous allons] au marché avec le [directeure|directeur|nom en -eur, pas une exception]. Une [odeure|odeur|odeur n\'est pas une exception] de menthe [remplie|remplit|remplir : il remplit] la rue. Le vendeur [choisi|choisit|choisir : il choisit] les meilleures oranges pour nous. Les élèves [ont|sont|on est ravi : verbe être] ravis. Nous [finissont|finissons|finir : nous finissons] la visite à midi. À cette [heur|heure|heure est une exception : -eure], nous sommes déjà fatigués !'}]},
-{id:'fabrique',sujet:'francais',emoji:'🧪',titre:'La fabrique à mots',couleur:'#22B573',sous:'Les suffixes, en expert',
- intro:'Bienvenue dans la fabrique à mots ! Avec un radical et un suffixe, on fabrique de nouveaux mots.',
+{id:'correcteur2',sujet:'francais',emoji:'🔍',titre:'Le correcteur du Petit Reporter',couleur:'#E0A800',sous:'10 erreurs cachées dans l\'article',
+ intro:'Tu es le correcteur du journal ! Cet article contient 10 erreurs : homophones, accords, être, avoir et aller. Touche un mot faux, puis corrige-le.',
+ steps:[{type:'correcteur',titre:'Une sortie à la médina',
+  texte:'Ce matin, les élèves de CM1 [son|sont|être : ils sont (ils étaient)] partis [a|à|à : on ne peut pas dire « avait »] la médina. La maîtresse [à|a|avoir : elle a (elle avait)] une [grand|grande|accord au féminin : une grande carte] carte. Rania [et|est|être : elle est (elle était)] curieuse [est|et|et : on peut dire « et puis »] Yanis prend des photos. Les marchands vendent des babouches [jaune|jaunes|accord au pluriel : des babouches jaunes]. Nous [allont|allons|aller : nous allons] revenir. Les enfants [on|ont|avoir : ils ont (ils avaient)] passé une journée [magnifiques|magnifique|journée est au singulier] !'}]},
+{id:'homophones',sujet:'francais',emoji:'🎭',titre:'Le duel des homophones',couleur:'#FF5C8A',sous:'a/à · et/est · son/sont · on/ont',
+ intro:'Les homophones se prononcent pareil mais s\'écrivent différemment ! Un expert utilise ses astuces : avait, était, étaient, avaient…',
  steps:[
-  {type:'saisie',q:'🍒 L\'arbre qui donne des cerises : un …',a:['cerisier','uncerisier'],h:'cerise + ier',e:'un cerisier'},
-  {type:'saisie',q:'💃 Une personne qui danse : un …',a:['danseur','undanseur'],h:'dans(er) + eur',e:'un danseur'},
-  {type:'saisie',q:'🚰 De l\'eau qu\'on peut boire est …',a:['buvable','potable'],h:'Le suffixe -able veut dire « qu\'on peut ». Pense à « nous buvons ».',e:'buvable (ou potable)'},
-  {type:'saisie',q:'🧽 L\'action de nettoyer : le …',a:['nettoyage','lenettoyage'],h:'Le suffixe -age désigne une action.',e:'le nettoyage'},
-  {type:'qcm',q:'Quel mot n\'est PAS formé avec le suffixe -ier ?',c:['papier','pommier','poirier','cerisier'],a:'papier',h:'Peux-tu enlever -ier et trouver un mot ? pomme, poire, cerise… et « pap » ?',e:'« papier » n\'est pas formé avec un radical + -ier.'},
-  {type:'qcm',q:'« -ette », « -et » et « -on » donnent souvent un sens de…',c:['petit','grand','métier','action'],a:'petit',h:'fillette, garçonnet, ourson…',e:'Ce sont des suffixes diminutifs : petite fille, petit garçon, petit ours.'},
-  {type:'saisie',q:'Défi : doux (adjectif) → adverbe en -ment ?',a:['doucement'],h:'Le féminin de doux est douce.',e:'douce + ment = doucement'},
-  {type:'ecrit',q:'🧪 Invente un mot nouveau avec un suffixe (ex. : « un chocolatier volant »…) et écris sa définition comme dans un dictionnaire.',checks:[{t:'J\'ai écrit mon mot inventé',f:s=>s.trim().split(/\s+/).length>=1},{t:'J\'ai écrit une définition (au moins 8 mots)',f:s=>s.trim().split(/\s+/).length>=10},{t:'Je peux expliquer le radical et le suffixe',m:true}]}
+  {type:'qcm',q:'Il ___ peur ___ cause de l\'orage.',c:['a … à','à … a','a … a','à … à'],a:'a … à',h:'Remplace par « avait » : « Il avait peur » ✅ ; « avait cause » ❌.',e:'Il a (avait) peur à cause de l\'orage.'},
+  {type:'qcm',q:'Mon frère ___ grand ___ il joue au basket.',c:['est … et','et … est','est … est','et … et'],a:'est … et',h:'Remplace par « était » : « Mon frère était grand » ✅. Puis « et puis il joue ».',e:'Mon frère est (était) grand et (et puis) il joue au basket.'},
+  {type:'qcm',q:'Les enfants ___ partis avec ___ chien.',c:['sont … leur','son … leur','sont … son','son … sont'],a:'sont … leur',h:'« Les enfants étaient partis » → sont. Le chien de plusieurs enfants → leur.',e:'Les enfants sont (étaient) partis avec leur chien.'},
+  {type:'qcm',q:'Yanis range ___ cartable : ses livres ___ dedans.',c:['son … sont','sont … son','son … son','sont … sont'],a:'son … sont',h:'« son cartable » = le sien. « ses livres étaient dedans » → sont.',e:'Yanis range son cartable : ses livres sont (étaient) dedans.'},
+  {type:'qcm',q:'___ dit que les cigognes ___ construit leur nid.',c:['On … ont','Ont … on','On … on','Ont … ont'],a:'On … ont',h:'« On » = quelqu\'un (on peut dire « il »). « ont » = avaient.',e:'On (il) dit que les cigognes ont (avaient) construit leur nid.'},
+  {type:'clic',q:'Défi : touche l\'homophone MAL écrit.',tk:['Sara','à','oublié','son','livre','et','sa','trousse.'],a:[1],h:'Essaie « avait » à la place de chaque petit mot.',e:'Sara a (avait) oublié son livre et sa trousse.'},
+  {type:'clic',q:'Défi : touche l\'homophone MAL écrit.',tk:['Mes','cousins','son','venus','à','la','maison.'],a:[2],h:'« Mes cousins étaient venus »…',e:'Mes cousins sont (étaient) venus à la maison.'},
+  {type:'ecrit',q:'🎭 Écris UNE seule phrase qui contient : a, à, est et et. (Ex. : « Lina a mal à la tête et elle est fatiguée. »)',checks:[{t:'Ma phrase contient « a »',f:s=>/(^|[^a-zà-ÿ'])a([^a-zà-ÿ]|$)/i.test(s)},{t:'Ma phrase contient « à »',f:s=>/(^|[^a-zà-ÿ])à([^a-zà-ÿ]|$)/i.test(s)},{t:'Ma phrase contient « est »',f:s=>/\best\b/i.test(s)},{t:'Ma phrase contient « et »',f:s=>/\bet\b/i.test(s)},{t:'J\'ai vérifié avec avait / était',m:true}]}
  ]},
-{id:'detective',sujet:'francais',emoji:'🕵️',titre:'Détective COD',couleur:'#7B5CFF',sous:'Les phrases les plus piégées',
+{id:'accords',sujet:'francais',emoji:'👑',titre:'Les accords en folie',couleur:'#7B5CFF',sous:'Féminin et pluriel, niveau expert',
+ intro:'Transforme les groupes de mots : au féminin, au pluriel… ou les deux ! Attention, certains mots sont piégés.',
+ steps:[
+  {type:'saisie',q:'Écris au FÉMININ : un petit chat noir',a:['une petite chatte noire','unepetitechattenoire'],h:'un → une, petit → petite, chat → chatte, noir → noire.',e:'une petite chatte noire'},
+  {type:'saisie',q:'Écris au PLURIEL : le cheval blanc',a:['les chevaux blancs','leschevauxblancs'],h:'cheval → chevaux (-al → -aux).',e:'les chevaux blancs'},
+  {type:'saisie',q:'Écris au PLURIEL : un beau bateau',a:['de beaux bateaux','des beaux bateaux','debeauxbateaux','desbeauxbateaux'],h:'beau et bateau prennent un -x au pluriel.',e:'de beaux bateaux (ou des beaux bateaux)'},
+  {type:'saisie',q:'Écris au FÉMININ : un vieil homme gentil',a:['une vieille femme gentille','unevieillefemmegentille'],h:'vieil → vieille, homme → femme, gentil → gentille (deux l).',e:'une vieille femme gentille'},
+  {type:'qcm',q:'Des chaussures ______ (marron).',c:['marron','marrons','marronnes'],a:'marron',h:'Piège ! Les couleurs qui sont aussi des noms de fruits (marron, orange…) ne s\'accordent pas.',e:'des chaussures marron (marron ne s\'accorde pas !)'},
+  {type:'qcm',q:'Des robes ______ (bleu).',c:['bleues','bleus','bleu'],a:'bleues',h:'robes : féminin ET pluriel → e + s.',e:'des robes bleues'},
+  {type:'saisie',q:'Défi : au FÉMININ PLURIEL : un acteur heureux',a:['des actrices heureuses','desactricesheureuses'],h:'acteur → actrice, heureux → heureuse, puis le pluriel.',e:'des actrices heureuses'}
+ ]},
+{id:'chrono',sujet:'francais',emoji:'⚡',titre:'Le chrono des verbes',couleur:'#FF8A3D',sous:'Être, avoir, aller : bats ton record !',
+ intro:'Conjugue le plus vite possible être, avoir et aller au présent. Une erreur = 5 secondes de pénalité. Essaie de battre ton propre record !',
+ steps:[{type:'chrono',items:[
+  {q:'nous (aller)',a:'allons'},{q:'vous (être)',a:'êtes'},{q:'ils (avoir)',a:'ont'},{q:'je (aller)',a:'vais'},{q:'tu (être)',a:'es'},
+  {q:'elles (aller)',a:'vont'},{q:'nous (avoir)',a:'avons'},{q:'il (être)',a:'est'},{q:'tu (aller)',a:'vas'},{q:'vous (avoir)',a:'avez'},
+  {q:'ils (être)',a:'sont'},{q:'j\' (avoir)',a:'ai'}]}]},
+{id:'detective',sujet:'francais',emoji:'🕵️',titre:'Détective COD',couleur:'#3A86FF',sous:'Les phrases les plus piégées',
  intro:'Enquête difficile, détective ! Trouve le COD… ou découvre qu\'il n\'y en a pas. Attention aux compléments déguisés !',
  steps:[
   {type:'clic',none:true,q:'Touche le COD… ou « Pas de COD ».',tk:['Chaque matin,','au marché,','Rania','achète','des oranges bien juteuses.'],a:[4],h:'Rania achète quoi ? « Chaque matin » et « au marché » disent quand et où.',e:'des oranges bien juteuses = COD'},
   {type:'clic',none:true,q:'Touche le COD… ou « Pas de COD ».',tk:['Yanis','téléphone','à sa grand-mère.'],a:['none'],h:'Y a-t-il un petit mot entre le verbe et le complément ?',e:'Pas de COD : « à sa grand-mère » n\'est pas direct.'},
   {type:'clic',none:true,q:'Touche le COD… ou « Pas de COD ».',tk:['Le facteur','apporte','une lettre','à Sara.'],a:[2],h:'Le facteur apporte quoi ?',e:'une lettre = COD (« à Sara » n\'est pas direct).'},
-  {type:'clic',none:true,q:'Touche le COD… ou « Pas de COD ».',tk:['Les enfants','mangent','tranquillement.'],a:['none'],h:'Les enfants mangent quoi ? « tranquillement » dit comment.',e:'Pas de COD : « tranquillement » dit comment.'},
+  {type:'clic',none:true,q:'Touche le COD… ou « Pas de COD ».',tk:['Les enfants','vont','à la piscine.'],a:['none'],h:'« à la piscine » dit OÙ.',e:'Pas de COD : « à la piscine » dit où.'},
   {type:'clic',none:true,q:'Touche le COD… ou « Pas de COD ».',tk:['Pendant la récréation,','les élèves de CM1','organisent','un grand tournoi de football.'],a:[3],h:'Organisent quoi ?',e:'un grand tournoi de football = COD'},
-  {type:'qcm',q:'Quelle phrase contient un COD ?',c:['Sara appelle son frère.','Sara parle à son frère.','Sara court très vite.'],a:'Sara appelle son frère.',h:'Pose la question « quoi ? / qui ? » directement après le verbe.',e:'Sara appelle qui ? son frère → COD.'},
+  {type:'qcm',q:'Quelle phrase contient un COD ?',c:['Sara appelle son frère.','Sara parle à son frère.','Sara est très gentille.'],a:'Sara appelle son frère.',h:'Pose la question « quoi ? / qui ? » directement après le verbe.',e:'Sara appelle qui ? son frère → COD.'},
   {type:'ecrit',q:'🕵️ Écris une phrase avec un COD d\'au moins 4 mots, ET un complément qui dit où ou quand.',checks:[{t:'Ma phrase commence par une majuscule et finit par un point',f:s=>/^\s*[A-ZÀÂÉÈÊÎÔÛÇ]/.test(s)&&/[.!?]\s*$/.test(s)},{t:'Ma phrase a au moins 8 mots',f:s=>s.trim().split(/\s+/).length>=8},{t:'J\'ai vérifié mon COD avec « quoi ? / qui ? »',m:true}]}
  ]},
-{id:'atelier',sujet:'francais',emoji:'🖊️',titre:'L\'atelier d\'écriture',couleur:'#FF5C8A',sous:'Écrire avec des contraintes',
- intro:'Atelier d\'écriture ! Choisis un sujet, puis écris un petit texte en respectant les contraintes. Pilou peut te relire ton texte à voix haute.',
- steps:[{type:'ecrit',sujets:['🎤 Le chanteur qui avait peur','🌳 Le jardinier magique','⏰ Une heure au souk','🦸 Le facteur super-héros'],q:'Écris ton texte (au moins 5 phrases).',checks:[
+{id:'fabpref',sujet:'francais',emoji:'🧪',titre:'La fabrique à préfixes',couleur:'#22B573',sous:'re-, dé-, in-, im-, ir-, il-, mal-…',
+ intro:'Bienvenue dans la fabrique ! Avec un préfixe et un radical, fabrique des mots… et des contraires.',
+ steps:[
+  {type:'saisie',q:'Le contraire de « lisible » : …',a:['illisible'],h:'Devant l, le préfixe in- devient il-.',e:'illisible (il- devant l)'},
+  {type:'saisie',q:'Le contraire de « réel » : …',a:['irréel'],h:'Devant r, le préfixe in- devient ir-.',e:'irréel (ir- devant r)'},
+  {type:'saisie',q:'Le contraire de « honnête » : …',a:['malhonnête'],h:'Un préfixe qui veut dire « mal »…',e:'malhonnête'},
+  {type:'saisie',q:'Le contraire de « obéir » : …',a:['désobéir'],h:'dé- devient dés- devant une voyelle.',e:'désobéir'},
+  {type:'qcm',q:'Quel mot n\'est PAS formé avec un préfixe ?',c:['retard','relire','redire','refaire'],a:'retard',h:'Enlève « re » : « tard » ? Ça n\'a pas le même sens… « retard » n\'est pas « tard encore » !',e:'« retard » n\'est pas formé avec re- (encore).'},
+  {type:'qcm',q:'« Prévoir » : le préfixe pré- veut dire…',c:['avant','encore','le contraire'],a:'avant',h:'Prévoir = voir … que ça arrive.',e:'pré- = avant (préhistoire, prévoir).'},
+  {type:'qcm',q:'Défi : quel mot a un préfixe ET un suffixe ?',c:['incassable','cassable','incasse'],a:'incassable',h:'Cherche un morceau au début ET un morceau à la fin.',e:'in + cass + able'},
+  {type:'ecrit',q:'🧪 Invente un mot avec un préfixe (ex. : « dézombifier ») et écris sa définition comme dans un dictionnaire.',checks:[{t:'J\'ai écrit mon mot inventé',f:s=>s.trim().split(/\s+/).length>=1},{t:'J\'ai écrit une définition (au moins 8 mots)',f:s=>s.trim().split(/\s+/).length>=10},{t:'Je peux expliquer le préfixe et le radical',m:true}]}
+ ]},
+{id:'atelier',sujet:'francais',emoji:'🖊️',titre:'L\'atelier d\'écriture',couleur:'#2EC4B6',sous:'Écrire avec des contraintes',
+ intro:'Atelier d\'écriture ! Choisis un sujet, puis écris un petit texte en respectant les contraintes. Hulotte peut te relire ton texte à voix haute.',
+ steps:[{type:'ecrit',sujets:['🏰 Le château impossible','🚀 Nous allons sur la Lune','🐉 Le dragon désobéissant','🎒 Une journée à refaire'],q:'Écris ton texte (au moins 5 phrases).',checks:[
    {t:'Au moins 40 mots',f:s=>s.trim().split(/\s+/).filter(Boolean).length>=40},
-   {t:'Au moins 3 noms en -eur / -eure',f:s=>nomsEur(s)>=3,live:s=>nomsEur(s)+' / 3'},
-   {t:'Au moins 2 verbes du 2e groupe au présent',f:s=>verbes2(s)>=2,live:s=>verbes2(s)+' / 2'},
+   {t:'Au moins 4 formes de être, avoir ou aller au présent',f:s=>eaa(s)>=4,live:s=>eaa(s)+' / 4'},
+   {t:'Au moins 2 mots avec un préfixe',f:s=>pref(s)>=2,live:s=>pref(s)+' / 2'},
    {t:'Chaque phrase commence par une majuscule',f:s=>phrasesMaj(s)},
    {t:'J\'ai écrit au moins une phrase avec un COD',m:true},
-   {t:'J\'ai réécouté mon texte avec 🔊',m:true}]}]}
+   {t:'J\'ai vérifié mes homophones (a/à, et/est, son/sont, on/ont)',m:true}]}]}
 ];
+const EAA=new Set('suis es est sommes êtes sont ai as a avons avez ont vais vas va allons allez vont'.split(' '));
+function eaa(s){return (s.toLowerCase().replace(/[’']/g,' ').match(/[a-zàâäéèêëîïôöûüç]+/g)||[]).filter(w=>EAA.has(w)).length}
+const PREF=/^(re|ré|dé|dés|in|im|il|ir|mal|pré|dis|mé|sur|sous|anti|para|extra|super|mini|bi|tri)[a-zàâäéèêëîïôöûüç]{3,}$/;
+const PREF_OK=new Set('refaire relire redire revenir repartir recommencer reprendre retrouver remonter ranger défaire décoller désobéir déplacer démonter dépasser déranger désordre impossible imbuvable immobile impatient impoli imprévu inconnu incroyable invisible injuste inutile incassable illisible illégal irréel irrégulier malheureux malhonnête maladroit prévoir préhistoire préparer mécontent malchance désobéissant désagréable irresponsable inhabituel'.split(' '));
+function pref(s){return new Set((s.toLowerCase().match(/[a-zàâäéèêëîïôöûüç]+/g)||[]).filter(w=>PREF_OK.has(w)||[...PREF_OK].some(k=>w.startsWith(k)))).size}
 const EXCL=/^(leur|leurs|plusieurs|ailleurs|meilleur|meilleure|meilleurs|meilleures)$/i;
 function nomsEur(s){const w=(s.toLowerCase().match(/[a-zàâäéèêëîïôöûüçœ']+/g)||[]).map(x=>x.replace(/^.*'/,''));return new Set(w.filter(x=>/(eur|eurs|eure|eures|eurre)$/.test(x)&&!EXCL.test(x))).size}
 const RAD2='fin|chois|grand|roug|jaun|bland|obé|rempl|réuss|bât|sal|gross|maigr|ralent|applaud|nourr|guér|réfléch|avert|agrand|embell|fleur|envah|trah|pun|bond|étourd|vieill|rajeun|atterr|démol|établ|accompl|gém|frém|rôt|fourn|garn|durc|rétréc|aboll|chér|fléch|franch|surg|grav|ag|enrich|appauvr|élarg|épaiss|blêm|ensevel|unif|resplend|rugiss|vern|munir|ternir|tern|mûr|noirc|blanch|verd|brun|pâl';
@@ -2602,7 +2636,7 @@ let S=load();
 function load(){try{return JSON.parse(localStorage.getItem(LS))||{nom:'',res:{},carnet:[]}}catch(e){return {nom:'',res:{},carnet:[]}}}
 function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
 const ACT=id=>ACTS.find(a=>a.id===id);
-const maxOf=a=>a.steps.reduce((t,s)=>t+(s.type==='ecrit'?s.checks.length:s.type==='correcteur'?16:2),0);
+const maxOf=a=>a.steps.reduce((t,s)=>t+(s.type==='ecrit'?s.checks.length:s.type==='correcteur'?(s.texte.match(/\[/g)||[]).length*2:s.type==='chrono'?s.items.length:2),0);
 const total=()=>Object.values(S.res).reduce((t,r)=>t+r.stars,0);
 const BELTS=[[0,'🤍','Ceinture blanche'],[10,'💛','Ceinture jaune'],[25,'🧡','Ceinture orange'],[45,'💚','Ceinture verte'],[70,'💙','Ceinture bleue'],[100,'🖤','Ceinture noire']];
 function belt(){const t=total();let k=0;BELTS.forEach((b,i)=>{if(t>=b[0])k=i});const nx=BELTS[k+1];return {b:BELTS[k],nx,pc:nx?Math.round((t-BELTS[k][0])/(nx[0]-BELTS[k][0])*100):100,t}}
@@ -2662,6 +2696,7 @@ function step(){
   if(x.type==='clic')body=`<div class="tokens">${x.tk.map((t,k)=>`<button class="tok" data-k="${k}">${t}</button>`).join('')}${x.none?'<button class="tok nocod" data-k="none">🚫 Pas de COD</button>':''}</div>`;
   if(x.type==='coins')body=`<div class="coins3">${[['c1','1 DH','dirham'],['c10','10 c','dixième'],['c100','1 c','centième']].map(([c,l,s],k)=>`<div class="cstep"><div class="coin ${c}">${l}<small>${s}</small></div><div class="stp"><button data-k="${k}" data-s="-1">−</button><b id="n${k}">0</b><button data-k="${k}" data-s="1">+</button></div></div>`).join('')}</div><div class="purse" id="purse"></div><div class="actions"><button class="btn vert" id="val">Payer ✔</button></div>`;
   if(x.type==='correcteur')return correcteur(x);
+  if(x.type==='chrono')return chrono(x);
   if(x.type==='ecrit')return ecrit(x,locks);
   app.innerHTML=header(`${a.emoji} ${a.titre}`,`Étape ${i+1} / ${a.steps.length}`,a.id)+`<div class="panel">${locks}${x.x?`<div class="extra">${x.x}</div>`:''}
    <div class="q"><button class="spk" id="spk">🔊</button><span class="${x.type==='lock'?'enigme':''}" style="flex:1">${x.q}</span></div>${body}
@@ -2711,8 +2746,30 @@ function correcteur(x){
     else{faux++;bip(false);fb.className='fb ko';fb.innerHTML='✏️ Ce mot est bien faux, mais ta correction n\'est pas la bonne. Réessaie !'}};
   $('#pok').onclick=ok;$('#pin').onkeydown=e=>{if(e.key==='Enter')ok()};
   $('#hb').onclick=()=>{const E=errs.find(e=>!e.found);if(!E)return;aides++;const sp=document.querySelector(`#art .w[data-e="${errs.indexOf(E)}"]`);sp.classList.add('show');fb.className='fb ko';fb.innerHTML='💡 Une erreur se cache dans le mot entouré en orange.'};
-  function finir(){const st=Math.max(0,cnt()*2-faux-aides);R.stars+=Math.min(16,st);fin()}
+  function finir(){const st=Math.max(0,cnt()*2-faux-aides);R.stars+=Math.min(errs.length*2,st);fin()}
   $('#fin').onclick=()=>{if(cnt()<errs.length&&!confirm(`Tu as corrigé ${cnt()} erreurs sur ${errs.length}. Terminer quand même ?`))return;finir()};
+  parle(a.intro)}
+
+
+/* ----- chrono ----- */
+function chrono(x){
+  const {a}=R;const items=[...x.items].sort(()=>Math.random()-.5);let i=0,pen=0,ok=0,t0=null,tm=null,lock=false;
+  const best=S.chrono;
+  app.innerHTML=header(`${a.emoji} ${a.titre}`,'Bats ton record !',a.id)+`<div class="panel" style="text-align:center">
+   <div class="qhead"><span class="lvl" style="background:${a.couleur}">⚡ <span id="ci">1</span> / ${items.length}</span><span class="pill" style="background:#F3F0FF">⏱️ <b id="tt">0.0</b> s ${best?`· 🏆 record : ${best} s`:''}</span></div>
+   <div id="zone"><button class="btn vert" id="go" style="font-size:1.5rem;padding:18px 36px">🚀 Partez !</button></div>
+   <div class="fb" id="fb"></div></div>`;
+  const fb=$('#fb');
+  const show=()=>{$('#ci').textContent=i+1;$('#zone').innerHTML=`<div class="screen" style="font-size:2.4rem">${items[i].q}</div><div class="inrow" style="justify-content:center;margin-top:12px"><input id="ci2" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:240px;text-align:center"><button class="btn vert" id="cv">✔</button></div><div class="accbar" style="justify-content:center"><button data-c="ê">ê</button><button data-c="à">à</button></div>`;
+    const inp=$('#ci2');inp.focus();document.querySelectorAll('#zone .accbar button').forEach(bb=>{bb.onmousedown=e=>e.preventDefault();bb.onclick=()=>{inp.value+=bb.dataset.c;inp.focus()}});
+    const v=()=>{if(lock||!inp.value.trim())return;const good=norm(inp.value).replace(/^(je|j'|tu|il|elle|on|nous|vous|ils|elles)/,'')===norm(items[i].a);
+      if(good){ok++;bip(true);fb.className='fb ok';fb.innerHTML='✅';next()}else{pen+=5;bip(false);lock=true;fb.className='fb sol';fb.innerHTML=`❌ ${items[i].q.replace(/\s*\(.*\)/,'')} <b>${items[i].a}</b> · +5 s`;setTimeout(()=>{lock=false;next()},1600)}};
+    $('#cv').onclick=v;inp.onkeydown=e=>{if(e.key==='Enter')v()}};
+  const next=()=>{i++;if(i<items.length)show();else end()};
+  function end(){clearInterval(tm);const tps=Math.round(((Date.now()-t0)/1000+pen)*10)/10;const rec=!S.chrono||tps<S.chrono;if(rec&&ok===items.length){S.chrono=tps;save()}
+    R.stars+=ok;$('#zone').innerHTML=`<div class="big">${rec&&ok===items.length?'🏆':'⏱️'}</div><h2>${tps} secondes</h2><p>${ok} / ${items.length} bonnes réponses${pen?` · ${pen} s de pénalité`:''}</p>${rec&&ok===items.length?'<p><b>🎉 Nouveau record !</b></p>':''}<button class="btn" id="fin2">Continuer ➡</button>`;
+    parle(`${tps} secondes. ${ok} bonnes réponses sur ${items.length}.`+(rec&&ok===items.length?' Nouveau record !':''));$('#fin2').onclick=fin}
+  $('#go').onclick=()=>{t0=Date.now();tm=setInterval(()=>{const e=$('#tt');if(e)e.textContent=((Date.now()-t0)/1000+pen).toFixed(1)},100);show()};
   parle(a.intro)}
 
 /* ----- écriture ----- */
