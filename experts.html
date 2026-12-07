@@ -2521,7 +2521,7 @@ const sansAcc=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'');
 const BRAVO=['Bravo, Expert !','Excellent !','Mission réussie !','Brillant !','Impressionnant !'];
 
 /* ============ CONTENU (à mettre à jour chaque semaine) ============ */
-const MAJ='lundi 7 décembre 2026 à 12 h 45';
+const MAJ='lundi 7 décembre 2026 à 15 h 45';
 const SEMAINE='Semaine du 7 décembre';
 const SUBJECTS={
   maths:{titre:'Maths',emoji:'🧮',couleur:'#3A86FF',sous:'Nombres décimaux · Calcul mental · Problèmes',acts:['escdec','chronocalc','souk','invente']},
@@ -2670,7 +2670,13 @@ let PR=(()=>{let p=null;try{p=JSON.parse(localStorage.getItem(LSP))}catch(e){}
   if(!p){p={cur:'',eleves:{}};try{const old=JSON.parse(localStorage.getItem(LS));if(old&&old.nom){p.eleves[old.nom]=old;p.cur=old.nom}}catch(e){}}return p})();
 let S=PR.cur&&PR.eleves[PR.cur]?PR.eleves[PR.cur]:vide('');
 function load(){return vide('')}
-function save(){try{if(S.nom){PR.eleves[S.nom]=S;PR.cur=S.nom}localStorage.setItem(LSP,JSON.stringify(PR))}catch(e){}}
+const APP='experts';
+const API='https://script.google.com/macros/s/AKfycbwkzdStXDgVXe4mcXy4hrcNS4WJsqosgSW7PNfoOrp9QDJDS6-ehNioqJU9sWbqkrJiyw/exec';
+let syncT=null;
+function cloudPush(){if(!S.nom)return;clearTimeout(syncT);syncT=setTimeout(()=>{try{fetch(API,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({nom:S.nom,app:APP,data:S,resume:resumeTxt()})}).catch(()=>{})}catch(e){}},700)}
+async function cloudGet(q){const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),9000);try{const r=await fetch(API+q,{signal:ctl.signal});return await r.json()}catch(e){return null}finally{clearTimeout(t)}}
+function resumeTxt(){return ACTS.filter(a=>S.res[a.id]).map(a=>a.titre+' '+S.res[a.id].stars+'/'+maxOf(a)+'⭐').join(' | ')+(S.carnet&&S.carnet.length?' | écrits : '+S.carnet.length:'')}
+function save(){try{if(S.nom){PR.eleves[S.nom]=S;PR.cur=S.nom}localStorage.setItem(LSP,JSON.stringify(PR))}catch(e){}cloudPush()}
 function changeEleve(){PR.cur='';S=vide('');save();go('')}
 const ACT=id=>ACTS.find(a=>a.id===id);
 const maxOf=a=>a.steps.reduce((t,s)=>t+(s.type==='ecrit'?s.checks.length:s.type==='correcteur'?(s.texte.match(/\[/g)||[]).length*2:s.type==='chrono'?s.items.length:2),0);
@@ -2703,14 +2709,21 @@ function route(){tais();scrollTo(0,0);const h=decodeURIComponent(location.hash.s
   const show=()=>{if(SUBJECTS[h])return subject(h);if(h==='carnet')return carnet();const a=ACT(h);if(a)return actHome(a);home()};
   S.nom?show():askName(show)}
 function askName(next){
-  const noms=Object.keys(PR.eleves).sort((x,y)=>x.localeCompare(y,'fr'));
-  app.innerHTML=`<div style="text-align:center;padding-top:30px"><div class="big">🦉</div><h1>Bienvenue, Expert !</h1>
-   ${noms.length?`<p style="font-size:1.2rem">Touche ton prénom :</p><div class="prof-pick">${noms.map(n=>`<button data-n="${n.replace(/"/g,'&quot;')}">${n}</button>`).join('')}</div><p style="opacity:.8">Ton prénom n'est pas là ? Écris-le :</p>`:'<p style="font-size:1.2rem">Je suis Hulotte, la chouette des missions. Quel est ton prénom ?</p>'}
-   <div class="inrow" style="justify-content:center"><input id="nm" placeholder="Ton prénom" autocomplete="off"><button class="btn vert" id="okn">Commencer 🚀</button></div></div>`;
-  const choisir=n=>{S=PR.eleves[n]||vide(n);S.nom=n;save();next()};
-  document.querySelectorAll('.prof-pick button').forEach(x=>x.onclick=()=>choisir(x.dataset.n));
-  const f=()=>{const v=$('#nm').value.trim();if(!v)return;choisir(v.charAt(0).toUpperCase()+v.slice(1))};$('#okn').onclick=f;$('#nm').onkeydown=e=>{if(e.key==='Enter')f()};
-  setTimeout(()=>parle(noms.length?'Bienvenue, expert ! Touche ton prénom.':'Bienvenue, futur expert ! Je suis Hulotte, la chouette des missions. Quel est ton prénom ?'),400)}
+  app.innerHTML=`<div style="text-align:center;padding-top:60px"><div class="big">🦉</div><h2>⏳ Je cherche la liste de la classe…</h2></div>`;
+  cloudGet('?action=eleves').then(r=>{
+    const enLigne=!!(r&&r.noms&&r.noms.length);
+    const noms=enLigne?r.noms.map(String):Object.keys(PR.eleves).sort((x,y)=>x.localeCompare(y,'fr'));
+    app.innerHTML=`<div style="text-align:center;padding-top:30px"><div class="big">🦉</div><h1>Bienvenue, Expert !</h1>
+     ${noms.length?`<p style="font-size:1.2rem">Touche ton prénom :</p><div class="prof-pick">${noms.map(n=>`<button data-n="${n.replace(/"/g,'&quot;')}">${n}</button>`).join('')}</div>`:''}
+     ${enLigne?'':`<p style="opacity:.8">⚠️ Liste de la classe introuvable (pas d'Internet ?). Écris ton prénom :</p><div class="inrow" style="justify-content:center"><input id="nm" placeholder="Ton prénom" autocomplete="off"><button class="btn vert" id="okn">C'est parti 🚀</button></div>`}</div>`;
+    const choisir=n=>{app.innerHTML=`<div style="text-align:center;padding-top:60px"><div class="big">🦉</div><h2>⏳ Je retrouve ta progression, ${n}…</h2></div>`;
+      cloudGet('?action=get&app='+APP+'&nom='+encodeURIComponent(n)).then(g=>{
+        S=(g&&g.data&&typeof g.data==='object'&&g.data.nom)?g.data:(PR.eleves[n]||vide(n));if(!S.res)S.res={};if(!S.carnet)S.carnet=[]; S.nom=n;save();next()})};
+    document.querySelectorAll('.prof-pick button').forEach(x=>x.onclick=()=>choisir(x.dataset.n));
+    if(!enLigne){const f=()=>{const v=$('#nm').value.trim();if(!v)return;choisir(v.charAt(0).toUpperCase()+v.slice(1))};$('#okn').onclick=f;$('#nm').onkeydown=e=>{if(e.key==='Enter')f()}}
+    parle('Bienvenue, expert ! Touche ton prénom.');
+  });
+}
 function beltBar(){const B=belt();return `<div class="belt"><span class="bt">${B.b[1]}</span><div><b>${B.b[2]}</b><div style="font-size:.8rem;opacity:.8">${B.nx?`Encore ${B.nx[0]-B.t} ⭐ pour la ${B.nx[2].toLowerCase()} ${B.nx[1]}`:'Tu as atteint le niveau maximum !'}</div></div><div class="bar"><i style="width:${B.pc}%"></i></div></div>`}
 const foot=()=>`<div style="text-align:center;margin-top:26px" class="noprint"><button class="btn light small" onclick="go('carnet')">📒 Mon carnet de mission</button> <button class="btn light small" onclick="changeEleve()">👤 Changer d'élève</button> <button class="btn light small" onclick="go('prof')">🔐 Espace enseignant</button><div style="margin-top:12px;font-size:.8rem;color:#B9B6F2">🔄 Mise à jour : ${MAJ}</div></div>`;
 function home(){

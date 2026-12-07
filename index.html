@@ -2590,7 +2590,7 @@ function txt(h){return String(h).replace(/<span class="fr"><span>(\d+)<\/span><s
 /* =========================================================
    CONTENU DE LA SEMAINE — à mettre à jour chaque semaine
    ========================================================= */
-const MAJ='lundi 7 décembre 2026 à 12 h 45';
+const MAJ='lundi 7 décembre 2026 à 15 h 45';
 const SEMAINE='Semaine du 7 décembre';
 const SUBJECTS={
   maths:{titre:'Maths',emoji:'🔢',couleur:'#3A86FF',sous:'Nombres décimaux · Calcul · Opérations · Problèmes',mods:['dec1','dec2','calc','oper','probfrac'],rev:['page56','comparer','ranger'],bonus:['tables']},
@@ -3099,7 +3099,13 @@ let PR=(()=>{let p=null;try{p=JSON.parse(localStorage.getItem(LSP))}catch(e){}
 let S=PR.cur&&PR.eleves[PR.cur]?PR.eleves[PR.cur]:vide('');
 if(!S.prog)S.prog={};
 function load(){return S}
-function save(){try{if(S.nom){PR.eleves[S.nom]=S;PR.cur=S.nom}localStorage.setItem(LSP,JSON.stringify(PR))}catch(e){}}
+const APP='coupdepouce';
+const API='https://script.google.com/macros/s/AKfycbwkzdStXDgVXe4mcXy4hrcNS4WJsqosgSW7PNfoOrp9QDJDS6-ehNioqJU9sWbqkrJiyw/exec';
+let syncT=null;
+function cloudPush(){if(!S.nom)return;clearTimeout(syncT);syncT=setTimeout(()=>{try{fetch(API,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({nom:S.nom,app:APP,data:S,resume:resumeTxt()})}).catch(()=>{})}catch(e){}},700)}
+async function cloudGet(q){const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),9000);try{const r=await fetch(API+q,{signal:ctl.signal});return await r.json()}catch(e){return null}finally{clearTimeout(t)}}
+function resumeTxt(){return [...SUBJECTS.maths.mods.map((id,k)=>['M'+(k+1),MOD(id)]),...SUBJECTS.francais.mods.map((id,k)=>['F'+(k+1),MOD(id)])].map(([c,m])=>{const ks=keysOf(m);const enc=ks.some(k=>S.prog&&S.prog[k]);const fait=ks.some(k=>S.res[k]);return c+' '+(fait?starsOf(m)+'/'+maxOf(m)+'⭐':'—')+(enc?' ▶':'')}).join(' | ')}
+function save(){try{if(S.nom){PR.eleves[S.nom]=S;PR.cur=S.nom}localStorage.setItem(LSP,JSON.stringify(PR))}catch(e){}cloudPush()}
 function changeEleve(){PR.cur='';S=vide('');save();go('')}
 const MOD=id=>MODULES.find(x=>x.id===id);
 
@@ -3177,15 +3183,20 @@ function route(){
 }
 
 function askName(next){
-  const noms=Object.keys(PR.eleves).sort((x,y)=>x.localeCompare(y,'fr'));
-  app.innerHTML=`<div style="text-align:center;padding-top:30px"><div class="big">🤖</div><h1>Salut ! Je suis Pilou, ton robot coup de pouce.</h1>
-   ${noms.length?`<p style="font-size:1.2rem">Touche ton prénom :</p><div class="prof-pick">${noms.map(n=>`<button data-n="${n.replace(/"/g,'&quot;')}">${n}</button>`).join('')}</div><p style="color:var(--muted)">Ton prénom n'est pas là ? Écris-le :</p>`:'<p style="font-size:1.2rem">Comment tu t\'appelles ?</p>'}
-   <div class="inrow" style="justify-content:center"><input id="nm" placeholder="Ton prénom" autocomplete="off"><button class="btn vert" id="okn">C'est parti 🚀</button></div></div>`;
-  const choisir=n=>{S=PR.eleves[n]||vide(n);if(!S.prog)S.prog={};S.nom=n;save();next()};
-  document.querySelectorAll('.prof-pick button').forEach(b=>b.onclick=()=>choisir(b.dataset.n));
-  const f=()=>{const v=$('#nm').value.trim();if(!v)return;choisir(v.charAt(0).toUpperCase()+v.slice(1))};
-  $('#okn').onclick=f;$('#nm').onkeydown=e=>{if(e.key==='Enter')f()};
-  setTimeout(()=>parle(noms.length?"Salut ! Touche ton prénom.":"Salut ! Je suis Pilou, ton robot coup de pouce. Comment tu t'appelles ?"),400);
+  app.innerHTML=`<div style="text-align:center;padding-top:60px"><div class="big">🤖</div><h2>⏳ Je cherche la liste de la classe…</h2></div>`;
+  cloudGet('?action=eleves').then(r=>{
+    const enLigne=!!(r&&r.noms&&r.noms.length);
+    const noms=enLigne?r.noms.map(String):Object.keys(PR.eleves).sort((x,y)=>x.localeCompare(y,'fr'));
+    app.innerHTML=`<div style="text-align:center;padding-top:30px"><div class="big">🤖</div><h1>Salut ! Je suis Pilou, ton robot coup de pouce.</h1>
+     ${noms.length?`<p style="font-size:1.2rem">Touche ton prénom :</p><div class="prof-pick">${noms.map(n=>`<button data-n="${n.replace(/"/g,'&quot;')}">${n}</button>`).join('')}</div>`:''}
+     ${enLigne?'':`<p style="opacity:.8">⚠️ Liste de la classe introuvable (pas d'Internet ?). Écris ton prénom :</p><div class="inrow" style="justify-content:center"><input id="nm" placeholder="Ton prénom" autocomplete="off"><button class="btn vert" id="okn">C'est parti 🚀</button></div>`}</div>`;
+    const choisir=n=>{app.innerHTML=`<div style="text-align:center;padding-top:60px"><div class="big">🤖</div><h2>⏳ Je retrouve ta progression, ${n}…</h2></div>`;
+      cloudGet('?action=get&app='+APP+'&nom='+encodeURIComponent(n)).then(g=>{
+        S=(g&&g.data&&typeof g.data==='object'&&g.data.nom)?g.data:(PR.eleves[n]||vide(n));if(!S.prog)S.prog={};if(!S.res)S.res={};if(!S.tables)S.tables={};if(!S.flu)S.flu=[]; S.nom=n;save();next()})};
+    document.querySelectorAll('.prof-pick button').forEach(x=>x.onclick=()=>choisir(x.dataset.n));
+    if(!enLigne){const f=()=>{const v=$('#nm').value.trim();if(!v)return;choisir(v.charAt(0).toUpperCase()+v.slice(1))};$('#okn').onclick=f;$('#nm').onkeydown=e=>{if(e.key==='Enter')f()}}
+    parle('Salut ! Touche ton prénom.');
+  });
 }
 function rocket(){const tot=totalStars(),pc=Math.min(100,Math.round(tot/TOTAL_MAX()*100));return `<div class="rocketbar"><b>${NIVEAUX[Math.min(4,Math.floor(pc/20))]}</b><div class="track"><div class="fill" style="width:${pc}%"></div><span class="rk" style="left:${Math.max(3,pc)}%">🚀</span></div><b>${pc}%</b></div>`}
 const footer=()=>`<div style="text-align:center;margin-top:26px" class="noprint"><button class="btn light small" onclick="bilan()">📋 Mon bilan</button> <button class="btn light small" onclick="changeEleve()">👤 Changer d'élève</button> <button class="btn light small" onclick="go('prof')">🔐 Espace enseignant</button><div style="margin-top:12px;font-size:.8rem;color:var(--muted)">🔄 Mise à jour : ${MAJ}</div></div>`;
@@ -3553,7 +3564,7 @@ function suiviHtml(){
   return `<div class="panel noprint" style="margin-bottom:16px;background:#F7F7FB;box-shadow:none;overflow-x:auto"><h3 style="margin-top:0">📊 Suivi des élèves (sur cette tablette)</h3>
   <table class="suivi"><tr><th>Élève</th>${mods.map((m,k)=>`<th title="${m.titre}">${m.sujet==='maths'?'M':'F'}${m.sujet==='maths'?k+1:k+1-SUBJECTS.maths.mods.length}<br>${m.emoji}</th>`).join('')}<th></th></tr>
   ${noms.map(n=>{const E=PR.eleves[n];return `<tr><td style="text-align:left;font-weight:800">${n}</td>${mods.map(m=>`<td>${cell(E,m)}</td>`).join('')}<td><button class="btn light small" onclick="if(confirm('Supprimer ${n.replace(/'/g,"\\'")} de cette tablette ?')){delete PR.eleves['${n.replace(/'/g,"\\'")}'];if(PR.cur==='${n.replace(/'/g,"\\'")}'){PR.cur='';S=vide('')}save();prof()}">🗑️</button></td></tr>`}).join('')}</table>
-  <p style="font-size:.8rem;color:var(--muted)">M1… = Maths thème 1… · F1… = Français thème 1… · ⭐ étoiles · 😀🙂😕 auto-évaluation · ▶ en cours</p></div>`}
+  <p style="font-size:.85rem"><b>☁️ Le suivi complet (toutes les tablettes) est dans votre Google Sheet, onglet « Progression ».</b></p><p style="font-size:.8rem;color:var(--muted)">M1… = Maths thème 1… · F1… = Français thème 1… · ⭐ étoiles · 😀🙂😕 auto-évaluation · ▶ en cours</p></div>`}
 function prof(){
   const base=(location.origin==='null'||location.protocol==='file:')?'':location.href.split('#')[0];
   const main=Object.entries(SUBJECTS).map(([k,s])=>({id:k,em:s.emoji,t:s.titre,s:SEMAINE,c:s.couleur}));
