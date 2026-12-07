@@ -203,6 +203,8 @@ textarea.ecr{font-family:inherit;font-size:1.25rem;border:3px solid #DDD6FF;bord
 .cake::after{content:'';position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(#fff 0 1.2deg,transparent 1.2deg 36deg)}
 .accbar{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .accbar button{background:#EEE8FF;border-radius:10px;padding:6px 12px;font-weight:800;font-size:1.1rem;color:var(--ink)}
+.prof-pick{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:16px 0}
+.prof-pick button{background:#fff;border-radius:18px;padding:14px 22px;font-size:1.3rem;font-weight:800;box-shadow:0 5px 0 #0003;color:#2B2D42}
 .scene{display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap}
 </style>
 <script>
@@ -2519,14 +2521,49 @@ const sansAcc=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'');
 const BRAVO=['Bravo, Expert !','Excellent !','Mission réussie !','Brillant !','Impressionnant !'];
 
 /* ============ CONTENU (à mettre à jour chaque semaine) ============ */
-const MAJ='vendredi 4 décembre 2026 à 10 h 05';
-const SEMAINE='Début décembre';
+const MAJ='lundi 7 décembre 2026 à 12 h 45';
+const SEMAINE='Semaine du 7 décembre';
 const SUBJECTS={
-  maths:{titre:'Maths',emoji:'🧮',couleur:'#3A86FF',sous:'Fractions décimales · Problèmes',acts:['escape','souk','invente']},
-  francais:{titre:'Français',emoji:'🖋️',couleur:'#7B5CFF',sous:'Homophones · Accords · Être, avoir, aller · COD · Préfixes · Écriture',acts:['correcteur2','homophones','accords','chrono','detective','fabpref','atelier']}
+  maths:{titre:'Maths',emoji:'🧮',couleur:'#3A86FF',sous:'Nombres décimaux · Calcul mental · Problèmes',acts:['escdec','chronocalc','souk','invente']},
+  francais:{titre:'Français',emoji:'🖋️',couleur:'#7B5CFF',sous:'Homophones · Faire, dire, venir, voir · COD · Accords · Préfixes · Écriture',acts:['correcteur3','homophones','chrono','detective','accordsv','fabpref','atelier']}
 };
 const ACTS=[
 /* ---------- MATHS ---------- */
+{id:'escdec',sujet:'maths',emoji:'🔐',titre:'Escape game des décimaux',couleur:'#FF5C8A',sous:'4 cadenas à ouvrir',locks:4,
+ intro:'Le coffre de Simon Stevin est fermé par 4 cadenas ! Résous chaque énigme sur les nombres décimaux pour trouver les codes.',
+ steps:[
+  {type:'lock',q:'🔒 Cadenas 1 — J\'ai 4 unités, 0 dixième et 7 centièmes. Écris-moi avec une virgule… puis enlève la virgule : c\'est le code !',a:'407',h:'4 unités, virgule, 0 dixième, 7 centièmes : 4,07.',e:'4,07 → code 407'},
+  {type:'lock',q:`🔒 Cadenas 2 — Je suis 3 + ${F(5,10)} + ${F(2,100)}. Mon écriture à virgule, sans la virgule, est le code.`,a:'352',h:'3 unités, 5 dixièmes, 2 centièmes.',e:'3,52 → code 352'},
+  {type:'lock',q:'🔒 Cadenas 3 — Combien y a-t-il de centièmes dans 2,4 ?',a:'240',h:'2 unités = 200 centièmes. 4 dixièmes = 40 centièmes.',e:'2,4 = 240 centièmes → code 240'},
+  {type:'lock',q:'🔒 Cadenas 4 — Range ces nombres du plus petit au plus grand. Le code est la suite des numéros.<br><br>① 0,8 &nbsp; ② 0,08 &nbsp; ③ 0,88 &nbsp; ④ 8',a:'2134',h:'Écris tout en centièmes : ① 80, ② 8, ③ 88, ④ 800.',e:'0,08 < 0,8 < 0,88 < 8 → code 2134'},
+  {type:'ecrit',q:'🏆 Le coffre est ouvert ! Dernière mission : invente une énigme à 3 indices dont la réponse est 5,06.',checks:[{t:'Mon énigme contient au moins 3 phrases',f:s=>(s.match(/[.!?]/g)||[]).length>=3},{t:'Je parle d\'unités, de dixièmes ou de centièmes',f:s=>/unit|dixi|centi/i.test(s)},{t:'J\'ai vérifié : la réponse est bien 5,06',m:true},{t:'Je la donne à résoudre à un camarade',m:true}]}
+ ]},
+{id:'chronocalc',sujet:'maths',emoji:'⚡',titre:'Le chrono du calcul mental',couleur:'#2EC4B6',sous:'+ et − des dizaines et des centaines',
+ intro:'12 calculs le plus vite possible ! Ajoute ou enlève des dizaines et des centaines. Une erreur = 5 secondes de pénalité. Bats ton record !',
+ steps:[{type:'chrono',items:[
+  {q:'786 + 200',a:'986'},{q:'500 + 495',a:'995'},{q:'6 023 + 70',a:'6093'},{q:'278 − 50',a:'228'},{q:'4 065 − 20',a:'4045'},{q:'761 − 500',a:'261'},
+  {q:'575 − 400',a:'175'},{q:'1 010 − 300',a:'710'},{q:'40 + 328',a:'368'},{q:'2 379 − 300',a:'2079'},{q:'925 − 700',a:'225'},{q:'851 + 200',a:'1051'}]}]},
+{id:'correcteur3',sujet:'francais',emoji:'🔍',titre:'Le correcteur du Petit Reporter',couleur:'#E0A800',sous:'9 erreurs cachées dans l\'article',
+ intro:'Tu es le correcteur du journal ! Cet article contient 9 erreurs : son/sont, on/ont, accords sujet-verbe, faire, dire, venir, voir. Touche un mot faux, puis corrige-le.',
+ steps:[{type:'correcteur',titre:'Une matinée à la bibliothèque',
+  texte:'Ce matin, les élèves [vient|viennent|accord : les élèves → ils viennent] à la bibliothèque. Ils [voit|voient|accord : ils voient] des livres très anciens. Yanis range [sont|son|son = mon (le sien)] livre et ses amis [son|sont|sont = étaient] contents. La bibliothécaire dit : « Vous [faisez|faites|faire : vous faites] silence, s\'il vous plaît ! » [Ont|On|on = il] entend une mouche voler. Les enfants [on|ont|ont = avaient] fini leur lecture. Le directeur et la maîtresse [regarde|regardent|deux sujets → pluriel] les dessins. Nous [venont|venons|venir : nous venons] demain !'}]},
+{id:'chrono',sujet:'francais',emoji:'⚡',titre:'Le chrono des verbes',couleur:'#FF8A3D',sous:'Faire, dire, venir, voir : bats ton record !',
+ intro:'Conjugue le plus vite possible faire, dire, venir et voir au présent. Une erreur = 5 secondes de pénalité. Essaie de battre ton propre record !',
+ steps:[{type:'chrono',items:[
+  {q:'vous (faire)',a:'faites'},{q:'nous (voir)',a:'voyons'},{q:'ils (venir)',a:'viennent'},{q:'je (dire)',a:'dis'},{q:'ils (faire)',a:'font'},
+  {q:'vous (dire)',a:'dites'},{q:'tu (voir)',a:'vois'},{q:'nous (venir)',a:'venons'},{q:'elle (faire)',a:'fait'},{q:'vous (voir)',a:'voyez'},
+  {q:'ils (dire)',a:'disent'},{q:'je (venir)',a:'viens'}]}]},
+{id:'accordsv',sujet:'francais',emoji:'🔗',titre:'Les accords piégés',couleur:'#7B5CFF',sous:'Accord sujet-verbe, niveau expert',
+ intro:'Le verbe s\'accorde avec son sujet… mais le sujet adore se cacher ! Sujet éloigné, inversé, double : sois un expert.',
+ steps:[
+  {type:'qcm',q:'Les fleurs du jardin de ma grand-mère ______ (pousser) vite.',c:['poussent','pousse'],a:'poussent',h:'Qui est-ce qui pousse ? Pas le jardin, pas la grand-mère…',e:'Les fleurs (elles) poussent.'},
+  {type:'qcm',q:'Le chat des voisins ______ (dormir) au soleil.',c:['dort','dorment'],a:'dort',h:'Qui est-ce qui dort ? le chat.',e:'Le chat dort.'},
+  {type:'qcm',q:'Au loin ______ (passer) les cigognes.',c:['passent','passe'],a:'passent',h:'Le sujet est après le verbe !',e:'Les cigognes passent → passent.'},
+  {type:'qcm',q:'Toi et moi, nous ______ (faire) une équipe.',c:['faisons','font','fais'],a:'faisons',h:'Toi et moi = nous.',e:'nous faisons'},
+  {type:'qcm',q:'Mon frère et toi ______ (venir) demain.',c:['venez','viennent','vient'],a:'venez',h:'Mon frère et toi = vous.',e:'vous venez'},
+  {type:'clic',q:'Défi : touche le verbe MAL accordé.',tk:['Les élèves','de la classe','de CM1','regarde','le spectacle.'],a:[3],h:'Qui est-ce qui regarde ?',e:'Les élèves… regardent.'},
+  {type:'ecrit',q:'🔗 Écris une phrase piège : le sujet doit être placé APRÈS le verbe (ex. : « Dans la cour jouent les enfants. »).',checks:[{t:'Ma phrase commence par une majuscule et finit par un point',f:s=>/^\s*[A-ZÀÂÉÈÊÎÔÛÇ]/.test(s)&&/[.!?]\s*$/.test(s)},{t:'Ma phrase a au moins 6 mots',f:s=>s.trim().split(/\s+/).length>=6},{t:'Mon verbe est bien accordé avec le sujet',m:true}]}
+ ]},
 {id:'escape',sujet:'maths',emoji:'🔐',titre:'Escape game des fractions',couleur:'#FF5C8A',sous:'4 cadenas à ouvrir',locks:4,
  intro:'Le coffre du Petit Reporter est fermé par 4 cadenas ! Pour l\'ouvrir, résous chaque énigme. Le résultat est le code du cadenas.',
  steps:[
@@ -2579,12 +2616,6 @@ const ACTS=[
   {type:'qcm',q:'Des robes ______ (bleu).',c:['bleues','bleus','bleu'],a:'bleues',h:'robes : féminin ET pluriel → e + s.',e:'des robes bleues'},
   {type:'saisie',q:'Défi : au FÉMININ PLURIEL : un acteur heureux',a:['des actrices heureuses','desactricesheureuses'],h:'acteur → actrice, heureux → heureuse, puis le pluriel.',e:'des actrices heureuses'}
  ]},
-{id:'chrono',sujet:'francais',emoji:'⚡',titre:'Le chrono des verbes',couleur:'#FF8A3D',sous:'Être, avoir, aller : bats ton record !',
- intro:'Conjugue le plus vite possible être, avoir et aller au présent. Une erreur = 5 secondes de pénalité. Essaie de battre ton propre record !',
- steps:[{type:'chrono',items:[
-  {q:'nous (aller)',a:'allons'},{q:'vous (être)',a:'êtes'},{q:'ils (avoir)',a:'ont'},{q:'je (aller)',a:'vais'},{q:'tu (être)',a:'es'},
-  {q:'elles (aller)',a:'vont'},{q:'nous (avoir)',a:'avons'},{q:'il (être)',a:'est'},{q:'tu (aller)',a:'vas'},{q:'vous (avoir)',a:'avez'},
-  {q:'ils (être)',a:'sont'},{q:'j\' (avoir)',a:'ai'}]}]},
 {id:'detective',sujet:'francais',emoji:'🕵️',titre:'Détective COD',couleur:'#3A86FF',sous:'Les phrases les plus piégées',
  intro:'Enquête difficile, détective ! Trouve le COD… ou découvre qu\'il n\'y en a pas. Attention aux compléments déguisés !',
  steps:[
@@ -2610,14 +2641,16 @@ const ACTS=[
  ]},
 {id:'atelier',sujet:'francais',emoji:'🖊️',titre:'L\'atelier d\'écriture',couleur:'#2EC4B6',sous:'Écrire avec des contraintes',
  intro:'Atelier d\'écriture ! Choisis un sujet, puis écris un petit texte en respectant les contraintes. Hulotte peut te relire ton texte à voix haute.',
- steps:[{type:'ecrit',sujets:['🏰 Le château impossible','🚀 Nous allons sur la Lune','🐉 Le dragon désobéissant','🎒 Une journée à refaire'],q:'Écris ton texte (au moins 5 phrases).',checks:[
+ steps:[{type:'ecrit',sujets:['🔭 Ce que je vois dans le ciel','🧙 Le magicien qui fait tout disparaître','🦊 Le renard qui vient à l\'école','🤫 Le secret qu\'on ne dit pas'],q:'Écris ton texte (au moins 5 phrases).',checks:[
    {t:'Au moins 40 mots',f:s=>s.trim().split(/\s+/).filter(Boolean).length>=40},
-   {t:'Au moins 4 formes de être, avoir ou aller au présent',f:s=>eaa(s)>=4,live:s=>eaa(s)+' / 4'},
+   {t:'Au moins 3 formes de faire, dire, venir ou voir au présent',f:s=>fdvv(s)>=3,live:s=>fdvv(s)+' / 3'},
    {t:'Au moins 2 mots avec un préfixe',f:s=>pref(s)>=2,live:s=>pref(s)+' / 2'},
    {t:'Chaque phrase commence par une majuscule',f:s=>phrasesMaj(s)},
    {t:'J\'ai écrit au moins une phrase avec un COD',m:true},
-   {t:'J\'ai vérifié mes homophones (a/à, et/est, son/sont, on/ont)',m:true}]}]}
+   {t:'J\'ai vérifié mes homophones (son/sont, on/ont) et mes accords sujet-verbe',m:true}]}]}
 ];
+const FDVV=new Set('fais fait faisons faites font dis dit disons dites disent viens vient venons venez viennent vois voit voyons voyez voient'.split(' '));
+function fdvv(s){return (s.toLowerCase().match(/[a-zàâäéèêëîïôöûüç]+/g)||[]).filter(w=>FDVV.has(w)).length}
 const EAA=new Set('suis es est sommes êtes sont ai as a avons avez ont vais vas va allons allez vont'.split(' '));
 function eaa(s){return (s.toLowerCase().replace(/[’']/g,' ').match(/[a-zàâäéèêëîïôöûüç]+/g)||[]).filter(w=>EAA.has(w)).length}
 const PREF=/^(re|ré|dé|dés|in|im|il|ir|mal|pré|dis|mé|sur|sous|anti|para|extra|super|mini|bi|tri)[a-zàâäéèêëîïôöûüç]{3,}$/;
@@ -2631,10 +2664,14 @@ function verbes2(s){return new Set((s.toLowerCase().match(RE2)||[])).size}
 function phrasesMaj(s){const ph=s.split(/(?<=[.!?])\s+/).map(x=>x.trim()).filter(Boolean);return ph.length>0&&ph.every(p=>/^[«"—-]?\s*[A-ZÀÂÉÈÊÎÔÛÇ0-9]/.test(p))}
 
 /* ============ ÉTAT ============ */
-const LS='experts_v1';
-let S=load();
-function load(){try{return JSON.parse(localStorage.getItem(LS))||{nom:'',res:{},carnet:[]}}catch(e){return {nom:'',res:{},carnet:[]}}}
-function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+const LS='experts_v1',LSP='experts_profils_v1';
+const vide=nom=>({nom:nom||'',res:{},carnet:[]});
+let PR=(()=>{let p=null;try{p=JSON.parse(localStorage.getItem(LSP))}catch(e){}
+  if(!p){p={cur:'',eleves:{}};try{const old=JSON.parse(localStorage.getItem(LS));if(old&&old.nom){p.eleves[old.nom]=old;p.cur=old.nom}}catch(e){}}return p})();
+let S=PR.cur&&PR.eleves[PR.cur]?PR.eleves[PR.cur]:vide('');
+function load(){return vide('')}
+function save(){try{if(S.nom){PR.eleves[S.nom]=S;PR.cur=S.nom}localStorage.setItem(LSP,JSON.stringify(PR))}catch(e){}}
+function changeEleve(){PR.cur='';S=vide('');save();go('')}
 const ACT=id=>ACTS.find(a=>a.id===id);
 const maxOf=a=>a.steps.reduce((t,s)=>t+(s.type==='ecrit'?s.checks.length:s.type==='correcteur'?(s.texte.match(/\[/g)||[]).length*2:s.type==='chrono'?s.items.length:2),0);
 const total=()=>Object.values(S.res).reduce((t,r)=>t+r.stars,0);
@@ -2666,11 +2703,16 @@ function route(){tais();scrollTo(0,0);const h=decodeURIComponent(location.hash.s
   const show=()=>{if(SUBJECTS[h])return subject(h);if(h==='carnet')return carnet();const a=ACT(h);if(a)return actHome(a);home()};
   S.nom?show():askName(show)}
 function askName(next){
-  app.innerHTML=`<div style="text-align:center;padding-top:40px"><div class="big">🦉</div><h1>Bienvenue, futur Expert !</h1><p style="font-size:1.2rem">Je suis Hulotte, la chouette des missions. Quel est ton prénom ?</p><div class="inrow" style="justify-content:center"><input id="nm" placeholder="Ton prénom" autocomplete="off"><button class="btn vert" id="okn">Commencer 🚀</button></div></div>`;
-  const f=()=>{const v=$('#nm').value.trim();if(!v)return;S.nom=v.charAt(0).toUpperCase()+v.slice(1);save();next()};$('#okn').onclick=f;$('#nm').onkeydown=e=>{if(e.key==='Enter')f()};
-  setTimeout(()=>parle('Bienvenue, futur expert ! Je suis Hulotte, la chouette des missions. Quel est ton prénom ?'),400)}
+  const noms=Object.keys(PR.eleves).sort((x,y)=>x.localeCompare(y,'fr'));
+  app.innerHTML=`<div style="text-align:center;padding-top:30px"><div class="big">🦉</div><h1>Bienvenue, Expert !</h1>
+   ${noms.length?`<p style="font-size:1.2rem">Touche ton prénom :</p><div class="prof-pick">${noms.map(n=>`<button data-n="${n.replace(/"/g,'&quot;')}">${n}</button>`).join('')}</div><p style="opacity:.8">Ton prénom n'est pas là ? Écris-le :</p>`:'<p style="font-size:1.2rem">Je suis Hulotte, la chouette des missions. Quel est ton prénom ?</p>'}
+   <div class="inrow" style="justify-content:center"><input id="nm" placeholder="Ton prénom" autocomplete="off"><button class="btn vert" id="okn">Commencer 🚀</button></div></div>`;
+  const choisir=n=>{S=PR.eleves[n]||vide(n);S.nom=n;save();next()};
+  document.querySelectorAll('.prof-pick button').forEach(x=>x.onclick=()=>choisir(x.dataset.n));
+  const f=()=>{const v=$('#nm').value.trim();if(!v)return;choisir(v.charAt(0).toUpperCase()+v.slice(1))};$('#okn').onclick=f;$('#nm').onkeydown=e=>{if(e.key==='Enter')f()};
+  setTimeout(()=>parle(noms.length?'Bienvenue, expert ! Touche ton prénom.':'Bienvenue, futur expert ! Je suis Hulotte, la chouette des missions. Quel est ton prénom ?'),400)}
 function beltBar(){const B=belt();return `<div class="belt"><span class="bt">${B.b[1]}</span><div><b>${B.b[2]}</b><div style="font-size:.8rem;opacity:.8">${B.nx?`Encore ${B.nx[0]-B.t} ⭐ pour la ${B.nx[2].toLowerCase()} ${B.nx[1]}`:'Tu as atteint le niveau maximum !'}</div></div><div class="bar"><i style="width:${B.pc}%"></i></div></div>`}
-const foot=()=>`<div style="text-align:center;margin-top:26px" class="noprint"><button class="btn light small" onclick="go('carnet')">📒 Mon carnet de mission</button> <button class="btn light small" onclick="if(confirm('Changer de prénom ?')){S={nom:'',res:{},carnet:[]};save();route()}">👤 Ce n'est pas moi</button> <button class="btn light small" onclick="go('prof')">🔐 Espace enseignant</button><div style="margin-top:12px;font-size:.8rem;color:#B9B6F2">🔄 Mise à jour : ${MAJ}</div></div>`;
+const foot=()=>`<div style="text-align:center;margin-top:26px" class="noprint"><button class="btn light small" onclick="go('carnet')">📒 Mon carnet de mission</button> <button class="btn light small" onclick="changeEleve()">👤 Changer d'élève</button> <button class="btn light small" onclick="go('prof')">🔐 Espace enseignant</button><div style="margin-top:12px;font-size:.8rem;color:#B9B6F2">🔄 Mise à jour : ${MAJ}</div></div>`;
 function home(){
   app.innerHTML=header('Mission Experts 🦉',SEMAINE)+`<div class="mascot"><div class="bot">🦉</div><div class="bubble">Bravo <b>${S.nom}</b>, tu as fini ton travail ! Choisis ta matière : des missions plus difficiles t'attendent.</div></div>${beltBar()}
   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">${Object.entries(SUBJECTS).map(([k,s])=>`<button class="subj" style="background:${s.couleur}" onclick="go('${k}')"><span class="em">${s.emoji}</span><span><span class="t">${s.titre}</span><br><span class="s">${s.sous}</span></span></button>`).join('')}</div>${foot()}`}
@@ -2754,7 +2796,7 @@ function correcteur(x){
 /* ----- chrono ----- */
 function chrono(x){
   const {a}=R;const items=[...x.items].sort(()=>Math.random()-.5);let i=0,pen=0,ok=0,t0=null,tm=null,lock=false;
-  const best=S.chrono;
+  S.chronos=S.chronos||{};const best=S.chronos[a.id];
   app.innerHTML=header(`${a.emoji} ${a.titre}`,'Bats ton record !',a.id)+`<div class="panel" style="text-align:center">
    <div class="qhead"><span class="lvl" style="background:${a.couleur}">⚡ <span id="ci">1</span> / ${items.length}</span><span class="pill" style="background:#F3F0FF">⏱️ <b id="tt">0.0</b> s ${best?`· 🏆 record : ${best} s`:''}</span></div>
    <div id="zone"><button class="btn vert" id="go" style="font-size:1.5rem;padding:18px 36px">🚀 Partez !</button></div>
@@ -2766,7 +2808,7 @@ function chrono(x){
       if(good){ok++;bip(true);fb.className='fb ok';fb.innerHTML='✅';next()}else{pen+=5;bip(false);lock=true;fb.className='fb sol';fb.innerHTML=`❌ ${items[i].q.replace(/\s*\(.*\)/,'')} <b>${items[i].a}</b> · +5 s`;setTimeout(()=>{lock=false;next()},1600)}};
     $('#cv').onclick=v;inp.onkeydown=e=>{if(e.key==='Enter')v()}};
   const next=()=>{i++;if(i<items.length)show();else end()};
-  function end(){clearInterval(tm);const tps=Math.round(((Date.now()-t0)/1000+pen)*10)/10;const rec=!S.chrono||tps<S.chrono;if(rec&&ok===items.length){S.chrono=tps;save()}
+  function end(){clearInterval(tm);const tps=Math.round(((Date.now()-t0)/1000+pen)*10)/10;const rec=!best||tps<best;if(rec&&ok===items.length){S.chronos[a.id]=tps;save()}
     R.stars+=ok;$('#zone').innerHTML=`<div class="big">${rec&&ok===items.length?'🏆':'⏱️'}</div><h2>${tps} secondes</h2><p>${ok} / ${items.length} bonnes réponses${pen?` · ${pen} s de pénalité`:''}</p>${rec&&ok===items.length?'<p><b>🎉 Nouveau record !</b></p>':''}<button class="btn" id="fin2">Continuer ➡</button>`;
     parle(`${tps} secondes. ${ok} bonnes réponses sur ${items.length}.`+(rec&&ok===items.length?' Nouveau record !':''));$('#fin2').onclick=fin}
   $('#go').onclick=()=>{t0=Date.now();tm=setInterval(()=>{const e=$('#tt');if(e)e.textContent=((Date.now()-t0)/1000+pen).toFixed(1)},100);show()};
@@ -2833,7 +2875,7 @@ function prof(){
    ${v.length?`<select id="vsel" style="width:100%;font-family:inherit;font-size:1rem;padding:10px;border:3px solid #DDD6FF;border-radius:14px">${v.map(x=>`<option ${voix&&x.name===voix.name?'selected':''}>${x.name}</option>`).join('')}</select>`:'<p>⚠️ Aucune voix française trouvée.</p>'}
    <div class="field" style="align-items:center"><span>🐢</span><input type="range" id="vrate" min="0.5" max="1.1" step="0.05" value="${VZ.rate}" style="flex:1"><span>🐇</span></div>
    <div class="actions"><button class="btn rose small" id="vt">▶ Essayer</button><button class="btn vert small" id="vs">💾 Enregistrer</button></div></div>
-   <div class="noprint" style="margin-top:16px"><button class="btn light small" onclick="if(confirm('Effacer la progression de CETTE tablette ?')){localStorage.removeItem(LS);S=load();go('')}">🗑️ Réinitialiser cette tablette</button></div></div>`;
+   <div class="noprint" style="margin-top:16px"><button class="btn light small" onclick="if(confirm('Effacer la progression de CETTE tablette ?')){localStorage.removeItem(LSP);localStorage.removeItem(LS);PR={cur:'',eleves:{}};S=vide('');go('')}">🗑️ Réinitialiser cette tablette</button></div></div>`;
   const gen=()=>{const u=$('#url').value.trim().split('#')[0];if(!u)return;$('#qr').innerHTML=Object.entries(SUBJECTS).map(([k,s])=>`<div class="qrcard" style="border-color:${s.couleur};border-width:8px;padding:18px"><div class="em" style="font-size:3rem">${s.emoji}</div><div class="t" style="font-size:1.6rem">${s.titre}</div><div style="color:#666;font-weight:700">Mission Experts 🦉</div>${qrSvg(u+'#'+k)}<div style="font-weight:700">Tu as fini ? Scanne-moi !</div></div>`).join('')};
   $('#gen').onclick=gen;if(base)gen();
   const ap=()=>{VZ.rate=+$('#vrate').value;if($('#vsel')){VZ.name=$('#vsel').value;pickVoice()}};

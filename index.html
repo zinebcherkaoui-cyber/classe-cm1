@@ -223,6 +223,23 @@ textarea.dic:focus{border-color:var(--violet)}
 .tcard{background:var(--jaune);border-radius:18px;padding:14px 20px;font-size:1.6rem;font-weight:800;color:var(--ink);box-shadow:0 5px 0 #0002;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:100px}
 .tcard .cv{font-size:1rem;color:#5a4200}
 .tcard.bad{background:#FFE0E0;animation:shake .4s}
+.tdec{border-collapse:separate;border-spacing:4px;margin:0 auto;font-weight:800}
+.tdec th{font-size:.75rem;color:#fff;border-radius:8px;padding:4px 10px}
+.tdec td{font-size:2rem;background:#fff;color:var(--ink);border-radius:10px;min-width:56px;text-align:center;padding:4px 10px;box-shadow:0 3px 0 #0001}
+.tdec .vg{background:transparent!important;box-shadow:none;font-size:2.4rem;color:var(--rose);min-width:10px;padding:0}
+.cz{background:#6B6F85}.cu{background:var(--orange)}.cd{background:var(--vert)}.cc{background:var(--rose)}
+.bfrac{display:inline-flex;flex-direction:column;align-items:center;gap:6px}
+.bfl{font-weight:800;color:var(--ink)}
+.stage .bfl{color:#fff}
+.bfb{display:flex;gap:3px;background:#2B2D42;padding:3px;border-radius:8px}
+.bfb i{width:min(110px,22vw);height:36px;background:#FFE9C7;border-radius:5px}
+.bfb i.on{background:var(--rose)}
+.prof-pick{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:16px 0}
+.prof-pick button{background:#fff;border-radius:18px;padding:14px 22px;font-size:1.3rem;font-weight:800;box-shadow:0 5px 0 #0001;color:var(--ink)}
+.encours{background:#FFC93C!important;color:#2B2D42!important}
+.suivi{width:100%;border-collapse:collapse;font-size:.85rem}
+.suivi th,.suivi td{border:1px solid #E8E4F5;padding:6px;text-align:center}
+.suivi th{background:#F3F0FF}
 .carte{background:#fff;color:var(--ink);border:4px solid var(--rose);border-radius:16px;padding:10px 12px;min-width:140px;display:flex;flex-direction:column;align-items:center;gap:6px}
 .carte .cimg{height:104px;display:flex;align-items:center}
 .carte .cval{font-size:1.4rem;font-weight:800;height:54px;display:flex;align-items:center}
@@ -2558,17 +2575,26 @@ function zone(c,rv){const x0=30,W=520,lo=120,hi=190,X=v=>x0+(v-lo)/(hi-lo)*W;let
  let pt='';if(c!=null){const ok=c>140&&c<170,col=rv?(ok?'#22B573':'#FF5C5C'):'#FF5C8A';pt=`<circle cx="${X(c)}" cy="68" r="11" fill="${col}"/><text x="${X(c)}" y="38" font-size="18" font-weight="800" text-anchor="middle" fill="${col}">${c}/100 ${rv?(ok?'✅':'❌'):''}</text>`}
  return `<svg viewBox="0 0 ${W+60} 110" style="width:min(580px,92vw);background:#fff;border-radius:14px"><rect x="${X(140)}" y="50" width="${X(170)-X(140)}" height="36" rx="8" fill="#FFC93C55" stroke="#E0A800" stroke-width="2" stroke-dasharray="6 4"/><text x="${(X(140)+X(170))/2}" y="18" font-size="15" font-weight="800" text-anchor="middle" fill="#B07D00">📦 la boîte</text><line x1="${x0}" y1="68" x2="${x0+W}" y2="68" stroke="#2B2D42" stroke-width="3"/>${t}${pt}</svg>`}
 const carte=k=>{const D={u:[`<span class="mu">${'<i></i>'.repeat(100)}</span>`,'1','UNE UNITÉ'],d:[`<span class="md">${'<i></i>'.repeat(10)}</span>`,F(1,10),'UN DIXIÈME'],c:[`<span class="mc"><i></i></span>`,F(1,100),'UN CENTIÈME']}[k];return `<div class="carte"><div class="cimg">${D[0]}</div><div class="cval">${D[1]}</div><div class="cnom">${D[2]}</div></div>`};
+const tabDec=(u,d,c)=>`<table class="tdec"><tr><th class="cu">unités</th><th class="vg"></th><th class="cd">dixièmes</th><th class="cc">centièmes</th></tr><tr><td>${u}</td><td class="vg">,</td><td>${d}</td><td>${c}</td></tr></table>`;
+const tabDec2=(z,u,d,c)=>`<table class="tdec"><tr><th class="cz">dizaines</th><th class="cu">unités</th><th class="vg"></th><th class="cd">dixièmes</th><th class="cc">centièmes</th></tr><tr><td>${z}</td><td>${u}</td><td class="vg">,</td><td>${d}</td><td>${c}</td></tr></table>`;
+function pose(a,b,op,car='',_x,res=''){const A=String(a),B=String(b),W=Math.max(A.length,B.length,String(op==='+'?a+b:a-b).length)+1;const cell=(s,k)=>{const t=s.padStart(W,' ');return t[k]===' '?'':t[k]};let h='<table class="mult">';
+ h+='<tr class="car">'+Array.from({length:W},(_,k)=>`<td>${k===W-2&&car?car:''}</td>`).join('')+'</tr>';
+ h+='<tr>'+Array.from({length:W},(_,k)=>`<td>${cell(A,k)}</td>`).join('')+'</tr>';
+ h+='<tr>'+Array.from({length:W},(_,k)=>`<td>${k===0?op:cell(B,k)}</td>`).join('')+'</tr>';
+ h+='<tr class="line">'+'<td></td>'.repeat(W)+'</tr>';
+ h+='<tr>'+Array.from({length:W},(_,k)=>`<td style="color:var(--violet)">${cell(res,k)}</td>`).join('')+'</tr></table>';return h}
+const barFrac=(n,k,label)=>`<div class="bfrac"><div class="bfl">◀ ${label} ▶</div><div class="bfb">${Array.from({length:n},(_,i)=>`<i class="${i<k?'on':''}"></i>`).join('')}</div></div>`;
 const DEN={10:['dixième','dixièmes'],100:['centième','centièmes'],1000:['millième','millièmes']};
 function txt(h){return String(h).replace(/<span class="fr"><span>(\d+)<\/span><span>(\d+)<\/span><\/span>/g,(m,n,d)=>DEN[d]?` ${n} ${+n>1?DEN[d][1]:DEN[d][0]} `:` ${n} sur ${d} `).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim()}
 
 /* =========================================================
    CONTENU DE LA SEMAINE — à mettre à jour chaque semaine
    ========================================================= */
-const MAJ='vendredi 4 décembre 2026 à 10 h 05';
-const SEMAINE='Début décembre';
+const MAJ='lundi 7 décembre 2026 à 12 h 45';
+const SEMAINE='Semaine du 7 décembre';
 const SUBJECTS={
-  maths:{titre:'Maths',emoji:'🔢',couleur:'#3A86FF',sous:'Fractions décimales : je fais le point',mods:['page56','comparer','ranger','problemes'],rev:['fractions','ecritures'],bonus:['tables']},
-  francais:{titre:'Français',emoji:'📚',couleur:'#7B5CFF',sous:'COD · Être, avoir, aller · Préfixes · Dictée',mods:['cod','etre-avoir-aller','prefixes','dictee'],rev:['present-2e-groupe','eur-eure','suffixes'],bonus:['fluence']}
+  maths:{titre:'Maths',emoji:'🔢',couleur:'#3A86FF',sous:'Nombres décimaux · Calcul · Opérations · Problèmes',mods:['dec1','dec2','calc','oper','probfrac'],rev:['page56','comparer','ranger'],bonus:['tables']},
+  francais:{titre:'Français',emoji:'📚',couleur:'#7B5CFF',sous:'Homophones · Conjugaison · Grammaire · Vocabulaire · Dictée · Accords',mods:['homo-son','conj-fdvv','sujet-cod','vocab-rev','dictee-inv','accord-sv'],rev:['etre-avoir-aller','cod','prefixes'],bonus:['fluence']}
 };
 
 /* ---------- PROBLÈMES : fabrique les 6 étapes ---------- */
@@ -2577,7 +2603,7 @@ function prob(P){const last=P.ph.length-1;return [
  {type:'clic',et:'❓ 2. Je repère la question',x:P.sc,q:'Touche la QUESTION du problème.',tk:P.ph,long:true,a:[last],h:'La question se termine par un point d\'interrogation « ? ».',e:'La question est : « '+P.ph[last]+' »'},
  {type:'clic',multi:true,et:'🔢 3. Je trouve les données utiles',x:P.sc,q:'Touche les informations UTILES pour répondre. Attention, il y a un intrus !',tk:P.d,a:P.du,h:P.dh,e:P.de},
  {type:'qcm',et:'🧠 4. Je choisis comment faire',x:P.sc,q:'Comment je fais ?',c:P.c,a:P.c[0],h:P.ch,e:P.ce},
- {type:'frac',et:'✏️ 5. Je calcule',x:P.sc,q:P.kq,a:P.ka,h:P.kh,e:P.ke},
+ {type:P.ktype||'frac',num:true,et:'✏️ 5. Je calcule',x:P.sc,q:P.kq,a:P.ka,h:P.kh,e:P.ke},
  {type:'qcm',et:'📝 6. J\'écris ma phrase réponse',x:P.sc,q:'Quelle est la bonne phrase réponse ?',c:P.r,a:P.r[0],h:'Relis la question : la phrase réponse reprend ses mots et donne le bon résultat.',e:P.r[0]}
 ]}
 const PROBLEMES=[
@@ -2731,6 +2757,214 @@ const MODULES=[
   {n:3,type:'qcm',q:'___patient (le contraire de patient)',c:['im','in','re'],a:'im',h:'Devant p, on écrit im.',e:'impatient'},
   {n:3,type:'qcm',q:'Défi : quel mot n\'a PAS de préfixe ?',c:['renard','relire','refaire'],a:'renard',h:'Enlève « re » : « nard », ça existe ?',e:'« renard » n\'est pas formé avec re- !'}
  ]},
+{id:'dec1',sujet:'maths',emoji:'🔟',matiere:'Nombres décimaux · p. 60',titre:'De la fraction à la virgule',couleur:'#3A86FF',sous:'14 + 5/100 = 14,05',
+ capsule:[
+  {t:'Une idée géniale',dire:"Il y a très longtemps, un mathématicien appelé Simon Stevin a cherché une façon plus simple d'écrire les fractions décimales. Aujourd'hui, on utilise la virgule !",v:`<div style="font-size:1.7rem">14 + ${F(5,100)} = <span class="hl">14,05</span></div><div style="margin-top:8px">✨ la virgule, c'est plus court !</div>`},
+  {t:'La virgule sépare',dire:"La virgule sépare la partie entière et la partie décimale. À gauche de la virgule : les unités. À droite : les dixièmes, puis les centièmes.",v:()=>tabDec('2','7','4')+`<div style="font-size:1.5rem;margin-top:10px">${F(274,100)} = 2,74</div>`},
+  {t:'Je lis chaque chiffre',dire:"2,74, c'est 2 unités, 7 dixièmes et 4 centièmes. Donc 2,74 égale 2, plus 7 dixièmes, plus 4 centièmes.",v:()=>`${mat(2,7,4)}<div style="font-size:1.4rem;margin-top:10px">2,74 = 2 + ${F(7,10)} + ${F(4,100)}</div>`},
+  {t:'Pas d\'unité ? Un zéro !',dire:"Quand il n'y a pas d'unité, j'écris un zéro avant la virgule. 78 centièmes s'écrit 0,78.",v:()=>tabDec('0','7','8')+`<div style="font-size:1.5rem;margin-top:10px">${F(78,100)} = <span class="hl">0</span>,78</div>`},
+  {t:'Attention au zéro des dixièmes',dire:"Attention : 14 plus 5 centièmes. Il n'y a pas de dixième, alors j'écris un zéro à la place des dixièmes : 14,05. Si j'oublie le zéro, j'écris 14,5, et c'est un autre nombre !",v:()=>tabDec('14','0','5')+`<div style="font-size:1.4rem;margin-top:10px">14 + ${F(5,100)} = 14,<span class="hl">0</span>5 ✅ · 14,5 ❌</div>`}
+ ],
+ memo:`<h3>De la fraction à la virgule</h3><div class="box">, La virgule sépare les <b>unités</b> et les <b>dixièmes</b>.</div><div class="box">${F(274,100)} = 2,74 = 2 + ${F(7,10)} + ${F(4,100)}</div><div class="box">0️⃣ Pas d'unité → 0,78 · pas de dixième → 14,05</div>`,
+ exos:[
+  {n:1,type:'qcm',x:()=>tabDec('2','7','4'),q:`${F(274,100)} s'écrit…`,c:['2,74','27,4','274'],a:'2,74',h:'274 centièmes : le chiffre des centièmes (4) doit être en dernier, 2 chiffres après la virgule.',e:`${F(274,100)} = 2,74`},
+  {n:1,type:'qcm',q:`${F(78,100)} s'écrit…`,c:['0,78','7,8','78,0'],a:'0,78',h:'Il n\'y a pas d\'unité : j\'écris 0 avant la virgule.',e:`${F(78,100)} = 0,78`},
+  {n:1,type:'saisie',dec:true,x:()=>tabDec('9','5','4'),q:`Écris avec une virgule : 9 + ${F(5,10)} + ${F(4,100)}`,dire:'Écris avec une virgule : 9, plus 5 dixièmes, plus 4 centièmes.',a:['9,54'],h:'9 unités, puis la virgule, puis 5 dixièmes, puis 4 centièmes.',e:'9,54'},
+  {n:1,type:'saisie',dec:true,q:`Écris avec une virgule : ${F(6,10)}`,dire:'Écris avec une virgule : 6 dixièmes.',a:['0,6'],h:'Pas d\'unité → 0 avant la virgule.',e:`${F(6,10)} = 0,6`},
+  {n:2,type:'qcm',x:()=>tabDec('8','0','3'),q:`8 + ${F(3,100)} s'écrit…`,c:['8,03','8,3','8,300'],a:'8,03',h:'Pas de dixième : un zéro à sa place !',e:'8 + 3/100 = 8,03'},
+  {n:2,type:'qcm',q:`8 + ${F(3,10)} s'écrit…`,c:['8,3','8,03','0,83'],a:'8,3',h:'3 dixièmes : le 3 va juste après la virgule.',e:'8 + 3/10 = 8,3'},
+  {n:2,type:'decompo',x:()=>tabDec('4','1','7'),q:'Décompose : 4,17 = ☐ + ☐/10 + ☐/100',dire:'Décompose 4 virgule 17.',a:[4,1,7],h:'Unités avant la virgule, puis dixièmes, puis centièmes.',e:`4,17 = 4 + ${F(1,10)} + ${F(7,100)}`},
+  {n:2,type:'saisie',dec:true,q:`Écris avec une virgule : 509 + ${F(4,10)}`,dire:'Écris avec une virgule : 509, plus 4 dixièmes.',a:['509,4'],h:'509 unités, virgule, 4 dixièmes.',e:'509,4'},
+  {n:3,type:'decompo',x:()=>tabDec('4','0','7'),q:'Défi : décompose 4,07 = ☐ + ☐/10 + ☐/100',dire:'Défi : décompose 4 virgule 07.',a:[4,0,7],h:'Le chiffre juste après la virgule, ce sont les dixièmes. Ici, c\'est 0.',e:`4,07 = 4 + ${F(0,10)} + ${F(7,100)} = 4 + ${F(7,100)}`},
+  {n:3,type:'saisie',dec:true,q:`Défi : écris avec une virgule : ${F(56,10)}`,dire:'Défi : écris avec une virgule : 56 dixièmes.',a:['5,6'],h:`${F(56,10)} = ${F(50,10)} + ${F(6,10)} = 5 + ${F(6,10)}`,e:`${F(56,10)} = 5,6`}
+ ]},
+{id:'dec2',sujet:'maths',emoji:'🔍',matiere:'Nombres décimaux · p. 61',titre:'Lire, écrire, représenter',couleur:'#7B5CFF',sous:'Chiffre des dixièmes, des centièmes, zéros inutiles',
+ capsule:[
+  {t:'Je représente',dire:"Un grand carré, c'est une unité. Une colonne, un dixième. Un petit carré, un centième. Ici : 1 unité, 2 dixièmes et 5 centièmes. On écrit 1,25.",v:()=>`${mat(1,2,5)}<div style="font-size:1.6rem;margin-top:10px">1,25</div>`},
+  {t:'Chaque chiffre a sa place',dire:"Dans 65,07, le 6 est le chiffre des dizaines, le 5 celui des unités. Après la virgule : le 0 est le chiffre des dixièmes, le 7 celui des centièmes.",v:()=>tabDec2('6','5','0','7')},
+  {t:'Les zéros inutiles',dire:"Certains zéros ne servent à rien. 4,00, c'est 4. 06,07, c'est 6,07. 0,10, c'est 0,1. On les enlève pour écrire plus simplement.",v:`<div style="font-size:1.5rem;line-height:2">4,<span class="wx">00</span> = 4 · <span class="wx">0</span>6,07 = 6,07 · 0,1<span class="wx">0</span> = 0,1</div>`},
+  {t:'Mais pas tous !',dire:"Attention, certains zéros sont très importants ! Dans 6,03, le zéro garde la place des dixièmes. Sans lui, on écrirait 6,3 : ce n'est pas le même nombre !",v:`<div style="font-size:1.5rem">6,<span class="hl">0</span>3 ≠ 6,3 ⚠️</div>`}
+ ],
+ memo:`<h3>Lire et écrire les décimaux</h3><div class="box">dizaines · unités , dixièmes · centièmes</div><div class="box">✂️ Zéros inutiles : 4,00 = 4 · 06,07 = 6,07</div><div class="box">⚠️ Zéro utile : 6,03 ≠ 6,3</div>`,
+ exos:[
+  {n:1,type:'qcm',x:()=>mat(1,2,5),q:'Quel nombre est représenté ?',c:['1,25','12,5','1,52'],a:'1,25',h:'1 grand carré, 2 colonnes, 5 petits carrés.',e:'1 unité, 2 dixièmes, 5 centièmes = 1,25'},
+  {n:1,type:'saisie',dec:true,x:()=>mat(2,3,0),q:'Écris le nombre représenté avec une virgule.',a:['2,3','2,30'],h:'2 grands carrés, 3 colonnes, pas de petit carré.',e:'2,3'},
+  {n:1,type:'saisie',dec:true,q:'5 unités et 7 dixièmes = ?',a:['5,7'],h:'5, virgule, 7.',e:'5,7'},
+  {n:2,type:'saisie',dec:true,q:'8 unités, 4 dixièmes et 9 centièmes = ?',a:['8,49'],h:'8, virgule, puis 4 (dixièmes) et 9 (centièmes).',e:'8,49'},
+  {n:2,type:'saisie',dec:true,q:'4 centièmes = ?',a:['0,04'],h:'0 unité, 0 dixième, 4 centièmes.',e:'0,04'},
+  {n:2,type:'qcm',x:()=>tabDec2('3','5','2','7'),q:'Dans 352,7, que représente le chiffre 7 ?',c:['les dixièmes','les centièmes','les unités'],a:'les dixièmes',h:'Le premier chiffre après la virgule, ce sont les dixièmes.',e:'352,7 : 7 dixièmes'},
+  {n:2,type:'qcm',q:'Dans 18,07, que représente le chiffre 7 ?',c:['les centièmes','les dixièmes','les unités'],a:'les centièmes',h:'Après la virgule : 0 (dixièmes), puis 7…',e:'18,07 : 7 centièmes'},
+  {n:3,type:'qcm',q:'Écris plus simplement : 5,00',c:['5','0,5','500'],a:'5',h:'0 dixième et 0 centième : ces zéros sont inutiles.',e:'5,00 = 5'},
+  {n:3,type:'qcm',q:'Écris plus simplement : 06,30',c:['6,3','63','0,63'],a:'6,3',h:'Le 0 devant et le 0 à la fin ne servent à rien.',e:'06,30 = 6,3'},
+  {n:3,type:'saisie',dec:true,q:`Défi : avec les cartes 0 · 6 · 3 · « , » écris 6 + ${F(3,100)}`,dire:'Défi : avec les cartes 0, 6, 3 et la virgule, écris 6 plus 3 centièmes.',a:['6,03'],h:'Pas de dixième : la carte 0 va juste après la virgule.',e:'6,03'}
+ ]},
+{id:'calc',sujet:'maths',emoji:'🧠',matiere:'Calcul mental · p. 64',titre:'Ajouter des dizaines et des centaines',couleur:'#2EC4B6',sous:'357 + 20 · 632 − 400',
+ capsule:[
+  {t:'Je regarde le bon chiffre',dire:"Pour calculer 357 plus 20, je regarde seulement le chiffre des dizaines. 5 dizaines plus 2 dizaines, ça fait 7 dizaines. 357 plus 20 égale 377.",v:`<div style="font-size:2rem">3<span class="hl">5</span>7 + <span class="hl">2</span>0 = 3<span class="hl">7</span>7</div><div style="margin-top:8px">seul le chiffre des dizaines change</div>`},
+  {t:'Avec les centaines',dire:"Pour 632 moins 400, je regarde le chiffre des centaines. 6 centaines moins 4 centaines, il reste 2 centaines. 632 moins 400 égale 232.",v:`<div style="font-size:2rem"><span class="hl2">6</span>32 − <span class="hl2">4</span>00 = <span class="hl2">2</span>32</div>`},
+  {t:'Attention au passage',dire:"Attention quand on dépasse 10 ! 786 plus 200 : 7 centaines plus 2 centaines, 9 centaines : 986. Mais 851 plus 200 : 8 plus 2 égale 10 centaines, c'est 1000 ! 851 plus 200 égale 1051.",v:`<div style="font-size:1.6rem;line-height:2"><span class="hl2">7</span>86 + 200 = <span class="hl2">9</span>86<br><span class="hl2">8</span>51 + 200 = <span class="hl2">10</span>51 ⚠️</div>`}
+ ],
+ memo:`<h3>Calcul mental</h3><div class="box">+ ou − des dizaines → je change le chiffre des <b>dizaines</b> : 357 + 20 = 377</div><div class="box">+ ou − des centaines → je change le chiffre des <b>centaines</b> : 632 − 400 = 232</div>`,
+ exos:[
+  {n:1,type:'saisie',num:true,cut:{a:()=>'<div style="font-size:2rem;font-weight:800">357 + 20</div>',b:()=>'<div style="font-size:2rem;font-weight:800">3<span class="hl">5</span>7 + <span class="hl">2</span>0</div>',t:'Je change le chiffre des dizaines : 5 + 2 = 7',lbl:'🔍 Le bon chiffre'},q:'357 + 20 = ?',a:['377'],h:'Seul le chiffre des dizaines change.',e:'357 + 20 = 377'},
+  {n:1,type:'saisie',num:true,cut:{a:()=>'<div style="font-size:2rem;font-weight:800">669 − 30</div>',b:()=>'<div style="font-size:2rem;font-weight:800">6<span class="hl">6</span>9 − <span class="hl">3</span>0</div>',t:'Dizaines : 6 − 3 = 3',lbl:'🔍 Le bon chiffre'},q:'669 − 30 = ?',a:['639'],h:'Dizaines : 6 − 3.',e:'669 − 30 = 639'},
+  {n:1,type:'saisie',num:true,cut:{a:()=>'<div style="font-size:2rem;font-weight:800">225 + 700</div>',b:()=>'<div style="font-size:2rem;font-weight:800"><span class="hl2">2</span>25 + <span class="hl2">7</span>00</div>',t:'Centaines : 2 + 7 = 9',lbl:'🔍 Le bon chiffre'},q:'225 + 700 = ?',a:['925'],h:'Centaines : 2 + 7.',e:'225 + 700 = 925'},
+  {n:1,type:'saisie',num:true,cut:{a:()=>'<div style="font-size:2rem;font-weight:800">503 − 200</div>',b:()=>'<div style="font-size:2rem;font-weight:800"><span class="hl2">5</span>03 − <span class="hl2">2</span>00</div>',t:'Centaines : 5 − 2 = 3',lbl:'🔍 Le bon chiffre'},q:'503 − 200 = ?',a:['303'],h:'Centaines : 5 − 2.',e:'503 − 200 = 303'},
+  {n:2,type:'saisie',num:true,q:'40 + 451 = ?',a:['491'],h:'Dizaines : 5 + 4.',e:'40 + 451 = 491'},
+  {n:2,type:'saisie',num:true,q:'761 − 500 = ?',a:['261'],h:'Centaines : 7 − 5.',e:'761 − 500 = 261'},
+  {n:2,type:'saisie',num:true,q:'4 065 − 20 = ?',a:['4045'],h:'Dizaines : 6 − 2.',e:'4 065 − 20 = 4 045'},
+  {n:2,type:'saisie',num:true,q:'Table : 6 × ? = 42',a:['7'],h:'Récite la table de 6 : 6, 12, 18…',e:'6 × 7 = 42'},
+  {n:3,type:'saisie',num:true,q:'Défi : 851 + 200 = ?',a:['1051'],h:'8 + 2 = 10 centaines = 1 000 !',e:'851 + 200 = 1 051'},
+  {n:3,type:'saisie',num:true,q:'Défi : 1 010 − 300 = ?',a:['710'],h:'1 010 = 10 centaines et 10. 10 − 3 = 7 centaines.',e:'1 010 − 300 = 710'}
+ ]},
+{id:'oper',sujet:'maths',emoji:'➕',matiere:'Les opérations · p. 64',titre:'Additions et soustractions posées',couleur:'#FF8A3D',sous:'Pas à pas, colonne par colonne',
+ capsule:[
+  {t:'Je pose bien',dire:"Pour poser une addition, j'aligne les chiffres : les unités sous les unités, les dizaines sous les dizaines. Je commence toujours par la droite.",v:()=>pose(5307,3248,'+')},
+  {t:'La retenue',dire:"7 plus 8 égale 15. J'écris 5 et je retiens 1. La retenue va en haut de la colonne suivante.",v:()=>pose(5307,3248,'+','1',' ','5')},
+  {t:'La soustraction',dire:"Pour 609 moins 243 : 9 moins 3 égale 6. Puis 0 moins 4, c'est impossible ! J'ajoute 10 en haut : 10 moins 4 égale 6. Et j'ajoute 1 en bas, dans la colonne des centaines.",v:()=>pose(609,243,'−','1',' ','66')},
+  {t:'Je termine',dire:"Centaines : 6 moins 2 plus 1, donc 6 moins 3, égale 3. 609 moins 243 égale 366.",v:()=>pose(609,243,'−','1',' ','366')}
+ ],
+ memo:`<h3>Opérations posées</h3><div class="box">📏 J'aligne les unités sous les unités.</div><div class="box">➡️⬅️ Je commence par la droite.</div><div class="box">➕ Retenue : j'écris l'unité, je retiens la dizaine.</div><div class="box">➖ Impossible ? +10 en haut, +1 en bas à gauche.</div>`,
+ exos:[
+  {n:1,type:'qcm',x:()=>pose(5307,3248,'+'),q:'Unités : 7 + 8 = 15. Que fais-je ?',c:['J\'écris 5, je retiens 1','J\'écris 15','J\'écris 1, je retiens 5'],a:'J\'écris 5, je retiens 1',h:'15 = 1 dizaine et 5 unités.',e:'J\'écris 5 et je retiens 1.'},
+  {n:1,type:'saisie',num:true,x:()=>pose(5307,3248,'+','1',' ','5'),q:'Dizaines : 0 + 4 + 1 (la retenue) = ?',a:['5'],h:'N\'oublie pas la retenue !',e:'0 + 4 + 1 = 5'},
+  {n:1,type:'saisie',num:true,x:()=>pose(5307,3248,'+','1',' ','55'),q:'Termine : 5 307 + 3 248 = ?',a:['8555'],h:'Centaines : 3 + 2. Milliers : 5 + 3.',e:'5 307 + 3 248 = 8 555'},
+  {n:2,type:'saisie',num:true,x:()=>pose(609,243,'−'),q:'609 − 243. Unités : 9 − 3 = ?',a:['6'],h:'9 − 3…',e:'9 − 3 = 6'},
+  {n:2,type:'saisie',num:true,x:()=>pose(609,243,'−','',' ','6'),q:'Dizaines : 0 − 4 impossible ! J\'ajoute 10 en haut : 10 − 4 = ?',a:['6'],h:'10 − 4…',e:'10 − 4 = 6, et j\'ajoute 1 en bas à la colonne des centaines.'},
+  {n:2,type:'saisie',num:true,x:()=>pose(609,243,'−','1',' ','66'),q:'Centaines : 6 − (2 + 1) = ?',a:['3'],h:'J\'ai ajouté 1 en bas : 2 + 1 = 3.',e:'6 − 3 = 3 → 609 − 243 = 366'},
+  {n:3,type:'saisie',num:true,x:()=>pose(4618,2735,'+'),q:'Défi : 4 618 + 2 735 = ?',a:['7353'],h:'8 + 5 = 13 : j\'écris 3, je retiens 1…',e:'4 618 + 2 735 = 7 353'},
+  {n:3,type:'saisie',num:true,x:()=>pose(7034,2462,'−'),q:'Défi : 7 034 − 2 462 = ?',a:['4572'],h:'Unités : 4 − 2. Dizaines : 3 − 6 impossible…',e:'7 034 − 2 462 = 4 572'}
+ ]},
+{id:'probfrac',sujet:'maths',type:'probleme',emoji:'🎀',matiere:'Atelier problèmes · p. 65',titre:'Problèmes avec des fractions',couleur:'#22B573',sous:'Trouver une partie d\'une longueur',
+ capsule:[
+  {t:'Une fraction d\'une longueur',dire:"Un tiers d'un ruban de 30 centimètres, c'est quoi ? Je partage le ruban en 3 parts égales. Une part fait 30 divisé par 3, donc 10 centimètres.",v:()=>`${barFrac(3,1,'30 cm')}<div style="font-size:1.5rem;margin-top:10px">${F(1,3)} de 30 cm = 30 ÷ 3 = 10 cm</div>`},
+  {t:'Plusieurs parts',dire:"Les trois quarts de 20 kilomètres : je partage en 4. Une part fait 5 kilomètres. Trois parts font 15 kilomètres.",v:()=>`${barFrac(4,3,'20 km')}<div style="font-size:1.4rem;margin-top:10px">${F(1,4)} = 20 ÷ 4 = 5 km · ${F(3,4)} = 3 × 5 = 15 km</div>`},
+  {t:'Ce qui reste',dire:"S'il a fait 3 parts sur 4, il lui reste 1 part : 5 kilomètres. Je peux aussi calculer 20 moins 15.",v:()=>`${barFrac(4,3,'20 km')}<div style="font-size:1.4rem;margin-top:10px">reste : ${F(1,4)} = 5 km</div>`}
+ ],
+ memo:`<h3>Fraction d'une longueur</h3><div class="box">✂️ ${F(1,3)} de 30 cm → je partage en 3 : 30 ÷ 3 = 10 cm</div><div class="box">${F(3,4)} de 20 km → 1 part = 5 km → 3 parts = 15 km</div><div class="box">Ce qui reste = les parts non utilisées</div>`,
+ problemes:[
+  {t:'Le bracelet de Tony',niv:'⭐',sc:`<div class="scene">${barFrac(3,1,'30 cm')}</div>`,ph:['Pour fabriquer un bracelet, Tony utilise un tiers d\'un ruban de 30 cm.','Il a 2 sœurs.','Quelle longueur de ruban Tony a-t-il utilisée ?'],
+   d:['un tiers','30 cm','2 sœurs'],du:[0,1],dh:'Les sœurs de Tony servent-elles à mesurer le ruban ?',de:'Utiles : un tiers et 30 cm. « 2 sœurs » est l\'intrus.',
+   c:['Je partage 30 cm en 3 parts égales','J\'additionne 30 + 3','Je multiplie 30 × 3'],ch:'Un tiers = 1 part sur 3 parts égales.',ce:'Je partage en 3 : 30 ÷ 3.',
+   ktype:'saisie',kq:'30 ÷ 3 = ? cm',ka:['10'],kh:'3 × 10 = 30.',ke:'30 ÷ 3 = 10 cm',
+   r:['Tony a utilisé 10 cm de ruban.','Tony a utilisé 33 cm de ruban.','Tony a 2 sœurs.']},
+  {t:'Le cycliste',niv:'⭐⭐',sc:`<div class="scene">${barFrac(4,3,'20 km')}</div>`,ph:['Un cycliste a parcouru les trois quarts d\'un parcours de 20 km.','Il roule depuis 1 heure.','Quelle distance lui reste-t-il à parcourir ?'],
+   d:['trois quarts','20 km','1 heure'],du:[0,1],dh:'Le temps sert-il à trouver la distance qui reste ?',de:'Utiles : trois quarts et 20 km. « 1 heure » est l\'intrus.',
+   c:['Je cherche 1 quart de 20 km : c\'est la part qui reste','J\'additionne 20 + 3 + 4','Je calcule 20 × 4'],ch:'Il a fait 3 parts sur 4 : il reste 1 part.',ce:'Il reste 1 quart : 20 ÷ 4.',
+   ktype:'saisie',kq:'1 quart de 20 km = 20 ÷ 4 = ? km',ka:['5'],kh:'4 × 5 = 20.',ke:'20 ÷ 4 = 5 km',
+   r:['Il lui reste 5 km à parcourir.','Il lui reste 15 km à parcourir.','Il roule depuis 1 heure.']},
+  {t:'La balade de Sami et Lola',niv:'⭐⭐⭐',sc:`<div class="scene">${barFrac(3,2,'15 km')}</div>`,ph:['Sami et Lola font une balade de 15 km à vélo.','Après avoir parcouru les deux tiers du trajet, ils font une pause.','Ils boivent 2 bouteilles d\'eau.','Quelle distance leur reste-t-il à parcourir ?'],
+   d:['15 km','deux tiers','2 bouteilles'],du:[0,1],dh:'Les bouteilles changent-elles la distance ?',de:'Utiles : 15 km et deux tiers. Les bouteilles sont l\'intrus.',
+   c:['Il reste 1 tiers : je calcule 15 ÷ 3','Je calcule 15 − 2','Je calcule 15 × 3'],ch:'Ils ont fait 2 parts sur 3 : il en reste 1.',ce:'Il reste 1 tiers : 15 ÷ 3.',
+   ktype:'saisie',kq:'15 ÷ 3 = ? km',ka:['5'],kh:'3 × 5 = 15.',ke:'15 ÷ 3 = 5 km',
+   r:['Il leur reste 5 km à parcourir.','Il leur reste 13 km à parcourir.','Ils ont bu 2 bouteilles.']}
+ ]},
+{id:'homo-son',sujet:'francais',emoji:'🎭',matiere:'Orthographe · révision',titre:'son / sont · on / ont',couleur:'#FF5C8A',sous:'Les homophones et leurs astuces',
+ capsule:[
+  {t:'Des mots jumeaux',dire:"Son et sont se prononcent pareil, mais ils ne s'écrivent pas pareil et n'ont pas le même sens. C'est pareil pour on et ont. Ce sont des homophones.",v:'<div style="font-size:2rem">son 👂 sont · on 👂 ont</div>'},
+  {t:'son ou sont ?',dire:"Sont, c'est le verbe être. Je peux le remplacer par étaient. Ils sont contents, ils étaient contents. Son veut dire le sien. Je peux le remplacer par mon : son livre, mon livre.",v:`<div style="font-size:1.4rem;line-height:2">Ils <b class="hl">sont</b> contents → ils <b>étaient</b> ✅<br>Il prend <b class="hl2">son</b> livre → <b>mon</b> livre ✅</div>`},
+  {t:'on ou ont ?',dire:"Ont, c'est le verbe avoir. Je peux le remplacer par avaient. Ils ont faim, ils avaient faim. On, c'est quelqu'un. Je peux le remplacer par il. On joue, il joue.",v:`<div style="font-size:1.4rem;line-height:2">Ils <b class="hl">ont</b> faim → ils <b>avaient</b> ✅<br><b class="hl2">On</b> joue → <b>il</b> joue ✅</div>`},
+  {t:'Ma méthode',dire:"Ma méthode : je remplace ! Si étaient marche, j'écris sont. Si avaient marche, j'écris ont. Sinon, c'est son ou on.",v:'<div style="font-size:1.3rem;line-height:2">étaient ✅ → sont · mon ✅ → son<br>avaient ✅ → ont · il ✅ → on</div>'}
+ ],
+ memo:`<h3>son / sont · on / ont</h3><div class="box">sont = étaient · son = mon</div><div class="box">ont = avaient · on = il</div>`,
+ exos:[
+  {n:1,type:'qcm',q:'Les enfants ___ dans la cour.',c:['sont','son'],a:'sont',h:'Essaie : « Les enfants étaient dans la cour » ?',e:'Les enfants sont (étaient) dans la cour.'},
+  {n:1,type:'qcm',q:'Yanis range ___ cahier.',c:['son','sont'],a:'son',h:'Essaie : « Yanis range mon cahier » ?',e:'Yanis range son (mon) cahier.'},
+  {n:1,type:'qcm',q:'Mes cousins ___ un chien.',c:['ont','on'],a:'ont',h:'Essaie : « Mes cousins avaient un chien » ?',e:'Mes cousins ont (avaient) un chien.'},
+  {n:1,type:'qcm',q:'___ va à la plage ce week-end !',c:['On','Ont'],a:'On',h:'Essaie : « Il va à la plage » ?',e:'On (il) va à la plage.'},
+  {n:2,type:'qcm',q:'Sara et ___ frère ___ partis.',c:['son … sont','sont … son','son … son'],a:'son … sont',h:'son frère = mon frère · ils étaient partis.',e:'Sara et son frère sont partis.'},
+  {n:2,type:'qcm',q:'___ dit qu\'ils ___ gagné.',c:['On … ont','Ont … on','On … on'],a:'On … ont',h:'Il dit · ils avaient gagné.',e:'On dit qu\'ils ont gagné.'},
+  {n:3,type:'clic',q:'Défi : touche le mot MAL écrit.',tk:['Les oiseaux','son','sur','le toit.'],a:[1],h:'« Les oiseaux étaient sur le toit »…',e:'Les oiseaux sont sur le toit.'},
+  {n:3,type:'clic',q:'Défi : touche le mot MAL écrit.',tk:['Les élèves','on','fini','leur dessin.'],a:[1],h:'« Les élèves avaient fini »…',e:'Les élèves ont fini leur dessin.'}
+ ]},
+{id:'conj-fdvv',sujet:'francais',emoji:'🗣️',matiere:'Conjugaison',titre:'Faire, dire, venir, voir au présent',couleur:'#3A86FF',sous:'4 verbes à connaître par cœur',
+ capsule:[
+  {t:'Faire',dire:"Faire au présent : je fais, tu fais, il fait, nous faisons, vous faites, ils font. Attention : vous faites, sans s à la fin !",v:`<div style="font-size:1.3rem;line-height:1.8">je fais · tu fais · il fait<br>nous faisons · vous <b class="hl">faites</b> · ils font</div>`},
+  {t:'Dire',dire:"Dire au présent : je dis, tu dis, il dit, nous disons, vous dites, ils disent. Attention : vous dites, comme vous faites !",v:`<div style="font-size:1.3rem;line-height:1.8">je dis · tu dis · il dit<br>nous disons · vous <b class="hl">dites</b> · ils disent</div>`},
+  {t:'Venir',dire:"Venir au présent : je viens, tu viens, il vient, nous venons, vous venez, ils viennent. Ils viennent avec deux n.",v:`<div style="font-size:1.3rem;line-height:1.8">je viens · tu viens · il vient<br>nous venons · vous venez · ils <b class="hl">viennent</b></div>`},
+  {t:'Voir',dire:"Voir au présent : je vois, tu vois, il voit, nous voyons, vous voyez, ils voient. Avec nous et vous, le i devient un y.",v:`<div style="font-size:1.3rem;line-height:1.8">je vois · tu vois · il voit<br>nous <b class="hl">voyons</b> · vous <b class="hl">voyez</b> · ils voient</div>`},
+  {t:'Les terminaisons',dire:"Pour ces verbes : je et tu finissent par s, il finit par t ou d. Ils finissent souvent par e n t, sauf ils font.",v:'<div style="font-size:1.3rem;line-height:1.8">je … s · tu … s · il … t<br>ils … ent (sauf ils <b class="hl2">font</b>)</div>'}
+ ],
+ memo:`<h3>Faire, dire, venir, voir</h3><div class="box">fais, fais, fait, faisons, <b>faites</b>, font</div><div class="box">dis, dis, dit, disons, <b>dites</b>, disent</div><div class="box">viens, viens, vient, venons, venez, vie<b>nn</b>ent</div><div class="box">vois, vois, voit, vo<b>y</b>ons, vo<b>y</b>ez, voient</div>`,
+ exos:[
+  {n:1,type:'saisie',q:'Je (faire) mes devoirs → je ______',a:['fais'],h:'je … s',e:'je fais'},
+  {n:1,type:'saisie',q:'Tu (dire) la vérité → tu ______',a:['dis'],h:'tu … s',e:'tu dis'},
+  {n:1,type:'saisie',q:'Il (venir) demain → il ______',a:['vient'],h:'il … t',e:'il vient'},
+  {n:1,type:'saisie',q:'Elle (voir) un oiseau → elle ______',a:['voit'],h:'elle … t',e:'elle voit'},
+  {n:2,type:'qcm',q:'Vous ______ du vélo.',c:['faites','faisez','faisiez'],a:'faites',h:'Comme « vous dites ».',e:'vous faites'},
+  {n:2,type:'qcm',q:'Nous ______ la mer.',c:['voyons','voions','voyont'],a:'voyons',h:'Avec nous, le i devient y.',e:'nous voyons'},
+  {n:2,type:'qcm',q:'Les élèves ______ à l\'école.',c:['viennent','vienent','venent'],a:'viennent',h:'Deux n !',e:'ils viennent'},
+  {n:3,type:'qcm',q:'Défi : ils ______ (faire) un gâteau.',c:['font','faisent','faient'],a:'font',h:'C\'est l\'exception !',e:'ils font'},
+  {n:3,type:'saisie',q:'Défi : vous (dire) bonjour → vous ______',a:['dites'],h:'Comme « vous faites ».',e:'vous dites'}
+ ]},
+{id:'sujet-cod',sujet:'francais',emoji:'🎯',matiere:'Grammaire',titre:'Sujet, verbe et COD',couleur:'#7B5CFF',sous:'Je trouve les 3 pièces de la phrase',
+ capsule:[
+  {t:'1. Le verbe',dire:"D'abord, je trouve le verbe : c'est le mot qui change quand je change le temps. Lina mange une pomme. Hier, Lina mangeait. Le verbe est mange.",v:`<div style="font-size:1.6rem">Lina <span class="hl">mange</span> une pomme.</div>`},
+  {t:'2. Le sujet',dire:"Ensuite, le sujet : je pose la question qui est-ce qui, devant le verbe. Qui est-ce qui mange ? Lina. Lina est le sujet.",v:`<div style="font-size:1.6rem"><span class="hl2">Lina</span> <span class="hl">mange</span> une pomme.</div><div style="margin-top:8px">Qui est-ce qui mange ? → Lina</div>`},
+  {t:'3. Le COD',dire:"Enfin, le COD : je pose la question quoi, ou qui, après le verbe. Lina mange quoi ? Une pomme. Une pomme est le COD.",v:`<div style="font-size:1.6rem"><span class="hl2">Lina</span> <span class="hl">mange</span> <span class="hl3">une pomme</span>.</div><div style="margin-top:8px">Lina mange quoi ? → une pomme</div>`},
+  {t:'Les 3 couleurs',dire:"Retiens : le sujet, le verbe, le COD. Qui est-ce qui, avant le verbe. Quoi ou qui, après le verbe.",v:'<div style="font-size:1.3rem;line-height:2"><span class="hl2">SUJET</span> qui est-ce qui ? · <span class="hl">VERBE</span> · <span class="hl3">COD</span> quoi ? qui ?</div>'}
+ ],
+ memo:`<h3>Sujet, verbe, COD</h3><div class="box"><b>Verbe</b> : il change avec le temps.</div><div class="box"><b>Sujet</b> : Qui est-ce qui + verbe ?</div><div class="box"><b>COD</b> : sujet + verbe + quoi ? / qui ?</div>`,
+ exos:[
+  {n:1,type:'clic',q:'Touche le VERBE.',tk:['Le chat','attrape','une souris.'],a:[1],h:'Hier, le chat …',e:'attrape → attrapait'},
+  {n:1,type:'clic',q:'Touche le SUJET.',tk:['Mes amis','préparent','une surprise.'],a:[0],h:'Qui est-ce qui prépare ?',e:'Mes amis préparent.'},
+  {n:1,type:'clic',q:'Touche le COD.',tk:['Sara','lit','un livre.'],a:[2],h:'Sara lit quoi ?',e:'un livre = COD'},
+  {n:2,type:'clic',q:'Touche le SUJET.',tk:['Le directeur de l\'école','salue','les parents.'],a:[0],h:'Qui est-ce qui salue ? Le sujet peut être long.',e:'Le directeur de l\'école = sujet'},
+  {n:2,type:'clic',q:'Touche le COD.',tk:['Le jardinier','arrose','les fleurs','le matin.'],a:[2],h:'Le jardinier arrose quoi ? « le matin » dit quand.',e:'les fleurs = COD'},
+  {n:2,type:'clic',q:'Touche le VERBE.',tk:['Nous','voyons','la mer.'],a:[1],h:'Demain, nous …',e:'voyons → verrons'},
+  {n:3,type:'clic',q:'Défi : touche le SUJET.',tk:['Dans la forêt','vivent','des animaux.'],a:[2],h:'Le sujet est placé après le verbe !',e:'Qui est-ce qui vit ? des animaux'},
+  {n:3,type:'qcm',q:'Défi : dans « Les élèves font un exposé », le COD est…',c:['un exposé','Les élèves','font'],a:'un exposé',h:'Les élèves font quoi ?',e:'un exposé = COD'}
+ ]},
+{id:'vocab-rev',sujet:'francais',emoji:'🌳',matiere:'Vocabulaire · révision',titre:'Préfixes, suffixes, familles',couleur:'#22B573',sous:'terre · terrain · enterrer · souterrain',
+ capsule:[
+  {t:'Une famille de mots',dire:"Les mots de la même famille ont un morceau commun : le radical. Terre, terrain, enterrer, souterrain : ils ont tous le radical terr.",v:`<div style="font-size:1.4rem;line-height:2"><b class="hl3">terr</b>e · <b class="hl3">terr</b>ain · en<b class="hl3">terr</b>er · sou<b class="hl3">terr</b>ain</div>`},
+  {t:'Le préfixe, au début',dire:"Le préfixe se place au début du mot. Dans enterrer, en est un préfixe. Dans souterrain, sous est un préfixe.",v:`<div style="font-size:1.5rem"><b class="hl">en</b>terrer · <b class="hl">sou</b>terrain</div>`},
+  {t:'Le suffixe, à la fin',dire:"Le suffixe se place à la fin du mot. Dans terrain, a i n est un suffixe. Dans jardinier, i e r est un suffixe.",v:`<div style="font-size:1.5rem">terr<b class="hl2">ain</b> · jardin<b class="hl2">ier</b></div>`},
+  {t:'Attention aux faux amis',dire:"Attention : un mot qui ressemble n'est pas toujours de la même famille ! Chanter, chanson, chanteur sont de la même famille. Mais champ n'en fait pas partie : il n'a rien à voir avec le chant.",v:'<div style="font-size:1.4rem">chanter · chanson · chanteur · <span class="wx">champ</span> ❌</div>'}
+ ],
+ memo:`<h3>Familles, préfixes, suffixes</h3><div class="box">🌳 Même famille = même radical et même sens : terre, terrain, enterrer</div><div class="box">⬅️ Préfixe au début · ➡️ suffixe à la fin</div>`,
+ exos:[
+  {n:1,type:'qcm',q:'Quel mot n\'est PAS de la famille de « chanter » ?',c:['champ','chanson','chanteur'],a:'champ',h:'Lequel n\'a rien à voir avec le chant ?',e:'champ n\'est pas de la famille.'},
+  {n:1,type:'clic',q:'Touche le PRÉFIXE.',tk:['dé','coll','er'],a:[0],h:'Le préfixe est au début.',e:'dé + coller'},
+  {n:1,type:'clic',q:'Touche le SUFFIXE.',tk:['boulang','erie'],a:[1],h:'Le suffixe est à la fin.',e:'boulang + erie'},
+  {n:2,type:'qcm',q:'Quel mot est de la famille de « dent » ?',c:['dentiste','danse','dans'],a:'dentiste',h:'Le radical « dent » et le même sens.',e:'dentiste'},
+  {n:2,type:'saisie',q:'La personne qui travaille au jardin : le …',a:['jardinier','lejardinier'],h:'jardin + ier',e:'le jardinier'},
+  {n:2,type:'saisie',q:'Le contraire de « faire » avec un préfixe : …',a:['défaire'],h:'dé + faire',e:'défaire'},
+  {n:3,type:'clic',q:'Défi : touche le RADICAL.',tk:['sou','terr','ain'],a:[1],h:'C\'est le morceau commun à toute la famille (terre, terrain…).',e:'terr = radical'},
+  {n:3,type:'qcm',q:'Défi : quel mot a un préfixe ET un suffixe ?',c:['enterrement','terre','terrain'],a:'enterrement',h:'Un morceau au début ET à la fin.',e:'en + terre + ment'}
+ ]},
+{id:'dictee-inv',sujet:'francais',type:'dictee',emoji:'✍️',matiere:'Orthographe · Dictée',titre:'Dictée : les mots invariables',couleur:'#E0A800',sous:'toujours, souvent, beaucoup…',
+ cartes:[
+  {id:'trous',em:'🟢',titre:'Dictée à trous',lv:'Niveau 1',couleur:'#22B573',sous:'J\'écoute et je complète',type:'trous',items:[
+    {p:'Je vais toujours à l\'école à pied.',t:['toujours']},
+    {p:'Il pleut souvent en hiver.',t:['souvent']},
+    {p:'Nous avons beaucoup de travail aujourd\'hui.',t:['beaucoup','aujourd\'hui']},
+    {p:'Maintenant, je range mes affaires avant de partir.',t:['Maintenant','avant']}]},
+  {id:'mots',em:'🔵',titre:'Dictée de mots',lv:'Niveau 2',couleur:'#3A86FF',sous:'J\'écoute et j\'écris chaque mot',type:'mots',items:[
+    {p:'toujours',pic:'♾️'},{p:'souvent',pic:'🔁'},{p:'beaucoup',pic:'💯'},{p:'maintenant',pic:'⏱️'},{p:'pendant',pic:'⏳'},{p:'après',pic:'➡️'},{p:'déjà',pic:'✅'},{p:'jamais',pic:'🚫'},{p:'demain',pic:'🌅'},{p:'bientôt',pic:'🔜'}]},
+  {id:'phrases',em:'🟣',titre:'Dictée de phrases',lv:'Niveau 3',couleur:'#7B5CFF',sous:'J\'écoute et j\'écris la phrase',type:'phrases',items:[
+    {p:'Il est déjà midi.'},{p:'Je ne mens jamais.'},{p:'Nous jouons pendant la récréation.'},{p:'Demain, il fera beaucoup plus chaud.'}]},
+  {id:'defi',em:'🔴',titre:'Dictée défi',lv:'Défi',couleur:'#FF5C8A',sous:'Un petit texte',type:'phrases',items:[
+    {p:'Aujourd\'hui, nous partons bientôt en sortie.'},{p:'Après le repas, nous jouons souvent dehors.'},{p:'Je n\'ai jamais vu autant de cigognes !'}]}
+ ]},
+{id:'accord-sv',sujet:'francais',emoji:'🔗',matiere:'Orthographe',titre:'L\'accord du verbe avec le sujet',couleur:'#FF8A3D',sous:'il joue · ils jouent',
+ capsule:[
+  {t:'Le verbe suit son sujet',dire:"Le verbe s'accorde avec son sujet. Si le sujet est au singulier, le verbe est au singulier. Si le sujet est au pluriel, le verbe est au pluriel.",v:`<div style="font-size:1.5rem;line-height:2">L'enfant jou<b class="hl">e</b>.<br>Les enfants jou<b class="hl">ent</b>.</div>`},
+  {t:'Je remplace par un pronom',dire:"Astuce : je remplace le sujet par il, elle, ils ou elles. Les enfants, c'est ils. Ils jouent.",v:`<div style="font-size:1.4rem;line-height:2">Les enfants → <b class="hl2">ils</b> → ils jou<b class="hl">ent</b></div>`},
+  {t:'Deux sujets',dire:"Quand il y a deux sujets, comme Lina et Yanis, c'est comme ils : le verbe est au pluriel. Lina et Yanis chantent.",v:`<div style="font-size:1.4rem">Lina et Yanis → ils → chant<b class="hl">ent</b></div>`},
+  {t:'Attention aux pièges',dire:"Attention aux pièges ! Dans : les enfants de la classe jouent, le sujet est les enfants, pas la classe. Le verbe s'accorde avec les enfants : pluriel.",v:`<div style="font-size:1.3rem"><b class="hl2">Les enfants</b> de la classe jou<b class="hl">ent</b>.</div>`}
+ ],
+ memo:`<h3>Accord sujet-verbe</h3><div class="box">🔗 Le verbe s'accorde avec son <b>sujet</b>.</div><div class="box">🔁 Je remplace par il / ils : les enfants → ils jouent</div><div class="box">👫 Deux sujets → pluriel</div>`,
+ exos:[
+  {n:1,type:'qcm',q:'Les oiseaux ______ (chanter).',c:['chantent','chante','chantes'],a:'chantent',h:'Les oiseaux = ils.',e:'Les oiseaux chantent.'},
+  {n:1,type:'qcm',q:'Ma sœur ______ (danser).',c:['danse','dansent','danses'],a:'danse',h:'Ma sœur = elle.',e:'Ma sœur danse.'},
+  {n:1,type:'qcm',q:'Lina et Yanis ______ (jouer).',c:['jouent','joue','joues'],a:'jouent',h:'Deux sujets = ils.',e:'Lina et Yanis jouent.'},
+  {n:2,type:'qcm',q:'Les élèves de la classe ______ (écouter).',c:['écoutent','écoute'],a:'écoutent',h:'Qui est-ce qui écoute ? les élèves (pas la classe).',e:'Les élèves de la classe écoutent.'},
+  {n:2,type:'qcm',q:'Le chien de mes voisins ______ (aboyer).',c:['aboie','aboient'],a:'aboie',h:'Qui est-ce qui aboie ? le chien (pas les voisins).',e:'Le chien de mes voisins aboie.'},
+  {n:2,type:'saisie',q:'Nous (regarder) → nous ______',a:['regardons'],h:'nous … ons',e:'nous regardons'},
+  {n:3,type:'clic',q:'Défi : touche le verbe MAL accordé.',tk:['Les fleurs','du jardin','pousse','vite.'],a:[2],h:'Qui est-ce qui pousse ? les fleurs → elles…',e:'Les fleurs du jardin poussent.'},
+  {n:3,type:'qcm',q:'Défi : dans la cour ______ (courir) les enfants.',c:['courent','court'],a:'courent',h:'Le sujet est après le verbe : les enfants.',e:'Dans la cour courent les enfants.'}
+ ]},
 {id:'problemes',sujet:'maths',type:'probleme',emoji:'🧩',matiere:'Maths · Résolution de problèmes',titre:'Problèmes en images',couleur:'#FF8A3D',sous:'Je résous pas à pas, en 6 étapes',
  capsule:[
   {t:'1. Je lis 👀',dire:"Première étape : je lis le problème, ou je l'écoute avec le haut-parleur. Je peux le lire deux fois. Je regarde bien l'image.",v:'<div style="font-size:4rem">👀📖🎧</div>'},
@@ -2857,10 +3091,16 @@ const MODULES=[
 /* ========================================================= */
 const $ = s=>document.querySelector(s);
 const app = $('#app');
-const LS='coupdepouce_v2';
-let S = load();
-function load(){try{return JSON.parse(localStorage.getItem(LS))||{nom:'',res:{},tables:{},flu:[]}}catch(e){return {nom:'',res:{},tables:{},flu:[]}}}
-function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+const LS='coupdepouce_v2',LSP='cdp_profils_v1';
+const vide=nom=>({nom:nom||'',res:{},tables:{},flu:[],prog:{}});
+let PR=(()=>{let p=null;try{p=JSON.parse(localStorage.getItem(LSP))}catch(e){}
+  if(!p){p={cur:'',eleves:{}};try{const old=JSON.parse(localStorage.getItem(LS));if(old&&old.nom){old.prog=old.prog||{};p.eleves[old.nom]=old;p.cur=old.nom}}catch(e){}}
+  return p})();
+let S=PR.cur&&PR.eleves[PR.cur]?PR.eleves[PR.cur]:vide('');
+if(!S.prog)S.prog={};
+function load(){return S}
+function save(){try{if(S.nom){PR.eleves[S.nom]=S;PR.cur=S.nom}localStorage.setItem(LSP,JSON.stringify(PR))}catch(e){}}
+function changeEleve(){PR.cur='';S=vide('');save();go('')}
 const MOD=id=>MODULES.find(x=>x.id===id);
 
 /* --- voix (réglable par tablette dans l'Espace enseignant) --- */
@@ -2937,13 +3177,18 @@ function route(){
 }
 
 function askName(next){
-  app.innerHTML=`<div style="text-align:center;padding-top:40px"><div class="big">🤖</div><h1>Salut ! Je suis Pilou, ton robot coup de pouce.</h1><p style="font-size:1.2rem">Comment tu t'appelles ?</p><div class="inrow" style="justify-content:center"><input id="nm" placeholder="Ton prénom" autocomplete="off"><button class="btn vert" id="okn">C'est parti 🚀</button></div></div>`;
-  const f=()=>{const v=$('#nm').value.trim();if(!v)return;S.nom=v.charAt(0).toUpperCase()+v.slice(1);save();next()};
+  const noms=Object.keys(PR.eleves).sort((x,y)=>x.localeCompare(y,'fr'));
+  app.innerHTML=`<div style="text-align:center;padding-top:30px"><div class="big">🤖</div><h1>Salut ! Je suis Pilou, ton robot coup de pouce.</h1>
+   ${noms.length?`<p style="font-size:1.2rem">Touche ton prénom :</p><div class="prof-pick">${noms.map(n=>`<button data-n="${n.replace(/"/g,'&quot;')}">${n}</button>`).join('')}</div><p style="color:var(--muted)">Ton prénom n'est pas là ? Écris-le :</p>`:'<p style="font-size:1.2rem">Comment tu t\'appelles ?</p>'}
+   <div class="inrow" style="justify-content:center"><input id="nm" placeholder="Ton prénom" autocomplete="off"><button class="btn vert" id="okn">C'est parti 🚀</button></div></div>`;
+  const choisir=n=>{S=PR.eleves[n]||vide(n);if(!S.prog)S.prog={};S.nom=n;save();next()};
+  document.querySelectorAll('.prof-pick button').forEach(b=>b.onclick=()=>choisir(b.dataset.n));
+  const f=()=>{const v=$('#nm').value.trim();if(!v)return;choisir(v.charAt(0).toUpperCase()+v.slice(1))};
   $('#okn').onclick=f;$('#nm').onkeydown=e=>{if(e.key==='Enter')f()};
-  setTimeout(()=>parle("Salut ! Je suis Pilou, ton robot coup de pouce. Comment tu t'appelles ?"),400);
+  setTimeout(()=>parle(noms.length?"Salut ! Touche ton prénom.":"Salut ! Je suis Pilou, ton robot coup de pouce. Comment tu t'appelles ?"),400);
 }
 function rocket(){const tot=totalStars(),pc=Math.min(100,Math.round(tot/TOTAL_MAX()*100));return `<div class="rocketbar"><b>${NIVEAUX[Math.min(4,Math.floor(pc/20))]}</b><div class="track"><div class="fill" style="width:${pc}%"></div><span class="rk" style="left:${Math.max(3,pc)}%">🚀</span></div><b>${pc}%</b></div>`}
-const footer=()=>`<div style="text-align:center;margin-top:26px" class="noprint"><button class="btn light small" onclick="bilan()">📋 Mon bilan</button> <button class="btn light small" onclick="if(confirm('Changer de prénom ?')){S={nom:'',res:{},tables:{},flu:[]};save();route()}">👤 Ce n'est pas moi</button> <button class="btn light small" onclick="go('prof')">🔐 Espace enseignant</button><div style="margin-top:12px;font-size:.8rem;color:var(--muted)">🔄 Mise à jour : ${MAJ}</div></div>`;
+const footer=()=>`<div style="text-align:center;margin-top:26px" class="noprint"><button class="btn light small" onclick="bilan()">📋 Mon bilan</button> <button class="btn light small" onclick="changeEleve()">👤 Changer d'élève</button> <button class="btn light small" onclick="go('prof')">🔐 Espace enseignant</button><div style="margin-top:12px;font-size:.8rem;color:var(--muted)">🔄 Mise à jour : ${MAJ}</div></div>`;
 
 function home(){
   app.innerHTML=header('Mon Coup de Pouce 🚀',SEMAINE)+`
@@ -2951,14 +3196,14 @@ function home(){
   ${rocket()}
   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">${Object.entries(SUBJECTS).map(([k,s])=>`<button class="subj" style="background:${s.couleur}" onclick="go('${k}')"><span class="em">${s.emoji}</span><span><span class="t">${s.titre}</span><br><span class="s">${s.sous}</span></span></button>`).join('')}</div>${footer()}`;
 }
-function tileOf(m,back){return `<button class="tile" style="background:${m.couleur}" onclick="go('${m.id}')"><span class="stars">⭐ ${starsOf(m)}/${maxOf(m)}</span><span class="em">${m.emoji}</span><span class="tag">${m.matiere}</span><span class="t">${m.titre}</span><span class="s">${m.sous}</span></button>`}
+function tileOf(m,num){const enc=Object.keys(S.prog||{}).some(k=>k===m.id||k.startsWith(m.id+'#'));return `<button class="tile" style="background:${m.couleur}" onclick="go('${m.id}')"><span class="stars ${enc?'encours':''}">${enc?'▶ en cours · ':''}⭐ ${starsOf(m)}/${maxOf(m)}</span><span class="em">${m.emoji}</span><span class="tag">${num?'Thème '+num+' · ':''}${m.matiere}</span><span class="t">${m.titre}</span><span class="s">${m.sous}</span></button>`}
 const BONUS={tables:`<button class="tile" style="background:#2EC4B6" onclick="go('tables')"><span class="em">🎯</span><span class="tag">Calcul mental</span><span class="t">La fusée des tables</span><span class="s">Entraîne-toi sur une table</span></button>`,
  fluence:`<button class="tile" style="background:#FFC93C;color:#2B2D42" onclick="go('fluence')"><span class="em">🎙️</span><span class="tag">Fluence</span><span class="t">Je lis à voix haute</span><span class="s">J'écoute, je m'enregistre</span></button>`};
 function subject(k){
   const s=SUBJECTS[k];
   app.innerHTML=header(`${s.emoji} ${s.titre}`,SEMAINE,'')+`
   <div class="mascot"><div class="bot">🤖</div><div class="bubble">Choisis la même activité que la classe. Pendant que tes camarades travaillent sur leur cahier, je t'aide pas à pas ! 💪</div></div>
-  <div class="sec">📅 Cette semaine en classe</div><div class="grid">${s.mods.map(id=>tileOf(MOD(id))).join('')}</div>
+  <div class="sec">📅 Cette semaine en classe · 1 ou 2 thèmes par jour</div><div class="grid">${s.mods.map((id,k)=>tileOf(MOD(id),k+1)).join('')}</div>
   ${s.rev&&s.rev.length?`<div class="sec">🔁 Je révise</div><div class="grid">${s.rev.map(id=>tileOf(MOD(id))).join('')}</div>`:''}
   <div class="sec">🎁 Bonus</div><div class="grid">${s.bonus.map(b=>BONUS[b]).join('')}</div>${footer()}`;
   parle(`${s.titre}. Choisis la même activité que la classe.`);
@@ -2966,7 +3211,7 @@ function subject(k){
 
 function moduleHome(m){
   if(m.type==='dictee')return dicteeHome(m);
-  const extra=m.type==='probleme'?`<div class="sec">🧩 Choisis ton problème</div><div class="cards">${m.problemes.map((p,k)=>{const r=S.res[m.id+'#'+k];return `<button class="dcard" style="background:${['#22B573','#3A86FF','#7B5CFF','#FF5C8A'][k%4]}" onclick="runProb(${k})"><span class="lv">${p.niv}</span><span class="em">${['🍫','🎂','🎀','🍕'][k]||'🧩'}</span><span class="t">${p.t}</span><small>${r?'⭐ '+r.stars+'/'+exoMax(prob(p)):'Problème '+(k+1)}</small></button>`}).join('')}</div>`:'';
+  const extra=m.type==='probleme'?`<div class="sec">🧩 Choisis ton problème</div><div class="cards">${m.problemes.map((p,k)=>{const r=S.res[m.id+'#'+k];return `<button class="dcard" style="background:${['#22B573','#3A86FF','#7B5CFF','#FF5C8A'][k%4]}" onclick="runProb('${m.id}',${k})"><span class="lv">${p.niv}</span><span class="em">${['🍫','🎂','🎀','🍕'][k]||'🧩'}</span><span class="t">${p.t}</span><small>${r?'⭐ '+r.stars+'/'+exoMax(prob(p)):'Problème '+(k+1)}</small></button>`}).join('')}</div>`:'';
   app.innerHTML=header(`${m.emoji} ${m.titre}`,m.matiere,m.sujet)+`
   <div class="mascot"><div class="bot">🤖</div><div class="bubble">${m.type==='probleme'?'Regarde d\'abord la méthode en 6 étapes 🎬, puis choisis un problème.':'Commence par la petite vidéo 🎬, puis entraîne-toi. Si tu bloques, appuie sur 💡 !'}</div></div>
   <div class="modes">
@@ -3000,8 +3245,15 @@ function capsule(id,i){
 
 /* --- exercices (leçons + problèmes) --- */
 let E=null;
-function exos(id){const m=MOD(id);E={m,list:m.exos,key:m.id,i:0,st:m.exos.map(()=>null),stars:0,titre:m.titre,retry:`exos('${id}')`};question()}
-function runProb(k){const m=MOD('problemes'),p=m.problemes[k],list=prob(p);E={m,list,key:m.id+'#'+k,i:0,st:list.map(()=>null),stars:0,titre:p.t,retry:`runProb(${k})`};question()}
+function startE(E0,fresh){E=E0;const pr=S.prog&&S.prog[E.key];
+  if(!fresh&&pr&&pr.i>0&&pr.i<E.list.length){
+    app.innerHTML=header('🧩 '+E.titre,'On reprend ?',E.m.id)+`<div class="panel" style="text-align:center"><div class="big">📍</div><h2>Tu t'étais arrêté à la question ${pr.i+1} sur ${E.list.length}.</h2><p>Tu as déjà ⭐ ${pr.stars} étoiles.</p><div class="actions" style="justify-content:center"><button class="btn vert" id="rp">▶ Je reprends</button><button class="btn light" id="rz">🔁 Je recommence</button></div></div>`;
+    parle(`Tu t'étais arrêté à la question ${pr.i+1}. Tu veux reprendre ?`);
+    $('#rp').onclick=()=>{E.i=pr.i;E.st=pr.st||E.st;E.stars=pr.stars||0;question()};
+    $('#rz').onclick=()=>{delete S.prog[E.key];save();question()};return}
+  question()}
+function exos(id,fresh){const m=MOD(id);startE({m,list:m.exos,key:m.id,i:0,st:m.exos.map(()=>null),stars:0,titre:m.titre,retry:`exos('${id}',1)`},fresh)}
+function runProb(mid,k,fresh){if(typeof mid==='number'){k=mid;mid='problemes'}const m=MOD(mid),p=m.problemes[k],list=prob(p);startE({m,list,key:m.id+'#'+k,i:0,st:list.map(()=>null),stars:0,titre:p.t,retry:`runProb('${mid}',${k},1)`},fresh)}
 const LVL={1:['Niveau 1 · Je découvre','#2EC4B6'],2:['Niveau 2 · Je m\'entraîne','#3A86FF'],3:['Niveau 3 · Défi','#FF5C8A']};
 function question(){
   const {m,i,list}=E,x=list[i];let tries=0,done=false;
@@ -3010,7 +3262,7 @@ function question(){
   const cutHtml=x.cut?`<div class="extra"><div id="cutv"><div class="mat">${x.cut.a()}</div></div><div class="actions" style="justify-content:center;margin-top:10px"><button class="btn rose" id="cutb">${x.cut.lbl||'✂️ Je découpe'}</button></div><div id="cutt" style="font-weight:800;font-size:1.25rem;margin-top:8px;display:none"></div></div>`:'';
   let body='';
   if(x.type==='qcm'){const c=x.keep?[...x.c]:[...x.c].sort(()=>Math.random()-.5);body=`<div class="choices">${c.map(o=>`<button class="ch" data-v="${o.replace(/"/g,'&quot;')}">${o}</button>`).join('')}</div>`}
-  if(x.type==='saisie')body=`<div class="inrow"><input id="rep" autocomplete="off" autocapitalize="off" spellcheck="false" ${x.num?'inputmode="numeric"':''} placeholder="Ta réponse"><button class="btn vert" id="val">Valider ✔</button></div>${x.num?'':accBar()}`;
+  if(x.type==='saisie')body=`<div class="inrow"><input id="rep" autocomplete="off" autocapitalize="off" spellcheck="false" ${x.dec?'inputmode="decimal"':x.num?'inputmode="numeric"':''} placeholder="Ta réponse"><button class="btn vert" id="val">Valider ✔</button></div>${x.dec?'<div class="accbar"><button onmousedown="event.preventDefault()" onclick="ajoute(\',\')" style="font-size:1.6rem;padding:4px 22px">,</button></div>':x.num?'':accBar()}`;
   if(x.type==='frac')body=`<div class="inrow"><div class="fracin"><input id="fn" inputmode="numeric" autocomplete="off" placeholder="?"><hr><input id="fd" inputmode="numeric" autocomplete="off" placeholder="?"></div><button class="btn vert" id="val">Valider ✔</button></div>`;
   if(x.type==='clic')body=`<div class="tokens">${x.tk.map((t,k)=>`<button class="tok ${x.long?'long':''}" data-k="${k}">${t}</button>`).join('')}</div>${x.multi?'<div class="actions"><button class="btn vert" id="val">Valider ✔</button></div>':''}`;
   if(x.type==='cartes'){
@@ -3044,7 +3296,7 @@ function question(){
   const dire=x.dire?x.dire:x.type==='lire'?x.q:x.q+(x.type==='qcm'?'. '+x.c.join(' ; '):'')+(x.type==='clic'&&!x.long?'. '+x.tk.join(' ; '):'');
   $('#spk').onclick=()=>parle(dire);
   if(x.cut){let cut=false;$('#cutb').onclick=()=>{cut=!cut;$('#cutv').innerHTML=`<div class="mat">${cut?x.cut.b():x.cut.a()}</div>`;$('#cutt').style.display=cut?'block':'none';$('#cutt').innerHTML='👉 '+x.cut.t;$('#cutb').textContent=cut?'↩️ Revenir':(x.cut.lbl||'✂️ Je découpe');if(cut){bip(true);parle(x.cut.t)}}}
-  const next=()=>{E.i++;E.i<list.length?question():fin()};
+  const next=()=>{E.i++;if(E.i<list.length){S.prog[E.key]={i:E.i,st:E.st,stars:E.stars};save();question()}else{delete S.prog[E.key];fin()}};
   $('#nx').onclick=next;
   if(x.type==='lire'){$('#lu').onclick=next;setTimeout(()=>parle(x.q),300);return}
   $('#hb').onclick=()=>{$('#hint').classList.add('on');parle(x.h)};
@@ -3068,7 +3320,7 @@ function question(){
   if(x.type==='qcm')document.querySelectorAll('.ch').forEach(b=>b.onclick=()=>{if(!done)verdict(b.dataset.v===x.a,b)});
   if(x.type==='saisie'){
     const inp=$('#rep');window._inp=inp;
-    const v=()=>{if(done||!inp.value.trim())return;const ok=x.a.some(a=>norm(a)===norm(inp.value));if(!ok&&x.a.some(a=>sansAcc(norm(a))===sansAcc(norm(inp.value)))){fb.className='fb ko';fb.innerHTML='✏️ Presque ! Vérifie les <b>accents</b> (é, è, â…).';parle("Presque ! Vérifie les accents.");return}verdict(ok,inp)};
+    const v=()=>{if(done||!inp.value.trim())return;const cl=s=>String(s).trim().replace(/\s/g,'').replace(/\./g,',');const ok=x.dec?x.a.some(a=>cl(a)===cl(inp.value)):x.a.some(a=>norm(a)===norm(inp.value));if(!ok&&x.a.some(a=>sansAcc(norm(a))===sansAcc(norm(inp.value)))){fb.className='fb ko';fb.innerHTML='✏️ Presque ! Vérifie les <b>accents</b> (é, è, â…).';parle("Presque ! Vérifie les accents.");return}verdict(ok,inp)};
     $('#val').onclick=v;inp.onkeydown=e=>{if(e.key==='Enter')v()};
   }
   if(x.type==='frac'){
@@ -3158,7 +3410,7 @@ function finScreen(m,key,stars,max,titre,retry,prev){
 function dicteeHome(m){
   app.innerHTML=header(`${m.emoji} ${m.titre}`,m.matiere,m.sujet)+`
   <div class="mascot"><div class="bot">🤖</div><div class="bubble">Choisis ta carte de dictée ! Tu peux écouter chaque phrase autant de fois que tu veux, et en version 🐢 lente.</div></div>
-  <div class="cards">${m.cartes.map(c=>{const r=S.res[m.id+'#'+c.id];return `<button class="dcard" style="background:${c.couleur}" onclick="dictee('${c.id}')"><span class="lv">${c.lv}</span><span class="em">${c.em}</span><span class="t">${c.titre}</span><small>${c.sous}</small><small><b>${r?'⭐ '+r.stars+'/'+c.items.length*2:c.items.length+' '+(c.type==='mots'?'mots':'phrases')}</b></small></button>`}).join('')}</div>`;
+  <div class="cards">${m.cartes.map(c=>{const r=S.res[m.id+'#'+c.id];return `<button class="dcard" style="background:${c.couleur}" onclick="dictee('${m.id}','${c.id}')"><span class="lv">${c.lv}</span><span class="em">${c.em}</span><span class="t">${c.titre}</span><small>${c.sous}</small><small><b>${r?'⭐ '+r.stars+'/'+c.items.length*2:c.items.length+' '+(c.type==='mots'?'mots':'phrases')}</b></small></button>`}).join('')}</div>`;
   parle('Choisis ta carte de dictée.');
 }
 const toks=s=>s.replace(/[’]/g,"'").split(/\s+/).filter(Boolean);
@@ -3171,8 +3423,9 @@ function diff(att,sai){
   while(i<n&&j<m){if(a[i]===b[j]){okA.add(i);okB.add(j);i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}
   return {err:n-okA.size,att:A.map((w,k)=>`<span class="${okA.has(k)?'wok':'wko'}">${w}</span>`).join(' '),sai:B.map((w,k)=>okB.has(k)?w:`<span class="wx">${w}</span>`).join(' ')};
 }
-function dictee(cid){
-  const m=MOD('dictee'),c=m.cartes.find(x=>x.id===cid);let i=0,stars=0;const st=c.items.map(()=>null);
+function dictee(mid,cid,fresh){if(cid===undefined){cid=mid;mid='dictee'}
+  const m=MOD(mid),c=m.cartes.find(x=>x.id===cid),pk=m.id+'#'+c.id;let i=0,stars=0;let st=c.items.map(()=>null);
+  const pr=!fresh&&S.prog[pk];if(pr&&pr.i<c.items.length){i=pr.i;stars=pr.stars;st=pr.st}
   function draw(){
     const it=c.items[i];let done=false;
     let zone='';
@@ -3204,7 +3457,7 @@ function dictee(cid){
       parle(err===0?rnd(BRAVO)+' Zéro faute !':'Regarde bien les mots en rouge.');
       $('#val').classList.add('hidden');$('#nx').classList.remove('hidden');
     };
-    $('#nx').onclick=()=>{i++;i<c.items.length?draw():finScreen(m,m.id+'#'+c.id,stars,c.items.length*2,c.titre,`dictee('${cid}')`,S.res[m.id+'#'+c.id])};
+    $('#nx').onclick=()=>{i++;if(i<c.items.length){S.prog[pk]={i,stars,st};save();draw()}else{delete S.prog[pk];finScreen(m,pk,stars,c.items.length*2,c.titre,`dictee('${mid}','${cid}',1)`,S.res[pk])}};
   }
   draw();
 }
@@ -3290,6 +3543,17 @@ function fluence(){
 
 /* --- espace enseignant --- */
 function qrSvg(link){try{const q=qrcode(0,'M');q.addData(link);q.make();return q.createSvgTag({cellSize:6,margin:2,scalable:true})}catch(e){return 'QR impossible'}}
+function suiviHtml(){
+  const noms=Object.keys(PR.eleves).sort((a,b)=>a.localeCompare(b,'fr'));
+  const mods=[...SUBJECTS.maths.mods,...SUBJECTS.francais.mods].map(MOD);
+  const au=['😀','🙂','😕'];
+  if(!noms.length)return '';
+  const cell=(E,m)=>{const ks=keysOf(m);const done=ks.filter(k=>E.res&&E.res[k]);const enc=ks.some(k=>E.prog&&E.prog[k]);const st=ks.reduce((a,k)=>a+(E.res&&E.res[k]?E.res[k].stars:0),0);const a=done.map(k=>E.res[k].auto).filter(v=>v!=null);
+    return done.length?`⭐${st}/${maxOf(m)}${a.length?' '+au[Math.max(...a)]:''}${enc?' ▶':''}`:enc?'▶ en cours':'—'};
+  return `<div class="panel noprint" style="margin-bottom:16px;background:#F7F7FB;box-shadow:none;overflow-x:auto"><h3 style="margin-top:0">📊 Suivi des élèves (sur cette tablette)</h3>
+  <table class="suivi"><tr><th>Élève</th>${mods.map((m,k)=>`<th title="${m.titre}">${m.sujet==='maths'?'M':'F'}${m.sujet==='maths'?k+1:k+1-SUBJECTS.maths.mods.length}<br>${m.emoji}</th>`).join('')}<th></th></tr>
+  ${noms.map(n=>{const E=PR.eleves[n];return `<tr><td style="text-align:left;font-weight:800">${n}</td>${mods.map(m=>`<td>${cell(E,m)}</td>`).join('')}<td><button class="btn light small" onclick="if(confirm('Supprimer ${n.replace(/'/g,"\\'")} de cette tablette ?')){delete PR.eleves['${n.replace(/'/g,"\\'")}'];if(PR.cur==='${n.replace(/'/g,"\\'")}'){PR.cur='';S=vide('')}save();prof()}">🗑️</button></td></tr>`}).join('')}</table>
+  <p style="font-size:.8rem;color:var(--muted)">M1… = Maths thème 1… · F1… = Français thème 1… · ⭐ étoiles · 😀🙂😕 auto-évaluation · ▶ en cours</p></div>`}
 function prof(){
   const base=(location.origin==='null'||location.protocol==='file:')?'':location.href.split('#')[0];
   const main=Object.entries(SUBJECTS).map(([k,s])=>({id:k,em:s.emoji,t:s.titre,s:SEMAINE,c:s.couleur}));
@@ -3299,6 +3563,7 @@ function prof(){
     <div class="noprint"><p>Collez l'adresse publique de cette page (lien Netlify), puis imprimez. Les <b>2 grands QR</b> (Maths, Français) restent valables toute l'année : chaque semaine, seul le contenu change.</p>
     <div class="field"><input id="url" value="${base}" placeholder="https://mon-site.netlify.app/"><button class="btn" id="gen">Générer les QR</button><button class="btn vert" onclick="print()">🖨️ Imprimer</button></div>
     <label class="pill" style="font-size:.85rem"><input type="checkbox" id="fin"> Ajouter aussi un QR par notion</label></div>
+    ${suiviHtml()}
     ${reglagesVoix()}
     <div id="qr"></div>
     <div class="noprint" style="margin-top:20px"><button class="btn light small" onclick="if(confirm('Effacer la progression enregistrée sur CETTE tablette ?')){localStorage.removeItem(LS);S=load();go('')}">🗑️ Réinitialiser cette tablette</button></div>
